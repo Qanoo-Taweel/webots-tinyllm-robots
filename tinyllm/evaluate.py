@@ -61,7 +61,7 @@ def main():
     res["coach_handwritten"] = sum(p.coach(t) == g for t, g in coach) / len(coach)
     res["coach_fails"] = [(t, g, p.coach(t)) for t, g in coach if p.coach(t) != g]
 
-    # 3. sumo policy: every possible state (432) vs the rule teacher
+    # 3. sumo policy: every possible state (576) vs the rule teacher
     states = list(all_sumo_states())
     agree = sum(p.lm.complete(f"s:{sumo_state_str(s)}>", 16).strip() == sumo_teacher(s) for s in states)
     res["sumo_agreement"] = agree / len(states)

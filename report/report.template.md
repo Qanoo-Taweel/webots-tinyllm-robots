@@ -15,7 +15,7 @@ The assignment points to the Webots robot simulator and its competition site, we
 
 We had to use one of the small models from the course list (stories260K, BabyLM, OPUS-MT, Moonshine Micro, and others). All of them are built for very small hardware, so our goal was a **language model small enough for a microcontroller that is still useful in the robot loop**.
 
-*Assumption:* we found no official drone competition on webots.cloud, so we used the Webots DJI Mavic 2 Pro model. The same controller idea works in Gazebo.
+*Assumption:* we found no official drone competition on webots.cloud, so we used the Webots DJI Mavic 2 Pro model. The same planner could drive a Gazebo drone, because only the low-level controller is simulator-specific.
 
 # 2. Idea
 
@@ -26,7 +26,7 @@ One tiny model, three jobs. The model only *plans*. Normal control code does the
 | Job | Input | Output |
 |---|---|---|
 | D: drone command | `fly a 2 meter square at 1.5 meters then land` | `takeoff 1.5;square 2;land` |
-| C: sumo coach | `be aggressive but do not fall` | `aggressive` |
+| C: sumo coach | `attack hard and push him out` | `aggressive` |
 | S: sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
 
 **Why a small command language and not JSON?** The model writes `square 2`, not `{"type":"shape","name":"square","size":2}`. Short outputs are much easier for a tiny model to learn. Python then turns the text into JSON and checks it.
@@ -60,14 +60,14 @@ The policy was learned from a rule "teacher" (knowledge distillation). The teach
 {table}
 
 - Coach sentences we wrote ourselves: **{coach:.0%}** correct ({coach_n} sentences).
-- Sumo: the tiny LM agrees with the teacher on **{sumo:.1%}** of all 432 possible states.
+- Sumo: the tiny LM agrees with the teacher on **{sumo:.1%}** of all 576 possible states.
 - Speed: **{drone_ms} ms** median per drone command in Python/NumPy on a laptop CPU.
 
 *Exact* means the whole plan is correct. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
 
 # 7. Limits and next steps
 
-- The drone and sumo controllers are written for Webots R2025a. Flight plots must be made by running the simulation; we did not have Webots in our training environment.
+- The figures in this report show the *planned* paths. The flown path and tracking error come from running the Webots world and `scripts/plot_flight.py`, and the PID gains may need tuning for very small shapes.
 - The sumo vision is a simple colour-blob heuristic, and edge detection needs a GPS.
 - Training data is template-based, so unusual phrasings can fail. More paraphrases (for example from Tatoeba sentence pairs) and the OPUS-MT translation step (`tinyllm/translate.py`) would help.
 - Next: Moonshine Micro for voice commands, BabyLM as a larger comparison model, and running the int8 model on a simulated ESP32 or STM32 in Wokwi or Mokxi.

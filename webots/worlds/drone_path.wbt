@@ -1,0 +1,36 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  info [
+    "Tiny LM drone: a sentence is turned into a path by a 230K-parameter Llama model."
+    "Change the command in Mavic2Pro > customData, then reset the simulation."
+  ]
+  title "Tiny LM drone path following"
+  basicTimeStep 8
+}
+Viewpoint {
+  orientation -0.33 0.25 0.91 1.9
+  position 2.2 -6.5 5.5
+  follow "Mavic 2 PRO"
+  followType "Pan and Tilt Shot"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 20 20
+  floorTileSize 1 1
+  wallHeight 0.3
+}
+Mavic2Pro {
+  translation 0 0 0.1
+  rotation 0 0 1 0
+  controller "drone_llm"
+  customData "fly a 2 meter square at 1.5 meters then land"
+}

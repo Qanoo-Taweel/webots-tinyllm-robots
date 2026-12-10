@@ -1,0 +1,4 @@
+numpy>=1.24          # runtime (Webots controllers) needs only this
+torch>=2.1           # training and export
+matplotlib>=3.7      # plots
+# optional: transformers sentencepiece   (OPUS-MT translation, stories260K tokenizer)

@@ -1,0 +1,40 @@
+fly a 2 meter square at 1.5 meters then land	takeoff 1.5;square 2;land
+draw a square of 3 meters	square 3
+make a 1 meter square twice and land	square 1 x2;land
+fly a circle with radius 2 m	circle 2
+do a circle, radius 1.5 meters, then land	circle 1.5;land
+fly a 4 by 2 rectangle then hover for 5 seconds	rect 4 2;hover 5
+take off to 2 meters then fly a 3m triangle	takeoff 2;triangle 3
+go forward 3 meters then go left 2 meters then land	forward 3;left 2;land
+climb 1 meter and then fly a two meters square	up 1;square 2
+move to 3 -2 then land	goto 3 -2;land
+fly a three meter square at 2 meters height	takeoff 2;square 3
+go back 1.5 m after that touch down	back 1.5;land
+please draw a triangle of 2 meters three times	triangle 2 x3
+wait 4 seconds then descend 0.5 meters	hover 4;down 0.5
+fly to point 0 0 and land	goto 0 0;land
+strafe right 2.5 meters, then fly a circle with radius 1 m	right 2.5;circle 1
+take off to a height of 1 meter, hover for 3 seconds, land	takeoff 1;hover 3;land
+ok drone trace a 2.5 meters square then land please	square 2.5;land
+fly a 5 m triangle at 1 m altitude	takeoff 1;triangle 5
+make a 2 x 3 rectangle twice	rect 2 3 x2
+2 metre kare çiz sonra in	square 2;land
+1,5 metre yükseklikte 2 metre kare çiz	takeoff 1.5;square 2
+yarıçapı 1 metre olan bir daire çiz	circle 1
+3 metre ileri git sonra 2 metre sola git	forward 3;left 2
+iki metre yüksekliğe kalk ardından 3m üçgen çiz	takeoff 2;triangle 3
+4 x 2 dikdörtgen çiz ve sonra iniş yap	rect 4 2;land
+5 saniye bekle sonra yere in	hover 5;land
+1 metre yukarı çık sonra 2 metre kare çiz	up 1;square 2
+kenarı 3 metre olan bir kare çiz 2 kez	square 3 x2
+lütfen 2 metre geri git sonra in	back 2;land
+x 2 y -1 noktasına git	goto 2 -1
+bir buçuk metre yarıçaplı daire çiz sonra in	circle 1.5;land
+1 metre alçal sonra 3 saniye havada dur	down 1;hover 3
+2,5 metre sağa git ardından kare çiz 1 metre	right 2.5;square 1
+yarım metre yükseklikte 1 metre üçgen çiz	takeoff 0.5;triangle 1
+fly a square with 2 meter sides	square 2
+go up two meters then come back down two meters	up 2;down 2
+fly forward 4 meters and come back 4 meters	forward 4;back 4
+draw a big circle of radius 3 meters	circle 3
+iki metrelik bir kare çiz ve in	square 2;land

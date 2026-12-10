@@ -1,0 +1,287 @@
+"""Synthetic training data for the three small tasks one tiny LM learns.
+
+  D: drone command (English or Turkish)  ->  DSL plan, e.g. "square 2;land"
+  C: coach sentence for the sumo robot   ->  style word, e.g. "aggressive"
+  S: sumo robot state string             ->  action word, e.g. "push"
+
+Every example is one line:  "<task>:<input>><output>\n"
+"""
+import itertools
+import random
+
+from .dsl import fmt
+
+# --------------------------------------------------------------------- numbers
+EN_WORDS = {0.5: ["half a"], 1: ["one"], 1.5: ["one and a half"], 2: ["two"], 2.5: ["two and a half"],
+            3: ["three"], 4: ["four"], 5: ["five"]}
+TR_WORDS = {0.5: ["yarım"], 1: ["bir"], 1.5: ["bir buçuk"], 2: ["iki"], 2.5: ["iki buçuk"], 3: ["üç"],
+            3.5: ["üç buçuk"], 4: ["dört"], 5: ["beş"]}
+SIZES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
+ALTS = [0.5, 1, 1.5, 2, 2.5, 3]
+
+
+def en_num(v, r):
+    if v in EN_WORDS and r.random() < 0.3:
+        return r.choice(EN_WORDS[v])
+    return fmt(v)
+
+
+def tr_num(v, r):
+    if v in TR_WORDS and r.random() < 0.3:
+        return r.choice(TR_WORDS[v])
+    s = fmt(v)
+    return s.replace(".", ",") if r.random() < 0.6 else s
+
+
+def en_len(v, r):
+    n = en_num(v, r)
+    unit = r.choice(["meters", "meter", "m", "metres", " m", "meters"])
+    if n == "half a":
+        return "half a " + r.choice(["meter", "metre"])
+    if unit == "m" and n[0].isdigit():
+        return n + "m"
+    return f"{n} {unit.strip()}"
+
+
+def tr_len(v, r):
+    n = tr_num(v, r)
+    unit = r.choice(["metre", "metre", "m", "metrelik"])
+    if unit == "m" and n[0].isdigit():
+        return n + "m"
+    return f"{n} {unit}"
+
+
+# --------------------------------------------------------------------- drone steps
+def en_step(kind, r):
+    """Returns (english text, dsl step)."""
+    if kind == "square":
+        s = r.choice(SIZES); L = en_len(s, r)
+        t = r.choice([f"fly a {L} square", f"draw a square of {L}", f"make a {L} square",
+                      f"do a square with side {L}", f"square of {L}", f"fly in a square of {L}",
+                      f"trace a {L} square"])
+        return t, f"square {fmt(s)}"
+    if kind == "triangle":
+        s = r.choice(SIZES); L = en_len(s, r)
+        t = r.choice([f"fly a {L} triangle", f"draw a triangle of {L}", f"make a triangle with side {L}",
+                      f"do a {L} triangle"])
+        return t, f"triangle {fmt(s)}"
+    if kind == "circle":
+        s = r.choice(SIZES[:6]); L = en_len(s, r)
+        t = r.choice([f"fly a circle with radius {L}", f"draw a circle of radius {L}", f"make a {L} radius circle",
+                      f"circle with a radius of {L}", f"do a circle, radius {L}"])
+        return t, f"circle {fmt(s)}"
+    if kind == "rect":
+        w, h = r.choice(SIZES), r.choice(SIZES)
+        a, b = en_num(w, r), en_num(h, r)
+        t = r.choice([f"fly a {a} by {b} rectangle", f"draw a rectangle {a} by {b} meters",
+                      f"make a {a} x {b} rectangle", f"rectangle of {a} by {b} m"])
+        return t, f"rect {fmt(w)} {fmt(h)}"
+    if kind in ("forward", "back", "left", "right"):
+        d = r.choice(SIZES); L = en_len(d, r)
+        words = {"forward": ["go forward", "move forward", "fly forward", "move ahead", "go straight"],
+                 "back": ["go back", "move backward", "fly backwards", "reverse"],
+                 "left": ["go left", "move left", "fly to the left", "strafe left"],
+                 "right": ["go right", "move right", "fly to the right", "strafe right"]}[kind]
+        return f"{r.choice(words)} {L}", f"{kind} {fmt(d)}"
+    if kind in ("up", "down"):
+        d = r.choice([0.5, 1, 1.5, 2]); L = en_len(d, r)
+        words = {"up": ["go up", "climb", "rise", "fly up", "ascend"],
+                 "down": ["go down", "descend", "drop", "fly down"]}[kind]
+        return f"{r.choice(words)} {L}", f"{kind} {fmt(d)}"
+    if kind == "hover":
+        s = r.randint(1, 10)
+        n = en_num(s, r) if s <= 5 else str(s)
+        t = r.choice([f"hover for {n} seconds", f"wait {n} seconds", f"stay still for {n} s",
+                      f"hover {n} seconds", f"pause for {n} seconds"])
+        return t, f"hover {s}"
+    if kind == "goto":
+        x, y = r.randint(-5, 5), r.randint(-5, 5)
+        t = r.choice([f"go to x {x} y {y}", f"fly to point {x} {y}", f"go to position {x}, {y}",
+                      f"move to {x} {y}"])
+        return t, f"goto {x} {y}"
+    if kind == "land":
+        return r.choice(["land", "come down and land", "touch down", "land now", "land safely"]), "land"
+    if kind == "takeoff":
+        z = r.choice(ALTS); L = en_len(z, r)
+        return r.choice([f"take off to {L}", f"take off to a height of {L}", f"lift off to {L}"]), f"takeoff {fmt(z)}"
+    raise KeyError(kind)
+
+
+def tr_step(kind, r):
+    if kind == "square":
+        s = r.choice(SIZES); L = tr_len(s, r)
+        t = r.choice([f"{L} kare çiz", f"kenarı {L} olan bir kare çiz", f"{L} bir kare yap",
+                      f"{L} kenarlı kare uç", f"kare çiz {L}"])
+        return t, f"square {fmt(s)}"
+    if kind == "triangle":
+        s = r.choice(SIZES); L = tr_len(s, r)
+        return r.choice([f"{L} üçgen çiz", f"kenarı {L} olan üçgen yap", f"{L} bir üçgen uç"]), f"triangle {fmt(s)}"
+    if kind == "circle":
+        s = r.choice(SIZES[:6]); L = tr_len(s, r)
+        return r.choice([f"yarıçapı {L} olan bir daire çiz", f"{L} yarıçaplı daire çiz",
+                         f"{L} yarıçaplı bir çember uç"]), f"circle {fmt(s)}"
+    if kind == "rect":
+        w, h = r.choice(SIZES), r.choice(SIZES)
+        a, b = tr_num(w, r), tr_num(h, r)
+        return r.choice([f"{a} x {b} dikdörtgen çiz", f"{a} çarpı {b} metre dikdörtgen yap",
+                         f"{a} x {b} metrelik dikdörtgen uç"]), f"rect {fmt(w)} {fmt(h)}"
+    if kind in ("forward", "back", "left", "right"):
+        d = r.choice(SIZES); L = tr_len(d, r)
+        words = {"forward": ["ileri git", "ileri uç", "düz git"], "back": ["geri git", "geri uç"],
+                 "left": ["sola git", "sola uç"], "right": ["sağa git", "sağa uç"]}[kind]
+        w = r.choice(words)
+        return (f"{L} {w}" if r.random() < 0.7 else f"{w} {L}"), f"{kind} {fmt(d)}"
+    if kind in ("up", "down"):
+        d = r.choice([0.5, 1, 1.5, 2]); L = tr_len(d, r)
+        w = r.choice({"up": ["yüksel", "yukarı çık"], "down": ["alçal", "aşağı in"]}[kind])
+        return f"{L} {w}", f"{kind} {fmt(d)}"
+    if kind == "hover":
+        s = r.randint(1, 10)
+        n = tr_num(s, r) if s <= 5 else str(s)
+        return r.choice([f"{n} saniye bekle", f"{n} saniye havada dur", f"{n} saniye askıda kal"]), f"hover {s}"
+    if kind == "goto":
+        x, y = r.randint(-5, 5), r.randint(-5, 5)
+        return r.choice([f"x {x} y {y} noktasına git", f"{x} {y} konumuna uç"]), f"goto {x} {y}"
+    if kind == "land":
+        return r.choice(["in", "iniş yap", "yere in", "güvenli iniş yap"]), "land"
+    if kind == "takeoff":
+        z = r.choice(ALTS); L = tr_len(z, r)
+        return r.choice([f"{L} yüksekliğe kalk", f"{L} havalan", f"{L} yükseğe çık"]), f"takeoff {fmt(z)}"
+    raise KeyError(kind)
+
+
+SHAPE_KINDS = ["square", "triangle", "circle", "rect"]
+KINDS = SHAPE_KINDS * 3 + ["forward", "back", "left", "right", "up", "down", "hover", "goto", "land", "takeoff"]
+
+
+def drone_example(r):
+    tr = r.random() < 0.35
+    step = tr_step if tr else en_step
+    n = r.choices([1, 2, 3], [0.4, 0.4, 0.2])[0]
+    texts, dsl = [], []
+    kinds = [r.choice([k for k in KINDS if k not in ("land", "takeoff")]) for _ in range(n)]
+    if r.random() < 0.15:
+        kinds = ["takeoff"] + kinds
+    if r.random() < 0.45:
+        kinds.append("land")
+    for k in kinds:
+        t, d = step(k, r)
+        if k in SHAPE_KINDS and r.random() < 0.15:  # repeats
+            times = r.choice([2, 3])
+            if tr:
+                t += r.choice([f" {times} kez", f" {times} defa", f" {tr_num(times, r)} kere"])
+            else:
+                t += r.choice([" twice" if times == 2 else " three times", f" {times} times"])
+            d += f" x{times}"
+        texts.append(t)
+        dsl.append(d)
+    # altitude modifier on the first movement ("at 1.5 meters")
+    if kinds[0] != "takeoff" and r.random() < 0.35:
+        z = r.choice(ALTS)
+        if tr:
+            texts[0] = f"{tr_len(z, r)} yükseklikte {texts[0]}"
+        else:
+            texts[0] += r.choice([f" at {en_len(z, r)}", f" at {en_len(z, r)} height",
+                                  f" at an altitude of {en_len(z, r)}"])
+        dsl = [f"takeoff {fmt(z)}"] + dsl
+    joins = [" sonra ", " ve sonra ", " ardından ", ", sonra ", ", "] if tr else \
+        [" then ", " and then ", ", then ", ", ", " after that ", " and "]
+    text = texts[0]
+    for t in texts[1:]:
+        text += r.choice(joins) + t
+    if r.random() < 0.2:
+        text = (r.choice(["lütfen ", "drone ", "hadi "]) if tr else r.choice(["please ", "drone, ", "ok drone "])) + text
+    if r.random() < 0.1:
+        text += " lütfen" if tr else " please"
+    return f"D:{text}", ";".join(dsl)
+
+
+# --------------------------------------------------------------------- sumo
+STYLES = {
+    "aggressive": ["be aggressive", "attack hard", "push him out", "go for the knockout", "fight hard",
+                   "attack the opponent", "push the other robot", "agresif ol", "saldır", "rakibi it",
+                   "sert oyna", "rakibe saldır", "rakibi ringden at"],
+    "defensive": ["be careful", "stay in the center", "play safe", "do not fall", "defend", "stay safe",
+                  "dikkatli ol", "ortada kal", "güvenli oyna", "düşme", "savunma yap", "merkezde kal"],
+    "explore": ["move around a lot", "cover the whole ring", "explore the ring", "win on coverage",
+                "walk everywhere", "ringi gez", "çok hareket et", "her yeri dolaş", "ringin her yerine git"],
+    "balanced": ["play normally", "balanced strategy", "normal mode", "just wrestle", "normal oyna",
+                 "dengeli oyna", "normal mod"],
+}
+SHORT = {"aggressive": "agg", "defensive": "def", "explore": "exp", "balanced": "bal"}
+
+
+def coach_example(r):
+    style = r.choice(list(STYLES))
+    t = r.choice(STYLES[style])
+    if r.random() < 0.3:
+        t = r.choice(["please ", "robot, ", "ok ", "now ", "hadi ", "lütfen "]) + t
+    if r.random() < 0.2:
+        t += r.choice([" please", " now", " lütfen", "!"])
+    return f"C:{t}", style
+
+
+SUMO_FIELDS = {
+    "sty": ["agg", "def", "exp", "bal"],
+    "opp": ["left", "center", "right", "none"],
+    "dist": ["near", "mid", "far"],
+    "me": ["up", "fallen"],
+    "edge": ["safe", "near"],
+    "t": ["early", "mid", "late"],
+}
+SUMO_ACTIONS = ["get_up", "back_to_center", "push", "advance", "turn_left", "turn_right", "search", "explore"]
+
+
+def sumo_teacher(s):
+    """The rule policy that the LM learns to imitate (knowledge distillation)."""
+    if s["me"] == "fallen":
+        return "get_up"
+    close_front = s["opp"] == "center" and s["dist"] == "near"
+    if s["edge"] == "near":
+        return "push" if (s["sty"] == "agg" and close_front) else "back_to_center"
+    if s["opp"] == "none":
+        if s["sty"] == "exp" or s["t"] == "late":
+            return "explore"  # coverage decides the match on time-out
+        return "search"
+    if s["opp"] in ("left", "right"):
+        if s["sty"] == "exp" and s["dist"] == "far":
+            return "explore"
+        return "turn_" + s["opp"]
+    if close_front:
+        return "push"
+    if s["sty"] == "def" and s["dist"] == "far":
+        return "search"
+    if s["sty"] == "exp" and s["dist"] == "far":
+        return "explore"
+    return "advance"
+
+
+def sumo_state_str(s):
+    return " ".join(f"{k}={s[k]}" for k in SUMO_FIELDS)
+
+
+def all_sumo_states():
+    keys = list(SUMO_FIELDS)
+    for vals in itertools.product(*SUMO_FIELDS.values()):
+        yield dict(zip(keys, vals))
+
+
+def sumo_example(r):
+    s = {k: r.choice(v) for k, v in SUMO_FIELDS.items()}
+    return f"S:{sumo_state_str(s)}", sumo_teacher(s)
+
+
+# --------------------------------------------------------------------- dataset
+def make_dataset(n, seed=0, mix=(0.75, 0.1, 0.15)):
+    r = random.Random(seed)
+    gens = [drone_example, coach_example, sumo_example]
+    out = []
+    for _ in range(n):
+        g = r.choices(gens, mix)[0]
+        x, y = g(r)
+        out.append((x.lower().replace(">", " "), y))
+    return out
+
+
+def fmt_example(x, y=None):
+    return f"{x}>" if y is None else f"{x}>{y}\n"

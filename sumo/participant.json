@@ -1,0 +1,5 @@
+{
+  "name": "TinyLM Wrestler",
+  "description": "NAO whose strategy is chosen by a 230K-parameter language model (stories260K architecture)",
+  "country": "TR"
+}

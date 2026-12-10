@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny LM robot pilots</title>
+<meta name="claude:search" content="Project website for a university assignment where a 230K-parameter Llama language model, the stories260K architecture, turns English or Turkish sentences into robot commands. Type a drone command and watch the planned flight path drawn on graph paper, or set a sumo robot's situation and see the strategy the tiny model picks. Includes the pipeline, results tables and how to run the Webots simulations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-technical: a student project shown to a professor, clear and confident
+   IDEA a drone mission-planning sheet: engineering graph paper with the flight plan drawn in orange
+   PICTURE the live planner: type a sentence, the tiny LM writes the plan, the path is plotted and flown
+   COLOUR white paper, prussian blue grid and ink, signal orange path; night is a dark blue plotting table
+   TYPE Archivo wide 800 for titles, Archivo for text, IBM Plex Mono for model output
+   LAYOUT title band, then the planner full width (input over a wide map, output column right); stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--paper:light-dark(#f6f8fc,#111c31);--ink:light-dark(#10131a,#e8edf7);--muted:light-dark(#4a5368,#a3aec4);--blue:light-dark(#0b4f8a,#7fb3ff);--grid:light-dark(#dbe5f3,#1e2d4a);--grid2:light-dark(#b9cbe6,#2b4068);--orange:#ff5a1f;--line:light-dark(#d5dceb,#26375a);--ok:light-dark(#0a7a46,#4fd18f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{max-width:68ch;margin:0 0 1em}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 1em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-stretch:112%;margin-right:auto}
+nav a{text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover{color:var(--orange)}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:22px}
+.lede{font-size:18px;color:var(--muted)}
+.team{font-size:15px;color:var(--muted);margin:0}
+.team b{color:var(--ink)}
+.planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:stretch}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input[type=text]{flex:1 1 260px;font:16px Archivo,sans-serif;padding:12px 14px;border:1.5px solid var(--grid2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--orange) 60%,transparent);outline-offset:2px}
+button{font:600 16px Archivo,sans-serif;min-height:48px;padding:0 20px;border-radius:8px;border:0;background:var(--orange);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:var(--bg);color:var(--blue);border:1px solid var(--grid2);font:500 14px Archivo,sans-serif;min-height:36px;padding:0 12px;border-radius:18px}
+.chip:hover{border-color:var(--orange);color:var(--orange);filter:none}
+.fig{position:relative;min-height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.out dt{font-size:13px;color:var(--muted);margin-top:12px}
+.out dt:first-child{margin-top:0}
+.out dd{margin:2px 0 0}
+.dsl{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;color:var(--orange);overflow-wrap:anywhere}
+.json{max-height:190px;overflow:auto;font-size:13px;margin:0}
+.status{font-size:14px;color:var(--muted)}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 10px;counter-reset:s}
+.st{background:var(--bg);border:1.5px solid var(--grid2);border-radius:10px;padding:14px;position:relative}
+.st:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:10px;height:2px;background:var(--orange)}
+.st b{display:block;font-stretch:112%;font-size:17px;margin-bottom:4px}
+.st span{font-size:14px;color:var(--muted)}
+.st .mono{display:block;margin-top:8px;font-size:13px;color:var(--blue);overflow-wrap:anywhere}
+.st.lm{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--bg))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.sumo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0}
+label{font-size:14px;color:var(--muted);display:block}
+select{width:100%;font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--grid2);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:3px}
+.action{font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,4vw,38px);font-weight:600;color:var(--orange);margin:4px 0}
+.ring{aspect-ratio:1;width:100%;max-width:300px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.win{color:var(--ok);font-weight:700}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin:18px 0}
+.res div{border-top:3px solid var(--blue);padding-top:8px}
+.res b{display:block;font-stretch:112%;font-size:clamp(26px,3.5vw,34px)}
+.res span{font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+@media(max-width:900px){.planner,.sumo{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:minmax(0,1fr)}.st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-11px;width:2px;height:10px}}
+@media(max-width:700px){.head,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Tiny LM robot pilots</b><a href="#planner">Drone demo</a><a href="#how">How it works</a><a href="#sumo">Sumo</a><a href="#results">Results</a><a href="#models">Models</a><a href="#run">Run it</a></div></nav>
+
+<section class="band paper" id="planner">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>A 230K-parameter language model that flies a drone</h1>
+    <p class="lede">Type a command in English or Turkish. A tiny Llama model with the stories260K shape writes a flight plan, and the plan is drawn below. The model runs right here in your browser, with no server and no cloud LLM.</p>
+   </div>
+   <p class="team"><b>Qunoo A K Taweel</b> (23291712)<br><b>Zeynep Arican</b> (24290319)<br>Software for AI, second assignment</p>
+  </div>
+  <div class="planner">
+   <div>
+    <form id="f"><input type="text" id="cmd" value="fly a 2 meter square at 1.5 meters then land" aria-label="Drone command" autocomplete="off"><button id="go" disabled>Plan flight</button></form>
+    <div class="chips" id="chips"></div>
+    <div class="fig"><canvas id="map"></canvas></div>
+   </div>
+   <dl class="panel out">
+    <dt>Model status</dt><dd class="status" id="status">Loading the model (about 1 MB)…</dd>
+    <dt>Tiny LM output (our command language)</dt><dd class="dsl" id="dsl">…</dd>
+    <dt>Checked plan (JSON sent to the drone)</dt><dd><pre class="json" id="json">…</pre></dd>
+    <dt>Path</dt><dd id="pathinfo">…</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>The model plans, ordinary control code flies</h2>
+  <p>The language model runs once per command (drone) or once per motion (sumo). It never sits inside the fast control loop, which runs every 8 ms in Webots. That keeps the robot stable even if the model makes a mistake, and a validator catches bad plans before they reach the motors.</p>
+  <div class="pipe">
+   <div class="st"><b>Sentence</b><span>English or Turkish, typed (or spoken, with Moonshine)</span><span class="mono">“1,5 metre yükseklikte 2 metre kare çiz”</span></div>
+   <div class="st lm"><b>Tiny LM</b><span>Llama, 5 layers, dim 64, 8 heads, 4 KV heads: the stories260K shape</span><span class="mono">230,784 parameters</span></div>
+   <div class="st"><b>Command language</b><span>short text the model can learn easily</span><span class="mono">takeoff 1.5;square 2</span></div>
+   <div class="st"><b>Validator</b><span>grammar and safety limits; falls back to rules, then to “hover, land”</span><span class="mono">JSON plan</span></div>
+   <div class="st"><b>Robot</b><span>waypoints and PID for the Mavic 2 Pro, motion files for the NAO</span><span class="mono">Webots</span></div>
+  </div>
+  <p class="note">One model learns three jobs at once: drone commands (D), sumo coach sentences (C) and sumo states (S).</p>
+ </div>
+</section>
+
+<section class="band paper" id="sumo">
+ <div class="wrap">
+  <h2>In the sumo ring the same model picks the next move</h2>
+  <p>For the webots.cloud Humanoid Robot Wrestling competition, our NAO describes what it sees in a short line of text and the tiny LM answers with one of eight actions. A coach sentence before the match sets the style. Try it:</p>
+  <div class="sumo">
+   <div class="panel">
+    <form id="cf"><input type="text" id="coach" value="be aggressive but do not fall" aria-label="Coach sentence"><button id="cgo" disabled>Set style</button></form>
+    <div class="sel" id="sels"></div>
+    <label>State string sent to the model</label>
+    <div class="mono" id="sstate" style="overflow-wrap:anywhere">…</div>
+    <label style="margin-top:12px">Tiny LM picks</label>
+    <div class="action" id="saction">…</div>
+   </div>
+   <div class="panel" style="display:grid;place-items:center"><svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Top view of the ring showing our robot and the opponent"></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="results">
+ <div class="wrap">
+  <h2 id="rtitle">Results</h2>
+  <div class="res" id="tiles"></div>
+  <div class="scroll"><table id="rtable"><thead><tr><th>Test set</th><th class="n">Commands</th><th class="n">Tiny LM exact</th><th class="n">Regex rules exact</th><th class="n">Tiny LM valid</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Exact means the whole plan matches the correct one. Handwritten commands were written by us and use phrasings that are not in the training templates. Drone flight results in Webots come from <code>scripts/plot_flight.py</code> after running the simulation.</p>
+ </div>
+</section>
+
+<section class="band paper" id="models">
+ <div class="wrap two">
+  <div>
+   <h2>Small models from our course list</h2>
+   <p>Every model we were given is built for very small hardware, so we built the whole project around a model that could live on a microcontroller.</p>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Resource</th><th>How we use it</th></tr></thead>
+   <tbody>
+    <tr><td>stories260K (llama2.c)</td><td>Our model has the same architecture. <code>train.py --init</code> fine-tunes the original checkpoint.</td></tr>
+    <tr><td>TinyStories 260K on Cortex-M7</td><td>Shows that this size runs at about 87 tokens/s on an STM32. Our int8 weights take about 225 KB.</td></tr>
+    <tr><td>Helsinki-NLP OPUS-MT</td><td>Optional Turkish-to-English step (<code>tinyllm/translate.py</code>). The model also reads Turkish directly.</td></tr>
+    <tr><td>Tatoeba MT</td><td>Source of real Turkish sentence pairs for testing translation.</td></tr>
+    <tr><td>BabyLM</td><td>Larger small-data model, planned as a comparison.</td></tr>
+    <tr><td>Moonshine Micro</td><td>Speech-to-text front end for spoken commands (future work).</td></tr>
+    <tr><td>Wokwi, Mokxi</td><td>Microcontroller simulators, the next step for running the model on a simulated ESP32 or STM32.</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="run">
+ <div class="wrap two">
+  <div>
+   <h2>Run it yourself</h2>
+   <p>Everything is in the GitHub repository. Python 3.10+ and Webots R2025a.</p>
+   <pre>pip install -r requirements.txt
+python -m tinyllm.train      # about 40 min on a laptop CPU
+python -m tinyllm.export
+python -m tinyllm.evaluate
+python -m tinyllm.cli "fly a 2 m circle then land"</pre>
+  </div>
+  <div>
+   <h3>Drone in Webots</h3>
+   <p>Open <code>webots/worlds/drone_path.wbt</code>. Change the command in the Mavic's <code>customData</code> field and reset the simulation. Then plot the flight with <code>python scripts/plot_flight.py</code>.</p>
+   <h3>Sumo</h3>
+   <p>Run <code>scripts/package_sumo.sh</code> and copy <code>sumo/participant</code> into a fork of the cyberbotics wrestling template.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Qunoo A K Taweel (23291712) and Zeynep Arican (24290319). Webots, NAO and Mavic 2 Pro models belong to their owners. stories260K architecture from Andrej Karpathy's llama2.c.</div></footer>
+
+<script src="tinyllm.js"></script>
+<script src="model/results.js"></script>
+<script src="model/weights.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const EX = ["fly a 2 meter square at 1.5 meters then land", "draw a circle of radius 1.5 m twice", "go forward 3 meters then go left 2 meters then land",
+  "1,5 metre yükseklikte 2 metre kare çiz", "3 x 2 dikdörtgen çiz sonra in", "fly a 3m triangle then hover for 2 seconds then land"];
+$("chips").innerHTML = EX.map((e, i) => `<button type="button" class="chip" data-i="${i}">${esc(e)}</button>`).join("");
+const lib = window.TinyLMLib;
+let lm = null, wps = [], anim = 0, t0 = 0;
+
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#888"; }
+
+function drawMap(progress) {
+  const c = $("map"), W = c.clientWidth, H = c.clientHeight, dpr = window.devicePixelRatio || 1;
+  c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = css("--bg"); g.fillRect(0, 0, W, H);
+  const pts = wps.length ? wps : [[0, 0, 0]];
+  let xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  let minx = Math.min(...xs, -1), maxx = Math.max(...xs, 1), miny = Math.min(...ys, -1), maxy = Math.max(...ys, 1);
+  const pad = 48, sc = Math.min((W - 2 * pad) / (maxy - miny), (H - 2 * pad) / (maxx - minx));
+  // screen: forward (+x) points up, left (+y) points left
+  const cx = (W + (maxy + miny) * sc) / 2, cy = (H + (maxx + minx) * sc) / 2;
+  const P = (x, y) => [cx - y * sc, cy - x * sc];
+  g.lineWidth = 1;
+  for (let m = Math.floor(minx) - 3; m <= maxx + 3; m++) { const [, yy] = P(m, 0); g.strokeStyle = m === 0 ? css("--grid2") : css("--grid"); g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); }
+  for (let m = Math.floor(miny) - 6; m <= maxy + 6; m++) { const [xx] = P(0, m); g.strokeStyle = m === 0 ? css("--grid2") : css("--grid"); g.beginPath(); g.moveTo(xx, 0); g.lineTo(xx, H); g.stroke(); }
+  g.fillStyle = css("--muted"); g.font = "13px Archivo, sans-serif";
+  g.fillText("1 square = 1 m   ↑ forward (+x)   ← left (+y)", 12, H - 12);
+  if (!wps.length) return;
+  g.strokeStyle = css("--orange"); g.lineWidth = 3; g.lineJoin = "round"; g.setLineDash([]);
+  g.beginPath(); pts.forEach((p, i) => { const [a, b] = P(p[0], p[1]); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.stroke();
+  const [sx, sy] = P(0, 0);
+  g.fillStyle = css("--blue"); g.beginPath(); g.arc(sx, sy, 7, 0, 7); g.fill();
+  g.fillStyle = css("--ink"); g.font = "600 13px Archivo, sans-serif"; g.fillText("start", sx + 10, sy + 18);
+  // drone position along the path
+  const segs = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); segs.push(d); total += d; }
+  let target = total * progress, i = 0;
+  while (i < segs.length - 1 && target > segs[i]) { target -= segs[i]; i++; }
+  const f = segs[i] ? Math.min(1, target / segs[i]) : 1, a = pts[i], b = pts[i + 1] || a;
+  const x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, z = a[2] + (b[2] - a[2]) * f;
+  const [dx, dy] = P(x, y);
+  g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(dx, dy + 4 + z * 6, 12, 5, 0, 0, 7); g.fill();
+  g.save(); g.translate(dx, dy - z * 6); g.strokeStyle = css("--ink"); g.lineWidth = 2.5;
+  for (const [ox, oy] of [[-9, -9], [9, -9], [-9, 9], [9, 9]]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(ox, oy); g.stroke(); g.beginPath(); g.arc(ox, oy, 5, 0, 7); g.stroke(); }
+  g.fillStyle = css("--orange"); g.fillRect(-4, -4, 8, 8); g.restore();
+  g.fillStyle = css("--ink"); g.font = "600 13px Archivo, sans-serif"; g.fillText(`z ${z.toFixed(1)} m`, dx + 16, dy - z * 6 - 10);
+}
+
+function loop(ts) { if (!t0) t0 = ts; const p = Math.min(1, (ts - t0) / Math.max(2500, wps.length * 160)); drawMap(p); if (p < 1) anim = requestAnimationFrame(loop); }
+function fly() { cancelAnimationFrame(anim); t0 = 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches) drawMap(1); else anim = requestAnimationFrame(loop); }
+
+function plan(text) {
+  const clean = text.toLowerCase().replace(/>/g, " ").split(/\s+/).filter(Boolean).join(" ");
+  const t = performance.now(); const raw = lm.complete(`d:${clean}>`); const ms = performance.now() - t;
+  $("dsl").textContent = raw || "(empty)";
+  try {
+    const acts = lib.parseDSL(raw);
+    wps = lib.toWaypoints(acts);
+    $("json").textContent = JSON.stringify({ actions: acts }, null, 1);
+    let len = 0; for (let i = 1; i < wps.length; i++) len += Math.hypot(wps[i][0] - wps[i - 1][0], wps[i][1] - wps[i - 1][1], wps[i][2] - wps[i - 1][2]);
+    $("pathinfo").textContent = `${wps.length} waypoints, ${len.toFixed(1)} m of flight. Model took ${ms.toFixed(0)} ms.`;
+  } catch (e) {
+    wps = []; $("json").textContent = `Rejected by the validator: ${e.message}. The robot would fall back to the rule parser, then to "hover 3;land".`;
+    $("pathinfo").textContent = `Model took ${ms.toFixed(0)} ms.`;
+  }
+  fly();
+}
+
+// ---------------- sumo
+const FIELDS = { opp: ["left", "center", "right", "none"], dist: ["near", "mid", "far"], me: ["up", "fallen"], edge: ["safe", "near"], t: ["early", "mid", "late"] };
+const NAMES = { opp: "Opponent seen", dist: "Distance", me: "Our robot", edge: "Ring edge", t: "Match time" };
+const SHORT = { aggressive: "agg", defensive: "def", explore: "exp", balanced: "bal" };
+let style = "aggressive";
+$("sels").innerHTML = Object.entries(FIELDS).map(([k, v]) => `<div><label for="s_${k}">${NAMES[k]}</label><select id="s_${k}">${v.map((o) => `<option>${o}</option>`).join("")}</select></div>`).join("");
+$("s_opp").value = "center"; $("s_dist").value = "near";
+function ring(s) {
+  const ang = { left: -0.6, center: 0, right: 0.6 }[s.opp], d = { near: 45, mid: 80, far: 115 }[s.dist];
+  const me = s.edge === "near" ? [150, 245] : [150, 175];
+  let opp = "";
+  if (s.opp !== "none") { const ox = me[0] + Math.sin(ang) * d, oy = me[1] - Math.cos(ang) * d; opp = `<circle cx="${ox}" cy="${oy}" r="16" fill="#c1121f"/><text x="${ox}" y="${oy - 24}" text-anchor="middle" font-size="14" fill="currentColor">opponent</text>`; }
+  $("ring").innerHTML = `<circle cx="150" cy="150" r="140" fill="none" stroke="var(--grid2)" stroke-width="10"/><circle cx="150" cy="150" r="128" fill="var(--paper)"/>
+  <path d="M${me[0]} ${me[1]} l-60 -110 a125 125 0 0 1 120 0z" fill="var(--orange)" opacity=".12"/>${opp}
+  <circle cx="${me[0]}" cy="${me[1]}" r="16" fill="${s.me === "fallen" ? "var(--muted)" : "var(--blue)"}"/><text x="${me[0]}" y="${me[1] + 34}" text-anchor="middle" font-size="14" fill="currentColor">us${s.me === "fallen" ? " (fallen)" : ""}</text>`;
+}
+function sumo() {
+  const s = { sty: SHORT[style] }; for (const k in FIELDS) s[k] = $("s_" + k).value;
+  const str = Object.entries(s).map(([k, v]) => `${k}=${v}`).join(" ");
+  $("sstate").textContent = str; ring(s);
+  if (lm) $("saction").textContent = lm.complete(`s:${str}>`, 16).trim();
+}
+document.querySelectorAll("#sels select").forEach((el) => el.addEventListener("change", sumo));
+
+// ---------------- results
+const R = window.TINYLLM_RESULTS;
+if (R) {
+  const d = R.drone, hw = d["handwritten EN"].tinyllm, hwt = d["handwritten TR"].tinyllm;
+  $("rtitle").textContent = `The tiny LM understood ${Math.round(100 * (hw.exact * hw.n + hwt.exact * hwt.n) / (hw.n + hwt.n))}% of our handwritten commands, and the regex rules ${Math.round(100 * (d["handwritten EN"].regex.exact * hw.n + d["handwritten TR"].regex.exact * hwt.n) / (hw.n + hwt.n))}%`;
+  const tiles = [[R.params.toLocaleString("en"), "parameters"], [`${R.size_kb_int8} KB`, "weights as int8"], [`${R.latency_ms_drone_median} ms`, "per drone command (Python, CPU)"], [`${(100 * R.sumo_agreement).toFixed(0)}%`, "agreement with the sumo rule teacher"]];
+  $("tiles").innerHTML = tiles.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+  $("rtable").tBodies[0].innerHTML = Object.entries(d).map(([k, v]) => {
+    const a = v.tinyllm.exact, b = v.regex.exact;
+    return `<tr><td>${esc(k)}</td><td class="n">${v.tinyllm.n}</td><td class="n ${a >= b ? "win" : ""}">${Math.round(a * 100)}%</td><td class="n ${b > a ? "win" : ""}">${Math.round(b * 100)}%</td><td class="n">${Math.round(v.tinyllm.valid * 100)}%</td></tr>`;
+  }).join("") + `<tr><td>Sumo coach sentences (handwritten)</td><td class="n">${R.coach_n}</td><td class="n">${Math.round(R.coach_handwritten * 100)}%</td><td class="n">–</td><td class="n">–</td></tr>`;
+}
+
+// ---------------- boot
+$("f").addEventListener("submit", (e) => { e.preventDefault(); if (lm) plan($("cmd").value); });
+$("chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { $("cmd").value = EX[+b.dataset.i]; if (lm) plan($("cmd").value); } });
+$("cf").addEventListener("submit", (e) => { e.preventDefault(); if (!lm) return; const out = lm.complete(`c:${$("coach").value.toLowerCase().trim()}>`, 12).trim(); style = SHORT[out] ? out : "balanced"; sumo(); $("saction").insertAdjacentHTML("afterbegin", ""); $("cgo").textContent = `Style: ${style}`; });
+const ro = new ResizeObserver(() => drawMap(1)); ro.observe($("map"));
+sumo(); drawMap(1);
+setTimeout(() => {
+  try {
+    lm = new lib.TinyLM(window.TINYLLM_WEIGHTS);
+    $("status").textContent = `Ready: ${lm.nParams.toLocaleString("en")} parameters running in your browser.`;
+    $("go").disabled = false; $("cgo").disabled = false;
+    $("cgo").textContent = `Style: ${style}`;
+    plan($("cmd").value); sumo();
+  } catch (e) { $("status").textContent = "The model could not load: " + e.message; }
+}, 30);
+}
+</script>
+</body>
+</html>

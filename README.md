@@ -16,7 +16,7 @@ into robot commands, in English or Turkish:
 The model only **plans**. Normal control code (PID for the drone, motion files for the NAO) does the moving.
 A validator checks every plan; if it is wrong we fall back to regex rules, then to "hover and land".
 
-- Website with a live in-browser demo: [`docs/index.html`](docs/index.html) (open it in a browser)
+- Website with a live in-browser demo: <https://qanoo-taweel.github.io/webots-tinyllm-robots/> (or open [`docs/index.html`](docs/index.html) in a browser)
 - Report: [`report/report.pdf`](report/report.pdf)
 
 ## Quick start (5 minutes, no training needed)

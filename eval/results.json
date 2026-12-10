@@ -2,15 +2,15 @@
  "drone": {
   "synthetic EN": {
    "tinyllm": {
-    "n": 304,
+    "n": 307,
     "exact": 1.0,
     "valid": 1.0,
     "fails": []
    },
    "regex": {
-    "n": 304,
-    "exact": 0.33223684210526316,
-    "valid": 0.9111842105263158,
+    "n": 307,
+    "exact": 0.3257328990228013,
+    "valid": 0.9283387622149837,
     "fails": [
      [
       "rectangle of 1.5 by two and a half m",
@@ -443,11 +443,6 @@
       null
      ],
      [
-      "do a circle, radius two m",
-      "circle 2",
-      null
-     ],
-     [
       "please take off to one and a half m after that draw a rectangle 4 by 4 meters, then make a 3 meters square",
       "takeoff 1.5;rect 4 4;square 3",
       "takeoff 1;square 3"
@@ -496,11 +491,6 @@
       "fly a 4.5 by two and a half rectangle at 2.5 meter",
       "takeoff 2.5;rect 4.5 2.5",
       "takeoff 2.5"
-     ],
-     [
-      "do a two and a half m triangle",
-      "triangle 2.5",
-      null
      ],
      [
       "make a triangle with side 4 metres, then go to position 5, 2",
@@ -668,11 +658,6 @@
       "circle 2;right 3;triangle 1.5"
      ],
      [
-      "go to position 2, 0",
-      "goto 2 0",
-      null
-     ],
-     [
       "make a 2.5 x 2.5 rectangle twice at 0.5 meters",
       "takeoff 0.5;rect 2.5 2.5 x2",
       "takeoff 0.5"
@@ -706,11 +691,6 @@
       "drone, fly a 1.5 by 4.5 rectangle at 2 meter height and then trace a five m square",
       "takeoff 2;rect 1.5 4.5;square 5",
       "takeoff 2;square 5"
-     ],
-     [
-      "make a two and a half meters radius circle",
-      "circle 2.5",
-      null
      ],
      [
       "take off to a height of 0.5m and draw a circle of radius 0.5 m 3 times after that make a 3 m radius circle",
@@ -963,11 +943,6 @@
       "takeoff 1;triangle 2"
      ],
      [
-      "go to x -3 y -1",
-      "goto -3 -1",
-      null
-     ],
-     [
       "go back 4.5m after that draw a rectangle 2 by 3.5 meters",
       "back 4.5;rect 2 3.5",
       "back 4.5"
@@ -1026,21 +1001,66 @@
       "take off to a height of 1 meters, go straight two meters then land safely",
       "takeoff 1;forward 2;land",
       "takeoff 1;land"
+     ],
+     [
+      "ok drone rectangle of 3.5 by 0.5 m 2 times, fly a 5 meter triangle after that land now",
+      "rect 3.5 0.5 x2;triangle 5;land",
+      "triangle 5;land"
+     ],
+     [
+      "stay still for 10 s, then square of 0.5 metres after that move to 0 -5",
+      "hover 10;square 0.5;goto 0 -5",
+      "square 0.5"
+     ],
+     [
+      "lift off to 3 meters after that go right 2 meter, touch down",
+      "takeoff 3;right 2;land",
+      "right 2"
+     ],
+     [
+      "please do a one and a half meter triangle at 3 meter then land safely",
+      "takeoff 3;triangle 1.5;land",
+      "takeoff 3;land"
+     ],
+     [
+      "move forward two meters at 3 meter height, then make a 4.5 x 5 rectangle after that land safely",
+      "takeoff 3;forward 2;rect 4.5 5;land",
+      "takeoff 3;forward 2;land"
+     ],
+     [
+      "draw a square of 4 metres and move to -1 5 and then do a 1m triangle please",
+      "square 4;goto -1 5;triangle 1",
+      "square 4;triangle 1"
+     ],
+     [
+      "fly to point 5 -4 after that fly down 1.5 m and then strafe right 4 meter",
+      "goto 5 -4;down 1.5;right 4",
+      "down 1.5;right 4"
+     ],
+     [
+      "rectangle of 3 by 5 m, then do a 5m triangle, then come down and land",
+      "rect 3 5;triangle 5;land",
+      "triangle 5;land"
+     ],
+     [
+      "do a circle, radius 2.5 meters and make a 1m radius circle",
+      "circle 2.5;circle 1",
+      "circle 1"
      ]
     ]
    }
   },
   "synthetic TR": {
    "tinyllm": {
-    "n": 196,
+    "n": 193,
     "exact": 1.0,
     "valid": 1.0,
     "fails": []
    },
    "regex": {
-    "n": 196,
-    "exact": 0.04591836734693878,
-    "valid": 0.11224489795918367,
+    "n": 193,
+    "exact": 0.05181347150259067,
+    "valid": 0.12435233160621761,
     "fails": [
      [
       "3 metre yükseklikte bir buçuk metrelik yukarı çık",
@@ -1155,11 +1175,6 @@
      [
       "3.5m geri uç lütfen",
       "back 3.5",
-      null
-     ],
-     [
-      "4 metre bir üçgen uç",
-      "triangle 4",
       null
      ],
      [
@@ -1283,11 +1298,6 @@
       null
      ],
      [
-      "6 saniye askıda kal, iniş yap",
-      "hover 6;land",
-      null
-     ],
-     [
       "2 metre aşağı in, in lütfen",
       "down 2;land",
       null
@@ -1303,18 +1313,8 @@
       null
      ],
      [
-      "1,5 metre yarıçaplı bir çember uç",
-      "circle 1.5",
-      null
-     ],
-     [
       "iki metrelik yükseklikte 4,5 metre geri uç",
       "takeoff 2;back 4.5",
-      null
-     ],
-     [
-      "yarıçapı 2 metre olan bir daire çiz",
-      "circle 2",
       null
      ],
      [
@@ -1468,11 +1468,6 @@
       null
      ],
      [
-      "kare çiz 0,5 metre ve sonra in",
-      "square 0.5;land",
-      null
-     ],
-     [
       "2,5 x 1,5 dikdörtgen çiz, sola git yarım metrelik sonra -3 -4 konumuna uç, sonra in",
       "rect 2.5 1.5;left 0.5;goto -3 -4;land",
       null
@@ -1585,11 +1580,6 @@
      [
       "lütfen 2 metre yükseklikte 2.5 metre kenarlı kare uç 3 defa",
       "takeoff 2;square 2.5 x3",
-      null
-     ],
-     [
-      "-5 5 konumuna uç",
-      "goto -5 5",
       null
      ],
      [
@@ -1773,11 +1763,6 @@
       null
      ],
      [
-      "kare çiz 1 metre",
-      "square 1",
-      null
-     ],
-     [
       "0,5 metre yükseklikte dört metre sola uç, sonra geri uç üç buçuk metre sonra iniş yap",
       "takeoff 0.5;left 4;back 3.5;land",
       null
@@ -1795,11 +1780,6 @@
      [
       "yarım m kare çiz, sonra 0,5 metre kenarlı kare uç ve sonra güvenli iniş yap",
       "square 0.5;square 0.5;land",
-      null
-     ],
-     [
-      "2 metre yarıçaplı daire çiz",
-      "circle 2",
       null
      ],
      [
@@ -1853,11 +1833,6 @@
       "forward 3.5;right 1"
      ],
      [
-      "yarıçapı 0.5 metrelik olan bir daire çiz",
-      "circle 0.5",
-      null
-     ],
-     [
       "fly to point -2 5 at 0.5 meter height and fly in a square of 1.5 meter, strafe right three meter",
       "takeoff 0.5;goto -2 5;square 1.5;right 3",
       "takeoff 0.5;square 1.5;right 3"
@@ -1865,11 +1840,6 @@
      [
       "drone 1 metrelik yukarı çık lütfen",
       "up 1",
-      null
-     ],
-     [
-      "2 metrelik yarıçaplı bir çember uç",
-      "circle 2",
       null
      ],
      [
@@ -1895,11 +1865,6 @@
      [
       "kare çiz üç buçuk m ve sonra güvenli iniş yap",
       "square 3.5;land",
-      null
-     ],
-     [
-      "1,5m bir üçgen uç",
-      "triangle 1.5",
       null
      ],
      [
@@ -1975,6 +1940,41 @@
      [
       "yarım metre yükseklikte 0 0 konumuna uç ardından 0.5 x 1 metrelik dikdörtgen uç, sonra 1m yarıçaplı bir çember uç ve sonra in",
       "takeoff 0.5;goto 0 0;rect 0.5 1;circle 1;land",
+      null
+     ],
+     [
+      "1 metre yükseklikte yarıçapı 1 metre olan bir daire çiz",
+      "takeoff 1;circle 1",
+      null
+     ],
+     [
+      "1 çarpı iki metre dikdörtgen yap ve sonra bir buçuk m kare çiz",
+      "rect 1 2;square 1.5",
+      null
+     ],
+     [
+      "please fly in a square of 5 meters at an altitude of 2 meters then fly a circle with radius 2.5 m, then land now",
+      "takeoff 2;square 5;circle 2.5;land",
+      "square 5;circle 2.5;land"
+     ],
+     [
+      "1,5 metre yükseklikte 1.5 metre yarıçaplı daire çiz, iniş yap",
+      "takeoff 1.5;circle 1.5;land",
+      null
+     ],
+     [
+      "2,5 metre sağa uç ardından kenarı 1,5 metre olan bir kare çiz, sonra in lütfen",
+      "right 2.5;square 1.5;land",
+      null
+     ],
+     [
+      "yarım çarpı bir metre dikdörtgen yap, iniş yap",
+      "rect 0.5 1;land",
+      null
+     ],
+     [
+      "3 metre yükseklikte x 3 y 0 noktasına git sonra 4m ileri git",
+      "takeoff 3;goto 3 0;forward 4",
       null
      ]
     ]
@@ -2140,8 +2140,145 @@
      ]
     ]
    }
+  },
+  "handwritten, unseen only": {
+   "tinyllm": {
+    "n": 36,
+    "exact": 0.9444444444444444,
+    "valid": 1.0,
+    "fails": [
+     [
+      "go up two meters then come back down two meters",
+      "up 2;down 2",
+      "up 2;back 2"
+     ],
+     [
+      "draw a big circle of radius 3 meters",
+      "circle 3",
+      "right 3"
+     ]
+    ]
+   },
+   "regex": {
+    "n": 36,
+    "exact": 0.3888888888888889,
+    "valid": 0.5833333333333334,
+    "fails": [
+     [
+      "do a circle, radius 1.5 meters, then land",
+      "circle 1.5;land",
+      "land"
+     ],
+     [
+      "fly a 4 by 2 rectangle then hover for 5 seconds",
+      "rect 4 2;hover 5",
+      "hover 5"
+     ],
+     [
+      "move to 3 -2 then land",
+      "goto 3 -2;land",
+      "land"
+     ],
+     [
+      "go back 1.5 m after that touch down",
+      "back 1.5;land",
+      "back 1.5"
+     ],
+     [
+      "please draw a triangle of 2 meters three times",
+      "triangle 2 x3",
+      "triangle 2"
+     ],
+     [
+      "fly to point 0 0 and land",
+      "goto 0 0;land",
+      "land"
+     ],
+     [
+      "make a 2 x 3 rectangle twice",
+      "rect 2 3 x2",
+      null
+     ],
+     [
+      "2 metre kare çiz sonra in",
+      "square 2;land",
+      null
+     ],
+     [
+      "1,5 metre yükseklikte 2 metre kare çiz",
+      "takeoff 1.5;square 2",
+      null
+     ],
+     [
+      "3 metre ileri git sonra 2 metre sola git",
+      "forward 3;left 2",
+      null
+     ],
+     [
+      "iki metre yüksekliğe kalk ardından 3m üçgen çiz",
+      "takeoff 2;triangle 3",
+      null
+     ],
+     [
+      "4 x 2 dikdörtgen çiz ve sonra iniş yap",
+      "rect 4 2;land",
+      null
+     ],
+     [
+      "5 saniye bekle sonra yere in",
+      "hover 5;land",
+      null
+     ],
+     [
+      "kenarı 3 metre olan bir kare çiz 2 kez",
+      "square 3 x2",
+      null
+     ],
+     [
+      "lütfen 2 metre geri git sonra in",
+      "back 2;land",
+      null
+     ],
+     [
+      "x 2 y -1 noktasına git",
+      "goto 2 -1",
+      null
+     ],
+     [
+      "bir buçuk metre yarıçaplı daire çiz sonra in",
+      "circle 1.5;land",
+      null
+     ],
+     [
+      "1 metre alçal sonra 3 saniye havada dur",
+      "down 1;hover 3",
+      null
+     ],
+     [
+      "2,5 metre sağa git ardından kare çiz 1 metre",
+      "right 2.5;square 1",
+      null
+     ],
+     [
+      "yarım metre yükseklikte 1 metre üçgen çiz",
+      "takeoff 0.5;triangle 1",
+      null
+     ],
+     [
+      "go up two meters then come back down two meters",
+      "up 2;down 2",
+      "up 2;back 2"
+     ],
+     [
+      "iki metrelik bir kare çiz ve in",
+      "square 2;land",
+      null
+     ]
+    ]
+   }
   }
  },
+ "handwritten_in_training": 4,
  "coach_handwritten": 0.8461538461538461,
  "coach_fails": [
   [
@@ -2156,8 +2293,8 @@
   ]
  ],
  "sumo_agreement": 1.0,
- "latency_ms_drone_median": 40.1,
- "latency_ms_sumo_mean": 49.6,
+ "latency_ms_drone_median": 63.9,
+ "latency_ms_sumo_mean": 49.3,
  "params": 230784,
  "coach_n": 13,
  "size_kb_int8": 225,

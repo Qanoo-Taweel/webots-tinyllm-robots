@@ -43,7 +43,9 @@ def main():
     lm = lambda t: p.lm.complete(f"d:{p._clean(t)}>")
 
     # 1. synthetic test set (seed never used for training), split by language
-    synth = [(x[2:], y) for x, y in make_dataset(3000, seed=999) if x.startswith("d:")][:500]
+    train_inputs = {x for x, _ in make_dataset(80000, seed=1337)}  # same data as train.py
+    synth = [(x[2:], y) for x, y in make_dataset(4000, seed=999)
+             if x.startswith("d:") and x not in train_inputs][:500]  # only commands never seen in training
     tr_chars = set("çğıöşü")
     is_tr = lambda t: bool(set(t) & tr_chars) or any(w in t.split() for w in ("git", "in", "sonra", "çiz", "kare", "metre", "bekle", "yap", "uç"))
     sets = {
@@ -52,7 +54,10 @@ def main():
         "handwritten EN": [s for s in read_tsv("eval/handwritten_drone.tsv") if not is_tr(s[0])],
         "handwritten TR": [s for s in read_tsv("eval/handwritten_drone.tsv") if is_tr(s[0])],
     }
-    res = {"drone": {}}
+    hw_all = read_tsv("eval/handwritten_drone.tsv")
+    unseen = [s for s in hw_all if "d:" + " ".join(s[0].lower().split()) not in train_inputs]
+    res = {"drone": {}, "handwritten_in_training": len(hw_all) - len(unseen)}
+    sets["handwritten, unseen only"] = unseen
     for name, pairs in sets.items():
         res["drone"][name] = {"tinyllm": score(pairs, lm), "regex": score(pairs, regex_baseline)}
 

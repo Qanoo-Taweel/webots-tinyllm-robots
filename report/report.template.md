@@ -63,7 +63,7 @@ The policy was learned from a rule "teacher" (knowledge distillation). The teach
 - Sumo: the tiny LM agrees with the teacher on **{sumo:.1%}** of all 576 possible states.
 - Speed: **{drone_ms} ms** median per drone command in Python/NumPy on a laptop CPU.
 
-*Exact* means the whole plan is correct. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
+*Exact* means the whole plan is correct. The synthetic test commands come from a different random seed, and any command that also appears in the training data was removed. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. {hw_in} of the 40 handwritten commands happen to be identical to a training sentence, so the last row shows the other {hw_unseen} only. The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
 
 # 7. Limits and next steps
 

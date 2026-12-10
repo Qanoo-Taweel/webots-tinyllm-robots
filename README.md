@@ -10,7 +10,7 @@ into robot commands, in English or Turkish:
 |---|---|---|
 | Drone (Webots, DJI Mavic 2 Pro) | `fly a 2 meter square at 1.5 meters then land` | `takeoff 1.5;square 2;land` |
 | Drone | `1,5 metre yükseklikte 2 metre kare çiz` | `takeoff 1.5;square 2` |
-| Sumo coach (NAO wrestling) | `be aggressive but do not fall` | `aggressive` |
+| Sumo coach (NAO wrestling) | `attack hard and push him out` | `aggressive` |
 | Sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
 
 The model only **plans**. Normal control code (PID for the drone, motion files for the NAO) does the moving.

@@ -13,7 +13,7 @@ The tiny LM is the **strategy brain**, the motion files are the **muscles**.
 3. Tiny LM -> one of 8 actions -> NAO motion file.
 
 The LM learned the policy from a rule "teacher" (knowledge distillation). It agrees with the teacher on
-all 432 possible states (see `eval/results.json`). Next step: record games and retrain on the moves that won.
+all 576 possible states (see `eval/results.json`). Next step: record games and retrain on the moves that won.
 
 ## How to enter
 1. Click "Use this template" on <https://github.com/cyberbotics/wrestling> to make your own repo.

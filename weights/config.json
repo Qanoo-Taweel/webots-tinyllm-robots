@@ -1,0 +1,12 @@
+{
+ "dim": 64,
+ "n_layers": 5,
+ "n_heads": 8,
+ "n_kv_heads": 4,
+ "vocab_size": 55,
+ "max_seq_len": 512,
+ "tokenizer": {
+  "type": "char",
+  "chars": " !,-.0123456789:;=>_abcdefghijklmnopqrstuvwxyzçöüğış"
+ }
+}

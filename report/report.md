@@ -51,22 +51,23 @@ The Mavic 2 Pro controller reads the sentence from the robot's `customData`, cal
 
 Every time a NAO motion ends, the robot describes its situation: where the opponent is in the camera (left, centre, right, none) and how big it looks (near, mid, far), whether it has fallen (inertial unit), whether it is near the ring edge (GPS, if available), and the match time. The tiny LM picks one of 8 actions: `get_up`, `back_to_center`, `push`, `advance`, `turn_left`, `turn_right`, `search`, `explore`. Each action plays a NAO motion file.
 
-The policy was learned from a rule "teacher" (knowledge distillation). The teacher encodes the competition rules: get up first (to avoid the 10-second knock-out), never fight at the edge unless we are pushing, and explore late in the match because coverage decides a time-out. The coach sentence changes the style. **Our proposal for the competition** is to keep this structure and replace the teacher with real game results: record many games against the example robots, label the actions that led to a win, and retrain the same tiny model. It is fast enough (49.6 ms per decision) for the competition's 3-CPU limit and uses no GPU.
+The policy was learned from a rule "teacher" (knowledge distillation). The teacher encodes the competition rules: get up first (to avoid the 10-second knock-out), never fight at the edge unless we are pushing, and explore late in the match because coverage decides a time-out. The coach sentence changes the style. **Our proposal for the competition** is to keep this structure and replace the teacher with real game results: record many games against the example robots, label the actions that led to a win, and retrain the same tiny model. It is fast enough (49.3 ms per decision) for the competition's 3-CPU limit and uses no GPU.
 
 # 6. Results
 
 | Test set | Commands | Tiny LM exact | Regex rules exact | Tiny LM valid |
 |---|---:|---:|---:|---:|
-| synthetic EN | 304 | **100%** | 33% | 100% |
-| synthetic TR | 196 | **100%** | 5% | 100% |
+| synthetic EN | 307 | **100%** | 33% | 100% |
+| synthetic TR | 193 | **100%** | 5% | 100% |
 | handwritten EN | 24 | **92%** | 67% | 100% |
 | handwritten TR | 16 | **100%** | 0% | 100% |
+| handwritten, unseen only | 36 | **94%** | 39% | 100% |
 
 - Coach sentences we wrote ourselves: **85%** correct (13 sentences).
 - Sumo: the tiny LM agrees with the teacher on **100.0%** of all 576 possible states.
-- Speed: **40.1 ms** median per drone command in Python/NumPy on a laptop CPU.
+- Speed: **63.9 ms** median per drone command in Python/NumPy on a laptop CPU.
 
-*Exact* means the whole plan is correct. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. The tiny LM's mistakes on the handwritten set: "go up two meters then come back down two meters" gave `up 2;back 2` instead of `up 2;down 2`; "draw a big circle of radius 3 meters" gave `right 3` instead of `circle 3`. Both use words the training templates never contained ("come back down", "big").
+*Exact* means the whole plan is correct. The synthetic test commands come from a different random seed, and any command that also appears in the training data was removed. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. 4 of the 40 handwritten commands happen to be identical to a training sentence, so the last row shows the other 36 only. The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. The tiny LM's mistakes on the handwritten set: "go up two meters then come back down two meters" gave `up 2;back 2` instead of `up 2;down 2`; "draw a big circle of radius 3 meters" gave `right 3` instead of `circle 3`. Both use words the training templates never contained ("come back down", "big").
 
 # 7. Limits and next steps
 

@@ -19,7 +19,7 @@ vals = dict(
     vocab=cfg["vocab_size"], params=r["params"], examples=log["examples"], steps=log["steps"],
     minutes=round(log["seconds"] / 60), fp32=r["size_kb_fp32"], int8=r["size_kb_int8"],
     sumo_ms=r["latency_ms_sumo_mean"], drone_ms=r["latency_ms_drone_median"], table="\n".join(rows),
-    coach=r["coach_handwritten"], coach_n=r["coach_n"], sumo=r["sumo_agreement"], fails_note=note)
+    coach=r["coach_handwritten"], coach_n=r["coach_n"], sumo=r["sumo_agreement"], fails_note=note, hw_in=r["handwritten_in_training"], hw_unseen=40 - r["handwritten_in_training"])
 txt = open("report/report.template.md", encoding="utf-8").read()
 for k, v in vals.items():  # only known {key} or {key:fmt} fields are replaced
     import re

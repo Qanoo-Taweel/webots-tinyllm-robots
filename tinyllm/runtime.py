@@ -14,7 +14,7 @@ import time
 
 import numpy as np
 
-from .dsl import PlanError, parse_dsl, regex_baseline
+from .dsl import REJECT, LimitError, PlanError, parse_dsl, regex_baseline
 from .tokenizer import BOS, EOS, load_tokenizer
 from .data import SUMO_ACTIONS, STYLES, sumo_state_str, sumo_teacher
 
@@ -108,14 +108,21 @@ class CommandParser:
 
     @staticmethod
     def _clean(text):
-        return " ".join(text.lower().replace(">", " ").split())
+        text = text.lower().replace(">", " ").replace("'", "").replace("\u2019", "")  # don't -> dont
+        return " ".join(text.split())
 
     def drone(self, text):
         t0 = time.perf_counter()
         raw = self.lm.complete(f"d:{self._clean(text)}>")
         ms = (time.perf_counter() - t0) * 1000
         try:
-            return {"dsl": raw, "actions": parse_dsl(raw), "source": "llm", "ms": round(ms, 1)}
+            actions = parse_dsl(raw)
+            if raw.strip() == REJECT:
+                return {"dsl": raw, "actions": [], "refused": True, "source": "llm: refused (cannot or must not do this)",
+                        "ms": round(ms, 1)}
+            return {"dsl": raw, "actions": actions, "source": "llm", "ms": round(ms, 1)}
+        except LimitError as e:  # well formed but unsafe: refuse, never "fix" it with the regex rules
+            return {"dsl": raw, "actions": [], "refused": True, "source": f"refused by the validator ({e})", "ms": round(ms, 1)}
         except PlanError as e:
             fb = regex_baseline(text)
             try:

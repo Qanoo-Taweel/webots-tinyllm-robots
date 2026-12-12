@@ -8,34 +8,61 @@ into robot commands, in English or Turkish:
 
 | Robot | Sentence | Tiny LM output |
 |---|---|---|
-| Drone (Webots, DJI Mavic 2 Pro) | `fly a 2 meter square at 1.5 meters then land` | `takeoff 1.5;square 2;land` |
-| Drone | `1,5 metre yükseklikte 2 metre kare çiz` | `takeoff 1.5;square 2` |
-| Sumo coach (NAO wrestling) | `attack hard and push him out` | `aggressive` |
+| Drone (ArduCopter SITL, course `kontrol.py`) | `fly a 20 meter square at 10 meters then land` | `takeoff 10;square 20;land` |
+| Drone | `10 metre yükseklikte 20 metre kare çiz sonra in` | `takeoff 10;square 20;land` |
+| Sumo coach (NAO wrestling, Webots) | `attack hard and push him out` | `aggressive` |
 | Sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
 
-The model only **plans**. Normal control code (PID for the drone, motion files for the NAO) does the moving.
+The model only **plans**. Normal control code does the moving: for the drone that is the course starter code
+`kontrol.py` (`set_mode`, `arm`, `takeoff`, `goto`, `land`) and the ArduPilot autopilot; for the NAO it is motion files.
 A validator checks every plan; if it is wrong we fall back to regex rules, then to "hover and land".
 
 - Website with a live in-browser demo: <https://qanoo-taweel.github.io/webots-tinyllm-robots/> (or open [`docs/index.html`](docs/index.html) in a browser)
 - Report: [`report/report.pdf`](report/report.pdf)
+- Flights in ArduCopter SITL: [`eval/sitl_results.json`](eval/sitl_results.json), paths in [`eval/sitl/`](eval/sitl/)
 
-## Quick start (5 minutes, no training needed)
+## Quick start (no simulator, no training)
 
 The trained weights are already in `weights/`.
 
 ```bash
 pip install numpy
-python -m tinyllm.cli "fly a 2 m circle then land"
+python -m tinyllm.cli "fly a 20 m circle at 10 m then land"
+python ardupilot/llm_flight.py --dry-run "10 metre yükseklikte 20 metre kare çiz"   # shows the kontrol.py calls
 python -m tinyllm.cli --coach "dikkatli ol"
 ```
 
-## Run the drone in Webots
+## Fly the drone in the course simulator (ArduCopter SITL, Windows)
 
-1. Install **Webots R2025a** (free): <https://cyberbotics.com>
-2. `pip install numpy` for the Python that Webots uses.
-3. Open `webots/worlds/drone_path.wbt`. The drone flies the command in its `customData` field.
-4. To change the command: click the Mavic in the scene tree → `customData` → type a new sentence → reset (⟲).
-5. After the flight: `pip install matplotlib && python scripts/plot_flight.py` → `flight_plot.png` (planned vs flown path).
+We use the course simulator package [`ardu-sim`](https://github.com/savastakan/ardu-sim) unchanged.
+
+1. In the `ardu-sim` folder run `Kur.bat` once (installs Python, MAVProxy and ArduCopter SITL into that folder).
+2. Download this repository (**Code → Download ZIP**) and unzip it, for example to your Desktop.
+3. Start the simulator: `Simulasyonu Baslat.bat` (or the "SITL + MAVProxy Başlat" shortcut). Wait about 30 seconds,
+   until the vehicle has a GPS position.
+4. Open `Betik Konsolu.bat` and type (once): `python -m pip install numpy matplotlib`
+5. Fly a sentence (tip: type `python `, then drag `llm_flight.py` into the window):
+
+   ```
+   python C:\Users\YOU\Desktop\webots-tinyllm-robots\ardupilot\llm_flight.py "fly a 20 meter square at 10 meters then land"
+   ```
+
+   The script prints the tiny LM's plan and the `kontrol.py` calls, then flies them on `udpin:127.0.0.1:14560`.
+   Watch it on the MAVProxy map, or in 3D with `FlightGear Goruntusu.bat` (FlightGear installed separately).
+6. Plot planned vs flown path: `python C:\...\ardupilot\plot_flight.py flight_log.csv` → `flight_plot.png`.
+7. Optional, the full test (10 sentences, about 15 minutes): `python C:\...\ardupilot\evaluate_sitl.py`.
+
+Only one script can use port 14560 at a time, so close `kontrol.py` or other scripts first.
+On Linux or macOS, build ArduCopter SITL from <https://github.com/ArduPilot/ardupilot> and start it with the same
+command line as `Simulasyonu Baslat.bat` (`arducopter -w --model + --speedup 1 --defaults copter.parm -I0 --serial1 udpclient:127.0.0.1:14560`,
+then `mavproxy.py --master tcp:127.0.0.1:5760 --out 127.0.0.1:14550`).
+
+| File | What it does |
+|---|---|
+| `ardupilot/kontrol.py` | course starter code, unchanged (connects on import; `set_mode`, `arm`, `takeoff`, `goto`, `land`) |
+| `ardupilot/llm_flight.py` | sentence → tiny LM → plan → `kontrol.py` calls; logs the flown path to CSV |
+| `ardupilot/evaluate_sitl.py` | flies `eval/sitl_commands.tsv` and scores every flight |
+| `ardupilot/plot_flight.py` | planned vs flown path and path error |
 
 ## Run the sumo robot
 
@@ -64,6 +91,7 @@ python -m tinyllm.train        # ~40 min on a 4-core CPU, writes weights/tinyllm
 python -m tinyllm.export       # NumPy + website weights
 python -m tinyllm.evaluate     # accuracy vs regex rules, latency, size
 python scripts/make_figures.py # report figures
+python scripts/build_report.py # report.md / .docx / .pdf (needs pandoc and LibreOffice)
 ```
 
 Fine-tune the **original stories260K checkpoint** instead of training from scratch
@@ -79,10 +107,11 @@ python -m tinyllm.train --init stories260K.pt --tokenizer tok512.model --out wei
 ```
 tinyllm/      the model: data generator, training, NumPy runtime, command language, evaluation
 weights/      trained weights (PyTorch, NumPy, int8)
-webots/       drone world + controller
+ardupilot/    drone in ArduCopter SITL with the course kontrol.py (main drone part)
+webots/       earlier drone version for Webots (Mavic 2 Pro world + controller)
 sumo/         wrestling participant controller
 docs/         project website (GitHub Pages ready)
-eval/         handwritten test sets + results.json
+eval/         handwritten test sets, results.json, SITL flight logs and sitl_results.json
 report/       report (md, pdf) and figures
 scripts/      plots and packaging
 ```

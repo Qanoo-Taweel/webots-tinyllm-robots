@@ -28,7 +28,9 @@ STEP_RE = re.compile(
 )
 
 # Safety limits checked by the validator (metres / seconds).
-LIMITS = {"size": (0.2, 10.0), "alt": (0.3, 5.0), "move": (0.1, 10.0), "hover": (0.0, 30.0), "goto": 10.0}
+# Wide enough for the professor's ArduCopter SITL examples (10 m altitude, 20 m legs),
+# small enough to stay inside the SITL geofence (FENCE_RADIUS 150 m in copter.parm).
+LIMITS = {"size": (0.2, 50.0), "alt": (0.3, 30.0), "move": (0.1, 50.0), "hover": (0.0, 30.0), "goto": 50.0}
 
 
 class PlanError(ValueError):

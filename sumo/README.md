@@ -22,7 +22,7 @@ all 576 possible states (see `eval/results.json`). Next step: record games and r
 4. Add `RUN pip3 install numpy` to `controllers/Dockerfile` if numpy is missing.
 5. Edit `participant.json` (name, country), push to `main`. GitHub Actions plays a test game.
 
-## Known limits (tell the teacher, it shows understanding)
+## Known limits
 - Opponent detection is a simple colour-blob heuristic from the top camera.
 - Edge detection needs a GPS; without it the robot always thinks it is safe.
 - `RING_RADIUS` must be checked in the competition world.

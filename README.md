@@ -1,7 +1,7 @@
 # Tiny LM robot pilots
 
 **Qunoo A K Taweel (23291712) · Zeynep Arican (24290319)**
-Software for AI, second assignment
+Software engineering for AI
 
 A **230K-parameter language model** (the same Llama shape as Karpathy's *stories260K*) turns a sentence
 into robot commands, in English or Turkish:

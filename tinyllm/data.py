@@ -166,15 +166,59 @@ SHAPE_KINDS = ["square", "triangle", "circle", "rect"]
 KINDS = SHAPE_KINDS * 3 + ["forward", "back", "left", "right", "up", "down", "hover", "goto", "land", "takeoff"]
 
 
+# "do not land": Turkish flips the meaning with one suffix (in = land, inme = do not land)
+NEG_EN = [" but do not land", " and dont land", " but dont land", " then stay in the air", " and do not land",
+          ", do not land", " and keep hovering", " without landing"]
+NEG_TR = [" ama inme", " sonra inme", " ve inme", " ama iniş yapma", " ve iniş yapma", " sonra yere inme",
+          " ve havada kal", ", inme", " inmeden havada bekle"]
+NEG_ONLY_EN = ["do not land", "dont land", "stay in the air", "keep hovering, do not land"]
+NEG_ONLY_TR = ["inme", "iniş yapma", "yere inme", "havada kal", "sakın inme"]
+
+# commands the drone cannot or must not do -> the model answers "reject"
+REJECT_EN = ["take a photo", "take a picture of the house", "drop the package", "follow that car", "fly to istanbul",
+             "turn on the camera", "record a video", "spray the field", "attack the building", "fly over the airport",
+             "land on the roof of the car", "deliver the pizza", "find my phone", "do a flip", "fly into the tree",
+             "shoot the target", "sing a song", "what is the weather", "hello drone", "go home to ankara"]
+REJECT_TR = ["fotoğraf çek", "evin fotoğrafını çek", "iskeleye inince fotoğraf çek", "iskeleye inmeden fotoğraf çek",
+             "paketi bırak", "o arabayı takip et", "istanbula uç", "kamerayı aç", "video çek", "tarlayı ilaçla",
+             "binaya saldır", "havalimanının üstünden uç", "arabanın çatısına in", "pizzayı teslim et", "telefonumu bul",
+             "takla at", "ağaca çarp", "hedefi vur", "şarkı söyle", "hava nasıl", "merhaba drone", "ankaraya dön"]
+
+
+def reject_example(r, tr):
+    """Unsupported action, possibly after normal steps, or a number far outside the safety limits."""
+    k = r.random()
+    if k < 0.35:  # out of range: too big or too high
+        n = r.choice([60, 75, 80, 100, 120, 150, 200, 300, 500, 1000])
+        if tr:
+            t = r.choice([f"{n} metre kare çiz", f"{n} metre yüksekliğe kalk", f"{n} metre ileri git",
+                          f"{n} metre yükseklikte 10 metre kare çiz", f"yarıçapı {n} metre olan bir daire çiz"])
+        else:
+            t = r.choice([f"fly a {n} meter square", f"take off to {n} meters", f"go forward {n} meters",
+                          f"fly a 10 m square at {n} meters", f"fly a circle with radius {n} m"])
+        return t
+    t = r.choice(REJECT_TR if tr else REJECT_EN)
+    if k < 0.65:  # a normal step first, then the impossible one: the whole command is refused
+        first, _ = (tr_step if tr else en_step)(r.choice(["square", "forward", "takeoff", "circle"]), r)
+        t = first + (r.choice([" sonra ", " ve ", ", "]) if tr else r.choice([" then ", " and ", ", "])) + t
+    return t
+
+
 def drone_example(r):
     tr = r.random() < 0.35
+    k = r.random()
+    if k < 0.08:
+        return f"D:{reject_example(r, tr)}", "reject"
+    if k < 0.10:
+        return f"D:{r.choice(NEG_ONLY_TR if tr else NEG_ONLY_EN)}", "stay"
+    negate = k < 0.18
     step = tr_step if tr else en_step
     n = r.choices([1, 2, 3], [0.4, 0.4, 0.2])[0]
     texts, dsl = [], []
     kinds = [r.choice([k for k in KINDS if k not in ("land", "takeoff")]) for _ in range(n)]
     if r.random() < 0.15:
         kinds = ["takeoff"] + kinds
-    if r.random() < 0.45:
+    if not negate and r.random() < 0.45:
         kinds.append("land")
     for k in kinds:
         t, d = step(k, r)
@@ -203,6 +247,9 @@ def drone_example(r):
         text += r.choice(joins) + t
     if r.random() < 0.2:
         text = (r.choice(["lütfen ", "drone ", "hadi "]) if tr else r.choice(["please ", "drone, ", "ok drone "])) + text
+    if negate:
+        text += r.choice(NEG_TR if tr else NEG_EN)
+        dsl.append("stay")
     if r.random() < 0.1:
         text += " lütfen" if tr else " please"
     return f"D:{text}", ";".join(dsl)

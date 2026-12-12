@@ -19,6 +19,7 @@ STEP_RE = re.compile(
     rf"^(?:"
     rf"(?P<takeoff>takeoff) (?P<tz>{NUM})"
     rf"|(?P<land>land)"
+    rf"|(?P<stay>stay)"
     rf"|(?P<hover>hover) (?P<ht>{NUM})"
     rf"|(?P<move>forward|back|left|right|up|down) (?P<md>{NUM})"
     rf"|(?P<goto>goto) (?P<gx>{NUM}) (?P<gy>{NUM})"
@@ -37,6 +38,13 @@ class PlanError(ValueError):
     pass
 
 
+class LimitError(PlanError):
+    """The plan is well formed but breaks a safety limit: the drone must refuse it."""
+
+
+REJECT = "reject"  # the model's answer for a command the drone must not or cannot do
+
+
 def fmt(x):
     """Format numbers the same way everywhere: 2 not 2.0, 1.5 stays 1.5."""
     x = round(float(x), 2)
@@ -48,6 +56,8 @@ def parse_dsl(text):
     text = text.strip()
     if not text:
         raise PlanError("empty plan")
+    if text == REJECT:
+        return [{"type": "reject"}]
     actions = []
     for raw in text.split(";"):
         step = raw.strip()
@@ -59,6 +69,8 @@ def parse_dsl(text):
             actions.append({"type": "takeoff", "z": float(g["tz"])})
         elif g["land"]:
             actions.append({"type": "land"})
+        elif g["stay"]:
+            actions.append({"type": "stay"})  # "do not land": keep hovering at the end
         elif g["hover"]:
             actions.append({"type": "hover", "seconds": float(g["ht"])})
         elif g["move"]:
@@ -78,22 +90,25 @@ def parse_dsl(text):
 
 def validate(actions):
     lo, hi = LIMITS["size"]
+    types = [a["type"] for a in actions]
+    if "stay" in types and ("land" in types or types[-1] != "stay"):
+        raise PlanError("'stay' must be the last step and cannot be used with 'land'")
     for a in actions:
         t = a["type"]
         if t == "takeoff" and not LIMITS["alt"][0] <= a["z"] <= LIMITS["alt"][1]:
-            raise PlanError(f"altitude {a['z']} out of range")
+            raise LimitError(f"altitude {a['z']} out of range")
         if t == "hover" and not LIMITS["hover"][0] <= a["seconds"] <= LIMITS["hover"][1]:
-            raise PlanError("hover too long")
+            raise LimitError("hover too long")
         if t == "move" and not LIMITS["move"][0] <= a["dist"] <= LIMITS["move"][1]:
-            raise PlanError("move distance out of range")
+            raise LimitError("move distance out of range")
         if t == "goto" and max(abs(a["x"]), abs(a["y"])) > LIMITS["goto"]:
-            raise PlanError("goto outside the arena")
+            raise LimitError("goto outside the arena")
         if t == "shape":
             for k in ("size", "radius", "w", "h"):
                 if k in a and not lo <= a[k] <= hi:
-                    raise PlanError(f"{k} {a[k]} out of range")
+                    raise LimitError(f"{k} {a[k]} out of range")
             if not 1 <= a["repeat"] <= 5:
-                raise PlanError("repeat out of range")
+                raise LimitError("repeat out of range")
     if [a["type"] for a in actions].count("takeoff") > 1:
         raise PlanError("more than one takeoff")
 
@@ -150,6 +165,8 @@ def to_waypoints(actions, start=(0.0, 0.0), default_alt=1.0, spacing=0.5):
             wps.append((x, y, z, 1.0))
         elif t == "land":
             go(x, y, 0.0)
+        elif t in ("stay", "reject"):
+            pass
         elif t == "hover":
             wps.append((x, y, z, a["seconds"]))
         elif t == "goto":

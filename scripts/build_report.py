@@ -14,7 +14,7 @@ for k, v in r["drone"].items():
 fails = [f"\"{t}\" gave `{o}` instead of `{g}`" for s in ("handwritten EN", "handwritten TR")
          for t, g, o in r["drone"][s]["tinyllm"]["fails"]]
 note = ("The tiny LM's mistakes on the handwritten set: " + "; ".join(fails) +
-        ". They come from phrasings the training templates never contained (\"come back down\", \"big\", a final \"ve in\").") if fails else ""
+        ". It comes from a phrasing the training templates never contained (\"come back down\").") if fails else ""
 sitl = json.load(open("eval/sitl_results.json", encoding="utf-8"))
 srows = ["| Sentence | Tiny LM plan | Time | Path error mean / max | Result |", "|---|---|---:|---:|---|"]
 for x in sitl["results"]:
@@ -23,6 +23,8 @@ for x in sitl["results"]:
 vals = dict(
     sitl_table="\n".join(srows), sitl_runs=sitl["runs"], sitl_success=sitl["success"], sitl_mean=sitl["mean_path_error_m"],
     sitl_version=sitl.get("version", "4.6.3"),
+    ft_steps=log.get("finetune", {}).get("steps", 0) + log.get("finetune", {}).get("steps2", 0),
+    ft_minutes=round((log.get("finetune", {}).get("seconds", 0) + log.get("finetune", {}).get("seconds2", 0)) / 60),
     vocab=cfg["vocab_size"], params=r["params"], examples=log["examples"], steps=log["steps"],
     minutes=round(log["seconds"] / 60), fp32=r["size_kb_fp32"], int8=r["size_kb_int8"],
     sumo_ms=r["latency_ms_sumo_mean"], drone_ms=r["latency_ms_drone_median"], table="\n".join(rows),

@@ -2,455 +2,400 @@
  "drone": {
   "synthetic EN": {
    "tinyllm": {
-    "n": 319,
+    "n": 293,
     "exact": 1.0,
     "valid": 1.0,
     "fails": []
    },
    "regex": {
-    "n": 319,
-    "exact": 0.26959247648902823,
-    "valid": 0.9216300940438872,
+    "n": 293,
+    "exact": 0.2354948805460751,
+    "valid": 0.9385665529010239,
     "fails": [
      [
-      "ok drone fly a 2.5 by 4.5 rectangle at 5 metres",
-      "takeoff 5;rect 2.5 4.5",
-      "takeoff 5"
+      "take off to a height of 1m then make a 4 x 50 rectangle twice after that draw a circle of radius 1.5m",
+      "takeoff 1;rect 4 50 x2;circle 1.5",
+      "takeoff 1;circle 1.5"
      ],
      [
-      "drone, make a 8 x 4.5 rectangle 2 times at one metres height after that draw a rectangle 2 by 10 meters",
-      "takeoff 1;rect 8 4.5 x2;rect 2 10",
-      "takeoff 1"
+      "ok drone fly to point 4 -2 at an altitude of 15 metres then draw a rectangle 4.5 by 15 meters then fly down five meters and land now",
+      "takeoff 15;goto 4 -2;rect 4.5 15;down 5;land",
+      "down 5;land"
      ],
      [
-      "drone, fly a 8 by 3 rectangle after that drop 1.5 meters and then move right 12 meters, then land now",
-      "rect 8 3;down 1.5;right 12;land",
-      "right 12;land"
+      "fly a 5 m square then go left 3m and touch down",
+      "square 5;left 3;land",
+      "square 5;left 3"
      ],
      [
-      "drone, go to x 0 y -2, make a 25 meters square",
-      "goto 0 -2;square 25",
-      "square 25"
-     ],
-     [
-      "take off to a height of 2 meters after that wait 8 seconds, then go down 10 meter, fly a two and a half meters square 3 times",
-      "takeoff 2;hover 8;down 10;square 2.5 x3",
-      "takeoff 2;hover 8;down 10;square 3"
-     ],
-     [
-      "fly up 2 meter at an altitude of 0.5m",
-      "takeoff 0.5;up 2",
-      "up 2"
-     ],
-     [
-      "please take off to 8 metres, go to x 20 y -10 then draw a triangle of 2.5 meters, make a 15 meter radius circle and then come down and land",
-      "takeoff 8;goto 20 -10;triangle 2.5;circle 15;land",
-      "takeoff 8;triangle 2.5;circle 15;land"
-     ],
-     [
-      "drone, fly a 15 by 3.5 rectangle 3 times at 25m",
-      "takeoff 25;rect 15 3.5 x3",
-      "takeoff 25"
-     ],
-     [
-      "do a circle, radius 2.5 metres three times and touch down",
-      "circle 2.5 x3;land",
-      null
-     ],
-     [
-      "take off to a height of 20 meter and draw a triangle of one and a half meters, fly forward 2.5 meters",
-      "takeoff 20;triangle 1.5;forward 2.5",
-      "takeoff 20;triangle 1;forward 2.5"
-     ],
-     [
-      "drone, climb one and a half metres at 4 m height and then rise 1 metres and then make a triangle with side half a meter, then land now",
-      "takeoff 4;up 1.5;up 1;triangle 0.5;land",
-      "takeoff 4;up 1;triangle 0.5;land"
-     ],
-     [
-      "go left 4.5 meters at an altitude of 25 meter, then draw a triangle of 30 m, draw a rectangle two by 50 meters and come down and land",
-      "takeoff 25;left 4.5;triangle 30;rect 2 50;land",
-      "left 4.5;triangle 30;land"
-     ],
-     [
-      "drone, strafe right 20 meters, then stay still for 6 s and then land",
-      "right 20;hover 6;land",
-      "right 20;land"
-     ],
-     [
-      "move to 40 -5 and do a circle, radius 1 meter",
-      "goto 40 -5;circle 1",
-      null
-     ],
-     [
-      "rectangle of 25 by 8 m then fly to the left 3.5 meter then land",
-      "rect 25 8;left 3.5;land",
-      "left 3.5;land"
-     ],
-     [
-      "drone, go back ten m after that draw a rectangle 4 by 4 meters, then do a square with side five meter",
-      "back 10;rect 4 4;square 5",
-      "square 5"
-     ],
-     [
-      "drone, fly a 8 by 8 rectangle after that fly a 40 m triangle then draw a rectangle 1 by 30 meters three times, come down and land",
-      "rect 8 8;triangle 40;rect 1 30 x3;land",
-      "triangle 40;land"
-     ],
-     [
-      "fly to the left 3 meter, make a 1.5 x one and a half rectangle 2 times then fly a two and a half m triangle 2 times",
-      "left 3;rect 1.5 1.5 x2;triangle 2.5 x2",
-      "left 3;triangle 2"
-     ],
-     [
-      "fly down 10 metres at an altitude of 20 metres",
-      "takeoff 20;down 10",
-      "down 10"
-     ],
-     [
-      "lift off to 0.5 meters, then strafe right 50 meters, do a square with side 25m and make a 6 x 30 rectangle three times, then land safely",
-      "takeoff 0.5;right 50;square 25;rect 6 30 x3;land",
-      "right 50;square 25;land"
-     ],
-     [
-      "lift off to 8m, make a triangle with side 2 meters and make a 7 meter square and come down and land",
-      "takeoff 8;triangle 2;square 7;land",
-      "triangle 2;square 7;land"
-     ],
-     [
-      "please fly up 1m then rectangle of 15 by 0.5 m then touch down",
-      "up 1;rect 15 0.5;land",
-      "up 1"
-     ],
-     [
-      "trace a 1 m square at an altitude of 6 metres, then draw a square of 6m and then land now",
-      "takeoff 6;square 1;square 6;land",
-      "square 1;square 6;land"
-     ],
-     [
-      "move left four m at 2 m and then go to x -30 y -20 then touch down",
-      "takeoff 2;left 4;goto -30 -20;land",
-      "takeoff 2;left 4"
-     ],
-     [
-      "drone, do a circle, radius 1 metres at 15 meters height and make a triangle with side 5 meter and pause for five seconds after that land safely",
-      "takeoff 15;circle 1;triangle 5;hover 5;land",
-      "takeoff 15;triangle 5;land"
-     ],
-     [
-      "ascend 2 meters and draw a triangle of 15 meters then land",
-      "up 2;triangle 15;land",
-      "triangle 15;land"
-     ],
-     [
-      "make a 20 meter radius circle three times, then come down and land please",
-      "circle 20 x3;land",
-      "circle 20;land"
-     ],
-     [
-      "drop 1.5 meters at an altitude of 8 metres then make a 3 meter square, then come down and land",
-      "takeoff 8;down 1.5;square 3;land",
-      "square 3;land"
-     ],
-     [
-      "drone, take off to a height of 2.5 m and move backward 5 meter after that do a circle, radius 0.5 meters, make a 15 x 50 rectangle then land",
-      "takeoff 2.5;back 5;circle 0.5;rect 15 50;land",
-      "takeoff 2.5;back 5;land"
-     ],
-     [
-      "take off to a height of 20 metres after that make a triangle with side two meters and then go back 40 meter and drop 1.5 meters",
-      "takeoff 20;triangle 2;back 40;down 1.5",
-      "takeoff 20;triangle 2;back 40"
-     ],
-     [
-      "take off to 15m, then rise 1.5m and then fly forward five meters",
-      "takeoff 15;up 1.5;forward 5",
-      "takeoff 15;forward 5"
-     ],
-     [
-      "make a 4 x 40 rectangle, then touch down",
-      "rect 4 40;land",
-      null
-     ],
-     [
-      "go forward 4 m at an altitude of 25 meters after that make a triangle with side 7 meter",
-      "takeoff 25;forward 4;triangle 7",
-      "forward 4;triangle 7"
-     ],
-     [
-      "trace a twenty m square 3 times, make a 0.5 meter radius circle, then ascend 1 meter",
-      "square 20 x3;circle 0.5;up 1",
-      "square 3;circle 0.5"
-     ],
-     [
-      "go to x 2 y -2 at an altitude of 6m",
-      "takeoff 6;goto 2 -2",
-      null
-     ],
-     [
-      "fly backwards 7 meter at three m height and fly a 3.5 by 20 rectangle",
-      "takeoff 3;back 7;rect 3.5 20",
-      "takeoff 3;back 7"
-     ],
-     [
-      "draw a circle of radius half a meter and then do a circle, radius 15 meters after that come down and land",
-      "circle 0.5;circle 15;land",
-      "circle 0.5;land"
-     ],
-     [
-      "trace a 30 meters square and then drop 10m please",
-      "square 30;down 10",
-      "square 30"
-     ],
-     [
-      "fly a 4.5 by 20 rectangle at four m then go back 3.5 meter then touch down",
-      "takeoff 4;rect 4.5 20;back 3.5;land",
-      "takeoff 4;back 3.5"
-     ],
-     [
-      "please wait 6 seconds and move to -2 -3",
-      "hover 6;goto -2 -3",
-      "hover 6"
-     ],
-     [
-      "rectangle of ten by 3.5 m 3 times at 1.5 metres height, do a square with side 40 meter and touch down",
-      "takeoff 1.5;rect 10 3.5 x3;square 40;land",
-      "takeoff 1.5;square 40"
-     ],
-     [
-      "please fly a circle with radius 20 m, then circle with a radius of 8 meters after that fly a one by 30 rectangle",
-      "circle 20;circle 8;rect 1 30",
-      "circle 20;circle 8"
-     ],
-     [
-      "move to -1 5 at 2.5 meter and land now",
-      "takeoff 2.5;goto -1 5;land",
-      "takeoff 2.5;land"
-     ],
-     [
-      "fly a two and a half m triangle at 6 m, then fly a 5 meters triangle please",
-      "takeoff 6;triangle 2.5;triangle 5",
-      "takeoff 6;triangle 5"
-     ],
-     [
-      "go straight 4 meters, then descend one m, then go forward 1.5 metres and come down and land",
-      "forward 4;down 1;forward 1.5;land",
-      "down 1;forward 1.5;land"
-     ],
-     [
-      "take off to a height of five meters and rectangle of 6 by 50 m, then rectangle of 30 by twenty m",
-      "takeoff 5;rect 6 50;rect 30 20",
-      "takeoff 5"
-     ],
-     [
-      "please square of 2 meter and then draw a rectangle 25 by 2.5 meters twice and do a square with side 50m and then land safely",
-      "square 2;rect 25 2.5 x2;square 50;land",
-      "square 2;square 50;land"
-     ],
-     [
-      "fly a 4.5 meter triangle and then touch down",
-      "triangle 4.5;land",
-      "triangle 4.5"
-     ],
-     [
-      "ok drone take off to 10 meters then do a 4.5m triangle and touch down",
-      "takeoff 10;triangle 4.5;land",
-      "takeoff 10;triangle 4.5"
-     ],
-     [
-      "square of one m at three meters and fly to point 0 -4 then touch down",
-      "takeoff 3;square 1;goto 0 -4;land",
-      "takeoff 3;square 1"
-     ],
-     [
-      "fly a 8 m triangle and draw a circle of radius three meters 2 times, then fly a 5 by 0.5 rectangle and then land now",
-      "triangle 8;circle 3 x2;rect 5 0.5;land",
-      "triangle 8;circle 2;land"
-     ],
-     [
-      "make a 10 m radius circle and then circle with a radius of half a meter three times and then draw a square of 40 meter",
-      "circle 10;circle 0.5 x3;square 40",
-      "circle 10;circle 0.5;square 40"
-     ],
-     [
-      "circle with a radius of ten meter, draw a triangle of 7 m after that land now",
-      "circle 10;triangle 7;land",
-      "triangle 7;land"
-     ],
-     [
-      "rectangle of 1.5 by 25 m after that trace a 50 meters square, then touch down please",
-      "rect 1.5 25;square 50;land",
-      "square 50"
-     ],
-     [
-      "please circle with a radius of one and a half metres after that rectangle of 4 by 8 m then touch down",
-      "circle 1.5;rect 4 8;land",
-      "circle 1"
-     ],
-     [
-      "climb 2 m then do a circle, radius 1.5 metres 3 times and then draw a circle of radius 3m",
-      "up 2;circle 1.5 x3;circle 3",
-      "up 2;circle 3"
-     ],
-     [
-      "please make a triangle with side 8 meters at an altitude of 12 m then rectangle of twenty by 40 m 2 times then come down and land",
-      "takeoff 12;triangle 8;rect 20 40 x2;land",
-      "triangle 8;land"
-     ],
-     [
-      "fly a twenty by 5 rectangle",
-      "rect 20 5",
-      null
-     ],
-     [
-      "lift off to 1 metres and then make a triangle with side 50 meter and then move ahead 40 meters, fly a 15 by 2 rectangle",
-      "takeoff 1;triangle 50;forward 40;rect 15 2",
-      "triangle 50;forward 40"
-     ],
-     [
-      "fly a circle with radius 1m at one and a half metres, then draw a triangle of 1 metres and draw a rectangle 15 by 3.5 meters",
-      "takeoff 1.5;circle 1;triangle 1;rect 15 3.5",
-      "takeoff 1.5;circle 1;triangle 1"
-     ],
-     [
-      "drone, lift off to 6 meter, fly a 50 by two and a half rectangle after that hover 4 seconds, then fly to the right 25 metres after that land safely",
-      "takeoff 6;rect 50 2.5;hover 4;right 25;land",
-      "hover 4;right 25;land"
-     ],
-     [
-      "fly to point -3 4, fly forward 3.5 meter then touch down",
-      "goto -3 4;forward 3.5;land",
-      "forward 3.5"
-     ],
-     [
-      "take off to 25 metres and draw a rectangle 25 by 7 meters",
-      "takeoff 25;rect 25 7",
-      "takeoff 25"
-     ],
-     [
-      "move backward 2 metres at 2.5 meter height then fly a circle with radius ten meters, then fly to point 40 -5, land safely please",
-      "takeoff 2.5;back 2;circle 10;goto 40 -5;land",
-      "takeoff 2.5;back 2;land"
-     ],
-     [
-      "stay still for 2 s at 2 meter height, then fly a two and a half by 4.5 rectangle",
-      "takeoff 2;hover 2;rect 2.5 4.5",
-      "takeoff 2"
-     ],
-     [
-      "fly a 4m square at 3 meters after that make a 2.5 x 50 rectangle",
-      "takeoff 3;square 4;rect 2.5 50",
-      "takeoff 3;square 4"
-     ],
-     [
-      "drone, square of one and a half m after that strafe right 3.5m",
-      "square 1.5;right 3.5",
-      "square 1;right 3.5"
-     ],
-     [
-      "take off to a height of 1 m then move to 40 20",
-      "takeoff 1;goto 40 20",
-      "takeoff 1"
-     ],
-     [
-      "rectangle of 6 by 3 m",
-      "rect 6 3",
-      null
-     ],
-     [
-      "take off to a height of 30 meters after that draw a square of twenty meters and then make a 12 x 30 rectangle",
-      "takeoff 30;square 20;rect 12 30",
-      "takeoff 30"
-     ],
-     [
-      "make a 3.5 x 4.5 rectangle after that land now",
-      "rect 3.5 4.5;land",
-      "land"
-     ],
-     [
-      "lift off to 30m then ascend 5 meters, fly a 15 by 0.5 rectangle three times after that touch down",
-      "takeoff 30;up 5;rect 15 0.5 x3;land",
-      null
-     ],
-     [
-      "move backward 0.5m after that do a circle, radius 0.5 meters",
-      "back 0.5;circle 0.5",
-      "back 0.5"
-     ],
-     [
-      "drop ten m at 2.5 meters height, land safely",
-      "takeoff 2.5;down 10;land",
-      "takeoff 2.5;land"
-     ],
-     [
-      "make a ten meters square at 0.5m, stay still for 4 s",
-      "takeoff 0.5;square 10;hover 4",
-      "takeoff 0.5"
-     ],
-     [
-      "rectangle of 40 by 12 m, then touch down",
-      "rect 40 12;land",
-      null
-     ],
-     [
-      "fly a 30 meters triangle at an altitude of 3 meters",
-      "takeoff 3;triangle 30",
-      "triangle 30"
-     ],
-     [
-      "lift off to two m after that fly a 10 by twenty rectangle then land",
-      "takeoff 2;rect 10 20;land",
-      "land"
-     ],
-     [
-      "make a 5 x 1 rectangle and fly a circle with radius five meters",
-      "rect 5 1;circle 5",
+      "fly a circle with radius 5 meters then follow that car",
+      "reject",
       "circle 5"
      ],
      [
-      "draw a rectangle 1.5 by 20 meters 2 times, fly a circle with radius 1.5 meters then touch down",
-      "rect 1.5 20 x2;circle 1.5;land",
-      "circle 1.5"
+      "drone, draw a rectangle two by 8 meters 3 times after that go up two meter, then land",
+      "rect 2 8 x3;up 2;land",
+      "up 2;land"
      ],
      [
-      "drone, draw a rectangle two by one and a half meters then make a triangle with side 3.5 m, then land now",
-      "rect 2 1.5;triangle 3.5;land",
-      "triangle 3.5;land"
-     ],
-     [
-      "please go to x 2 y 1",
-      "goto 2 1",
+      "fly to point 0 -50 then rectangle of 15 by 4 m",
+      "goto 0 -50;rect 15 4",
       null
      ],
      [
-      "fly a 25 meters square, touch down",
-      "square 25;land",
-      "square 25"
+      "fly a 3.5 meters square three times at 2 meters and make a 2.5 meter square and touch down",
+      "takeoff 2;square 3.5 x3;square 2.5;land",
+      "takeoff 2;square 3.5;square 2.5"
      ],
      [
-      "fly a 6 by 5 rectangle after that go to x 4 y -2",
-      "rect 6 5;goto 4 -2",
-      null
+      "take off to 10 meters, move left 4.5 meters then do a 40m triangle, then go back 15 meter and touch down",
+      "takeoff 10;left 4.5;triangle 40;back 15;land",
+      "takeoff 10;left 4.5;triangle 40;back 15"
      ],
      [
-      "take off to 8 meters, rectangle of 5 by 20 m and fly backwards 1 m and then land now",
-      "takeoff 8;rect 5 20;back 1;land",
-      "takeoff 8;back 1;land"
+      "lift off to 8 meter then go down 2 meter, then fly to the left 20 meters then go to x -1 y -2",
+      "takeoff 8;down 2;left 20;goto -1 -2",
+      "down 2;left 20"
      ],
      [
-      "fly up ten meters then come down and land please",
-      "up 10;land",
+      "lift off to 8 m and fly a five by 0.5 rectangle then rectangle of 4 by five m without landing",
+      "takeoff 8;rect 5 0.5;rect 4 5;stay",
       "land"
      ],
      [
-      "rise 3 meters at an altitude of one and a half m",
-      "takeoff 1.5;up 3",
+      "draw a square of 4.5 meters 3 times at 4 m height and then make a 4 meters square and then land now",
+      "takeoff 4;square 4.5 x3;square 4;land",
+      "takeoff 4;square 4.5;square 4;land"
+     ],
+     [
+      "lift off to five meters, then draw a rectangle 40 by 20 meters three times",
+      "takeoff 5;rect 40 20 x3",
       null
      ],
      [
-      "move forward one and a half meters at 1.5 metres height, then make a 7 meter square then do a square with side 25 meters, then touch down",
-      "takeoff 1.5;forward 1.5;square 7;square 25;land",
-      "takeoff 1.5;forward 1;square 7;square 25"
+      "circle with a radius of twenty meters twice, then strafe left 12 m and keep hovering",
+      "circle 20 x2;left 12;stay",
+      "left 12;hover 2"
+     ],
+     [
+      "take off to a height of 5m and then draw a circle of radius 20 meters, then stay still for 7 s and circle with a radius of 8 meters three times",
+      "takeoff 5;circle 20;hover 7;circle 8 x3",
+      "takeoff 5;circle 20;circle 8"
+     ],
+     [
+      "fly a 4.5 meters triangle, fly a 4 by two rectangle and then touch down",
+      "triangle 4.5;rect 4 2;land",
+      "triangle 4.5"
+     ],
+     [
+      "take off to 0.5 meters and then do a circle, radius two and a half m and then go forward 40 metres please",
+      "takeoff 0.5;circle 2.5;forward 40",
+      "takeoff 0.5;forward 40"
+     ],
+     [
+      "please go straight 5m, drop 0.5m and then fly down 2 meter",
+      "forward 5;down 0.5;down 2",
+      "down 2"
+     ],
+     [
+      "make a triangle with side 10 m three times after that make a 6 meters square and move right 2m, land now",
+      "triangle 10 x3;square 6;right 2;land",
+      "triangle 10;square 6;right 2;land"
+     ],
+     [
+      "lift off to three meters and make a triangle with side 8m and come down and land",
+      "takeoff 3;triangle 8;land",
+      "triangle 8;land"
+     ],
+     [
+      "do a 3.5 metres triangle at an altitude of 1 m then fly a ten m triangle 3 times, land safely",
+      "takeoff 1;triangle 3.5;triangle 10 x3;land",
+      "triangle 3.5;triangle 3;land"
+     ],
+     [
+      "fly a 50 by two rectangle after that draw a square of 50m please",
+      "rect 50 2;square 50",
+      "square 50"
+     ],
+     [
+      "take off to a height of 2 meters then do a circle, radius 0.5m after that make a 0.5 x five rectangle 3 times",
+      "takeoff 2;circle 0.5;rect 0.5 5 x3",
+      "takeoff 2"
+     ],
+     [
+      "rise 3 meters at half a meter height then land now",
+      "takeoff 0.5;up 3;land",
+      "takeoff 0.5;land"
+     ],
+     [
+      "drone, take off to a height of 2m, then hover 6 seconds, then fly a circle with radius five m twice, fly a 4.5 by 5 rectangle, then land safely",
+      "takeoff 2;hover 6;circle 5 x2;rect 4.5 5;land",
+      "takeoff 2;hover 6;circle 5 x2;land"
+     ],
+     [
+      "please make a 6 x 6 rectangle at 30 meter then move to -1 1",
+      "takeoff 30;rect 6 6;goto -1 1",
+      "takeoff 30"
+     ],
+     [
+      "please take off to twenty meters, then go down 0.5 metres, fly down 1.5m, come down and land",
+      "takeoff 20;down 0.5;down 1.5;land",
+      "takeoff 1;down 0.5;down 1.5;land"
+     ],
+     [
+      "do a square with side 1.5 metres three times at an altitude of 4 m, come down and land",
+      "takeoff 4;square 1.5 x3;land",
+      "square 1.5;land"
+     ],
+     [
+      "trace a three metres square at 4 meters height and wait 1 seconds and dont land",
+      "takeoff 4;square 3;hover 1;stay",
+      "takeoff 4;square 3;hover 1;land"
+     ],
+     [
+      "descend 5 metres after that fly a 3 by 5 rectangle",
+      "down 5;rect 3 5",
+      "down 5"
+     ],
+     [
+      "take off to 20 m and then rise 2 m, then make a 3 meter square",
+      "takeoff 20;up 2;square 3",
+      "takeoff 20;square 3"
+     ],
+     [
+      "circle with a radius of 15 m, make a ten x 4 rectangle then make a 15 meters square then land",
+      "circle 15;rect 10 4;square 15;land",
+      "circle 15;square 15;land"
+     ],
+     [
+      "drone, fly a circle with radius twenty meters at 10 meters",
+      "takeoff 10;circle 20",
+      "takeoff 10"
+     ],
+     [
+      "lift off to 30m, do a 3 meter triangle and then make a 4.5 x 8 rectangle, then ascend two m",
+      "takeoff 30;triangle 3;rect 4.5 8;up 2",
+      "triangle 3"
+     ],
+     [
+      "lift off to 2 m then move right 30 meters and land safely",
+      "takeoff 2;right 30;land",
+      "right 30;land"
+     ],
+     [
+      "rectangle of 20 by three m then go straight 20 meters, then land now",
+      "rect 20 3;forward 20;land",
+      "land"
+     ],
+     [
+      "fly a 40 metres square after that make a 4 x 1 rectangle",
+      "square 40;rect 4 1",
+      "square 40"
+     ],
+     [
+      "lift off to 1m, then make a triangle with side 3 metres, do a circle, radius three meter",
+      "takeoff 1;triangle 3;circle 3",
+      "triangle 3"
+     ],
+     [
+      "wait 7 seconds at ten m height after that hover for 8 seconds and then fly a 8 by 10 rectangle",
+      "takeoff 10;hover 7;hover 8;rect 8 10",
+      "hover 7;hover 8"
+     ],
+     [
+      "rectangle of 6 by 4 m after that rise five metres and then touch down",
+      "rect 6 4;up 5;land",
+      null
+     ],
+     [
+      "fly a 25 by 30 rectangle",
+      "rect 25 30",
+      null
+     ],
+     [
+      "strafe left 50 meters at 25 m, then do a square with side 40 meter and then go right 5 m, do not land",
+      "takeoff 25;left 50;square 40;right 5;stay",
+      "takeoff 25;left 50;square 40;right 5;land"
+     ],
+     [
+      "fly a 1.5 m square at 4 meters and go to position -1, 1 and then fly up three m and touch down",
+      "takeoff 4;square 1.5;goto -1 1;up 3;land",
+      "takeoff 4;square 1.5;up 3"
+     ],
+     [
+      "take off to 25 metres and then draw a square of twenty m",
+      "takeoff 25;square 20",
+      "takeoff 25"
+     ],
+     [
+      "circle with a radius of 20 m 2 times and do not land",
+      "circle 20 x2;stay",
+      "circle 20;land"
+     ],
+     [
+      "rectangle of twenty by 15 m at 1.5 metres then land safely",
+      "takeoff 1.5;rect 20 15;land",
+      "takeoff 1.5;land"
+     ],
+     [
+      "circle with a radius of 2.5 meter at an altitude of 30 meters, make a 15 m radius circle after that land safely",
+      "takeoff 30;circle 2.5;circle 15;land",
+      "circle 2.5;circle 15;land"
+     ],
+     [
+      "draw a rectangle 3 by 1.5 meters, fly to point 2 4 then land now",
+      "rect 3 1.5;goto 2 4;land",
+      "land"
+     ],
+     [
+      "make a 3 x 6 rectangle three times, then draw a rectangle 0.5 by 6 meters",
+      "rect 3 6 x3;rect 0.5 6",
+      null
+     ],
+     [
+      "ascend three m after that draw a rectangle 40 by 1.5 meters twice, then fly a twenty m triangle",
+      "up 3;rect 40 1.5 x2;triangle 20",
+      null
+     ],
+     [
+      "do a circle, radius 2 meter at 4m height, then draw a triangle of 4 metres, go forward 2.5 m",
+      "takeoff 4;circle 2;triangle 4;forward 2.5",
+      "takeoff 4;triangle 4;forward 2.5"
+     ],
+     [
+      "make a 0.5 x 0.5 rectangle at an altitude of 1.5 meter and move left 25m and then come down and land",
+      "takeoff 1.5;rect 0.5 0.5;left 25;land",
+      "left 25;land"
+     ],
+     [
+      "drone, draw a triangle of one and a half meter",
+      "triangle 1.5",
+      "triangle 1"
+     ],
+     [
+      "make a 3 m radius circle then strafe left 25m, then draw a rectangle 3 by 40 meters 2 times after that touch down please",
+      "circle 3;left 25;rect 3 40 x2;land",
+      "circle 3;left 25"
+     ],
+     [
+      "drone, reverse 8 m, move backward ten meters then do a circle, radius 2.5 m",
+      "back 8;back 10;circle 2.5",
+      null
+     ],
+     [
+      "fly a one and a half metres triangle, then fly a 20 metres triangle then land now",
+      "triangle 1.5;triangle 20;land",
+      "triangle 20;land"
+     ],
+     [
+      "draw a square of 50 meter after that rectangle of twenty by 0.5 m",
+      "square 50;rect 20 0.5",
+      "square 50"
+     ],
+     [
+      "make a triangle with side 8 metres at 2.5 meters then do a circle, radius 2.5 meters and move to -3 0, then land now",
+      "takeoff 2.5;triangle 8;circle 2.5;goto -3 0;land",
+      "takeoff 2.5;triangle 8;land"
+     ],
+     [
+      "draw a rectangle 2.5 by 15 meters at 2 meter height then do a circle, radius 2.5 metres after that land now",
+      "takeoff 2;rect 2.5 15;circle 2.5;land",
+      "takeoff 2;land"
+     ],
+     [
+      "lift off to 1 metres, then descend half a metre, hover for one seconds please",
+      "takeoff 1;down 0.5;hover 1",
+      "down 0.5;hover 1"
+     ],
+     [
+      "rectangle of 2.5 by 0.5 m three times at an altitude of 1.5 metres, move ahead three meter",
+      "takeoff 1.5;rect 2.5 0.5 x3;forward 3",
+      "forward 3"
+     ],
+     [
+      "ok drone rise 1 m and then draw a circle of radius 15 m",
+      "up 1;circle 15",
+      "circle 15"
+     ],
+     [
+      "please make a 2 meter radius circle and then fly a 12 by 3.5 rectangle please",
+      "circle 2;rect 12 3.5",
+      "circle 2"
+     ],
+     [
+      "go right 40 meters, make a 2.5 x 1 rectangle",
+      "right 40;rect 2.5 1",
+      "right 40"
+     ],
+     [
+      "do a 2.5 meters triangle at an altitude of 12m and then square of 25 meter, then fly a circle with radius twenty m",
+      "takeoff 12;triangle 2.5;square 25;circle 20",
+      "triangle 2.5;square 25"
+     ],
+     [
+      "take off to a height of 20 meter, then circle with a radius of ten meters 2 times and then do a circle, radius two meters",
+      "takeoff 20;circle 10 x2;circle 2",
+      "takeoff 20;circle 2"
+     ],
+     [
+      "go to x 0 y 1",
+      "goto 0 1",
+      null
+     ],
+     [
+      "do a circle, radius 5 m at 5 metres height then make a two and a half meter radius circle and then fly backwards 1.5 metres please",
+      "takeoff 5;circle 5;circle 2.5;back 1.5",
+      "takeoff 5;back 1.5"
+     ],
+     [
+      "drop 2m at 15 meters please",
+      "takeoff 15;down 2",
+      "takeoff 15"
+     ],
+     [
+      "drone, take off to three meters then do a circle, radius 20 meters after that draw a triangle of one meters",
+      "takeoff 3;circle 20;triangle 1",
+      "takeoff 3;triangle 1"
+     ],
+     [
+      "trace a 3.5 m square at an altitude of 4 metres, touch down",
+      "takeoff 4;square 3.5;land",
+      "square 3.5"
+     ],
+     [
+      "fly a circle with radius 1.5 meters and then fly a 50 by 6 rectangle and land",
+      "circle 1.5;rect 50 6;land",
+      "circle 1.5;land"
+     ],
+     [
+      "circle with a radius of two and a half metres at an altitude of one metres please",
+      "takeoff 1;circle 2.5",
+      "circle 2"
+     ],
+     [
+      "rectangle of 12 by 40 m at an altitude of ten meters",
+      "takeoff 10;rect 12 40",
+      null
+     ],
+     [
+      "rectangle of 8 by 5 m 2 times at 25 m height, fly a circle with radius 2 metres, then hover for 5 seconds",
+      "takeoff 25;rect 8 5 x2;circle 2;hover 5",
+      "takeoff 25;circle 2;hover 5"
+     ],
+     [
+      "hover five seconds, rectangle of 5 by 8 m after that fly a circle with radius two and a half meters",
+      "hover 5;rect 5 8;circle 2.5",
+      "hover 5;circle 2"
+     ],
+     [
+      "please do a 4 m triangle and then touch down",
+      "triangle 4;land",
+      "triangle 4"
+     ],
+     [
+      "fly forward 7 meters at an altitude of 25 meter and go up five m",
+      "takeoff 25;forward 7;up 5",
+      "forward 7;up 5"
      ],
      [
       "take off to 15 meters and then square of 5 metres then draw a circle of radius 2.5 meters 3 times",
@@ -458,79 +403,94 @@
       "takeoff 15;square 5;circle 2.5"
      ],
      [
-      "drone, take off to a height of twenty meter after that make a 8 meters radius circle and move to 30 25 after that draw a square of 30 m 2 times, then come down and land",
-      "takeoff 20;circle 8;goto 30 25;square 30 x2;land",
-      "takeoff 1;circle 8;square 30;land"
+      "take off to a height of twenty meter after that make a 15 meters square, land safely",
+      "takeoff 20;square 15;land",
+      "takeoff 1;square 15;land"
      ],
      [
-      "circle with a radius of 5 m at 25 metres height and fly backwards 12 meter, fly a two meters square after that touch down",
-      "takeoff 25;circle 5;back 12;square 2;land",
-      "takeoff 25;circle 5;back 12;square 2"
+      "lift off to 0.5 meters, then rectangle of 5 by 40 m, then fly a circle with radius two and a half m without landing",
+      "takeoff 0.5;rect 5 40;circle 2.5;stay",
+      "circle 2;land"
      ],
      [
-      "descend 1.5 meter at an altitude of 1 meters after that land",
-      "takeoff 1;down 1.5;land",
-      "down 1.5;land"
+      "move backward four m then fly a 3.5 by 50 rectangle and then rectangle of 3 by half a m twice",
+      "back 4;rect 3.5 50;rect 3 0.5 x2",
+      "back 4"
      ],
      [
-      "please rise 1 meter at 0.5 meter and reverse four m",
-      "takeoff 0.5;up 1;back 4",
-      "takeoff 0.5"
+      "go to x 2 y -5 then do a 50 meters triangle three times, then land",
+      "goto 2 -5;triangle 50 x3;land",
+      "triangle 50;land"
      ],
      [
-      "please draw a circle of radius 1.5 meter and then strafe right 7 meters after that touch down",
-      "circle 1.5;right 7;land",
-      "circle 1.5;right 7"
+      "lift off to 3 metres, make a 10 metres radius circle, then draw a rectangle two and a half by 8 meters 2 times",
+      "takeoff 3;circle 10;rect 2.5 8 x2",
+      "circle 10"
      ],
      [
-      "fly a 8 meters square after that do a two and a half meters triangle then fly to point 25 45",
-      "square 8;triangle 2.5;goto 25 45",
-      "square 8"
+      "rectangle of 0.5 by 1 m at 30 meters, fly a circle with radius 5 meter",
+      "takeoff 30;rect 0.5 1;circle 5",
+      "takeoff 30;circle 5"
      ],
      [
-      "do a circle, radius five m",
-      "circle 5",
+      "do a circle, radius 2m then fly a 12 by 4 rectangle",
+      "circle 2;rect 12 4",
       null
      ],
      [
-      "draw a square of 7m then make a 7 x two and a half rectangle and then draw a rectangle 0.5 by twenty meters after that land now",
-      "square 7;rect 7 2.5;rect 0.5 20;land",
-      "square 7;land"
+      "lift off to 6m, fly a circle with radius 1.5 meters after that come down and land",
+      "takeoff 6;circle 1.5;land",
+      "circle 1.5;land"
      ],
      [
-      "go back 3 meters after that do a circle, radius 3 meters, then land now",
-      "back 3;circle 3;land",
-      "back 3;land"
-     ],
-     [
-      "drone, go to x 0 y 25",
-      "goto 0 25",
+      "go to x -1 y 2 at an altitude of 2.5 metres, then drop three meters",
+      "takeoff 2.5;goto -1 2;down 3",
       null
      ],
      [
-      "ascend 5 meters and land now please",
-      "up 5;land",
+      "take off to a height of 1.5m and make a 1m radius circle and then make a triangle with side 7 m and then go to position -35, -15",
+      "takeoff 1.5;circle 1;triangle 7;goto -35 -15",
+      "takeoff 1.5;circle 1;triangle 7"
+     ],
+     [
+      "please draw a rectangle 3 by 5 meters 3 times at an altitude of 12 metres after that wait 7 seconds, fly a five by 40 rectangle",
+      "takeoff 12;rect 3 5 x3;hover 7;rect 5 40",
+      "hover 7"
+     ],
+     [
+      "rectangle of 0.5 by 50 m three times and fly forward 4 metres then do a two metres triangle",
+      "rect 0.5 50 x3;forward 4;triangle 2",
+      "forward 4;triangle 2"
+     ],
+     [
+      "draw a square of 7 meter at an altitude of 30 m and then move to 2 -1",
+      "takeoff 30;square 7;goto 2 -1",
+      "square 7"
+     ],
+     [
+      "pause for four seconds, then go straight 4.5 meters",
+      "hover 4;forward 4.5",
+      null
+     ],
+     [
+      "drone, draw a square of 25 m and fly a 3 by 8 rectangle twice, then touch down",
+      "square 25;rect 3 8 x2;land",
+      "square 25"
+     ],
+     [
+      "ok drone fly to point -25 0 after that draw a rectangle 3.5 by half a meters, then land safely",
+      "goto -25 0;rect 3.5 0.5;land",
       "land"
      ],
      [
-      "lift off to 12 meters then do a circle, radius one m, then come down and land",
-      "takeoff 12;circle 1;land",
-      "land"
+      "please lift off to twenty m after that go to x -25 y -15 then do a circle, radius 1 meters 3 times and keep hovering",
+      "takeoff 20;goto -25 -15;circle 1 x3;stay",
+      "hover 2"
      ],
      [
-      "fly a one by 8 rectangle after that strafe right 6 m",
-      "rect 1 8;right 6",
-      "right 6"
-     ],
-     [
-      "lift off to 4 m after that fly a circle with radius 1m, then land safely",
-      "takeoff 4;circle 1;land",
-      "circle 1;land"
-     ],
-     [
-      "move to 2 4 and move ahead two meters please",
-      "goto 2 4;forward 2",
-      "forward 2"
+      "lift off to 10 metres then fly up 2 m and land",
+      "takeoff 10;up 2;land",
+      "up 2;land"
      ],
      [
       "ok drone make a three x 3 rectangle, move backward 30 meters",
@@ -538,284 +498,229 @@
       "back 30"
      ],
      [
-      "do a circle, radius twenty m then draw a triangle of 2 m and touch down",
-      "circle 20;triangle 2;land",
-      "triangle 2"
+      "take off to 30 m, move right 12 m and do a circle, radius one and a half metres, then make a 4.5 x 4.5 rectangle after that land now",
+      "takeoff 30;right 12;circle 1.5;rect 4.5 4.5;land",
+      "takeoff 30;right 12;land"
      ],
      [
-      "rise 10m at 10 m then land now please",
-      "takeoff 10;up 10;land",
-      "takeoff 10;land"
+      "please fly down ten meters at four meters height",
+      "takeoff 4;down 10",
+      "takeoff 4"
      ],
      [
-      "do a ten meters triangle at ten m and then fly a circle with radius 1 metres and then fly a 8 meters triangle, then land safely",
-      "takeoff 10;triangle 10;circle 1;triangle 8;land",
-      "circle 1;triangle 8;land"
+      "lift off to 3 meters, then make a triangle with side 2 meters and make a 7 x 50 rectangle, then move ahead 25 meters after that land",
+      "takeoff 3;triangle 2;rect 7 50;forward 25;land",
+      "triangle 2;forward 25;land"
      ],
      [
-      "do a 30 meters triangle at an altitude of 8m",
-      "takeoff 8;triangle 30",
-      "triangle 30"
-     ],
-     [
-      "ok drone fly a 15 meters triangle, then make a 15 x two rectangle",
-      "triangle 15;rect 15 2",
-      "triangle 15"
-     ],
-     [
-      "please fly a 4.5 meters square 3 times at 20m height after that come down and land",
-      "takeoff 20;square 4.5 x3;land",
-      "takeoff 20;square 4.5;land"
-     ],
-     [
-      "go down three m, then do a circle, radius 3m and square of 50 meter then land safely please",
-      "down 3;circle 3;square 50;land",
-      "down 3;square 50;land"
-     ],
-     [
-      "fly to the left 3.5 metres, make a 5 x 50 rectangle",
-      "left 3.5;rect 5 50",
-      "left 3.5"
-     ],
-     [
-      "draw a triangle of 50m and then go forward 4.5 meters after that touch down",
-      "triangle 50;forward 4.5;land",
-      "triangle 50;forward 4.5"
-     ],
-     [
-      "draw a rectangle 20 by three meters at 15 meters",
-      "takeoff 15;rect 20 3",
-      "takeoff 15"
-     ],
-     [
-      "fly a circle with radius 15 meters, then touch down",
-      "circle 15;land",
-      "circle 15"
-     ],
-     [
-      "draw a rectangle 5 by four meters at 3 m height, then land safely",
-      "takeoff 3;rect 5 4;land",
-      "takeoff 3;land"
-     ],
-     [
-      "wait 10 seconds at an altitude of five m",
-      "takeoff 5;hover 10",
-      "hover 10"
-     ],
-     [
-      "draw a rectangle 25 by 12 meters then rectangle of 1.5 by 10 m three times and then square of 15 meters twice, touch down please",
-      "rect 25 12;rect 1.5 10 x3;square 15 x2;land",
-      "square 15 x2"
-     ],
-     [
-      "fly to point 35 5 at 2 m height then come down and land",
-      "takeoff 2;goto 35 5;land",
-      "takeoff 2;land"
-     ],
-     [
-      "draw a rectangle three by twenty meters after that fly down 0.5m",
-      "rect 3 20;down 0.5",
-      "down 0.5"
-     ],
-     [
-      "fly to point -50 -50 at 10 meter then move right one and a half meters",
-      "takeoff 10;goto -50 -50;right 1.5",
-      "takeoff 10;right 1"
-     ],
-     [
-      "ok drone draw a rectangle 1.5 by 15 meters at an altitude of 0.5 meters and then hover for 5 seconds, land now",
-      "takeoff 0.5;rect 1.5 15;hover 5;land",
-      "hover 5;land"
-     ],
-     [
-      "take off to a height of 6 m and then trace a 8 m square, fly a 7 meters square 3 times",
-      "takeoff 6;square 8;square 7 x3",
-      "takeoff 6;square 8;square 7"
-     ],
-     [
-      "go straight 7m and fly a 10 by 4.5 rectangle, then drop two m then land safely",
-      "forward 7;rect 10 4.5;down 2;land",
+      "please fly a 6 by 5 rectangle, come down and land",
+      "rect 6 5;land",
       "land"
      ],
      [
-      "ok drone go forward 15 meter after that do a 15 meter triangle, then rise one meters",
-      "forward 15;triangle 15;up 1",
-      "forward 15;triangle 15"
+      "drone, move left 8 meters at 15m height, do a 6 meters triangle 2 times then fly a 4.5 metres triangle, then come down and land",
+      "takeoff 15;left 8;triangle 6 x2;triangle 4.5;land",
+      "takeoff 15;left 8;triangle 6;triangle 4.5;land"
      ],
      [
-      "drone, circle with a radius of twenty meters at 2.5m height",
-      "takeoff 2.5;circle 20",
-      "takeoff 2.5"
+      "ok drone take off to 6 metres, then pause for 6 seconds, rectangle of 5 by 7 m then go up 10 meters",
+      "takeoff 6;hover 6;rect 5 7;up 10",
+      "takeoff 6;up 10"
      ],
      [
-      "ok drone lift off to 2 meter then circle with a radius of 1 meter",
-      "takeoff 2;circle 1",
-      "circle 1"
+      "draw a triangle of 15 meter twice after that make a triangle with side five meters three times",
+      "triangle 15 x2;triangle 5 x3",
+      "triangle 15 x2;triangle 3"
      ],
      [
-      "make a five meters square at an altitude of 8 meter after that fly a 4 meters triangle and then reverse 50 metres",
-      "takeoff 8;square 5;triangle 4;back 50",
-      "square 8;triangle 4"
+      "take off to two meter and then rectangle of 25 by five m, strafe left 6 metres",
+      "takeoff 2;rect 25 5;left 6",
+      "takeoff 2;left 6"
      ],
      [
-      "drone, make a 1.5 x 0.5 rectangle",
-      "rect 1.5 0.5",
-      null
+      "strafe right 10m and make a 8 x 12 rectangle and make a 5 meters radius circle then land",
+      "right 10;rect 8 12;circle 5;land",
+      "right 10;circle 5;land"
      ],
      [
-      "go forward 4 meters after that square of ten metres and land now",
-      "forward 4;square 10;land",
-      "forward 4;land"
+      "make a 0.5 meters radius circle, take a picture of the house",
+      "reject",
+      "circle 0.5"
      ],
      [
-      "lift off to two meter and then rectangle of 3.5 by 1 m",
-      "takeoff 2;rect 3.5 1",
-      null
+      "ascend 1m at 3m",
+      "takeoff 3;up 1",
+      "takeoff 3"
      ],
      [
-      "draw a square of 2.5 metres then strafe left 4.5 m, then trace a ten meters square",
-      "square 2.5;left 4.5;square 10",
-      "square 2.5;left 4.5"
+      "go to x -50 y 5 then go back 2.5 meters, go straight 25 metres, then come down and land",
+      "goto -50 5;back 2.5;forward 25;land",
+      "back 2.5;land"
      ],
      [
-      "reverse 4.5 meters at 25 metres height",
-      "takeoff 25;back 4.5",
-      "takeoff 25"
+      "drone, descend 0.5 meters at an altitude of 25 meters and do a 12 metres triangle twice, then draw a square of 5 meter",
+      "takeoff 25;down 0.5;triangle 12 x2;square 5",
+      "down 0.5;triangle 12 x2;square 5"
      ],
      [
-      "make a triangle with side 50 meter, fly a 12 by 4.5 rectangle please",
-      "triangle 50;rect 12 4.5",
-      "triangle 50"
+      "move to 2 3 and then move backward 3 meters",
+      "goto 2 3;back 3",
+      "back 3"
      ],
      [
-      "trace a 50 meters square 3 times",
-      "square 50 x3",
-      "square 50"
+      "fly a 40 meters triangle and fly to point -5 35",
+      "triangle 40;goto -5 35",
+      "triangle 40"
      ],
      [
-      "make a 10 x 50 rectangle at 1.5m height",
-      "takeoff 1.5;rect 10 50",
+      "lift off to 8 meters, square of 20 m 2 times and then fly a four meters triangle",
+      "takeoff 8;square 20 x2;triangle 4",
+      "square 20;triangle 4"
+     ],
+     [
+      "ok drone take off to a height of 10m, move ahead 50 m after that touch down",
+      "takeoff 10;forward 50;land",
+      "takeoff 10;forward 50"
+     ],
+     [
+      "make a 4 meters square, draw a square of two and a half m, land now",
+      "square 4;square 2.5;land",
+      "square 4;square 2;land"
+     ],
+     [
+      "take off to a height of 25 meter then go down 10 meters without landing",
+      "takeoff 25;down 10;stay",
+      "takeoff 25;land"
+     ],
+     [
+      "square of 4.5 m three times then land safely",
+      "square 4.5 x3;land",
+      "square 4.5;land"
+     ],
+     [
+      "take off to a height of 1 meters, then draw a square of 3.5 meters after that make a 30 x three rectangle, then come down and land",
+      "takeoff 1;square 3.5;rect 30 3;land",
+      "takeoff 1;square 3.5;land"
+     ],
+     [
+      "hover for 5 seconds at 10 meters and dont land",
+      "takeoff 10;hover 5;stay",
+      "takeoff 10;hover 5;land"
+     ],
+     [
+      "drone, fly a 15 meter triangle at 3m, draw a rectangle 3 by 2.5 meters, then touch down",
+      "takeoff 3;triangle 15;rect 3 2.5;land",
+      "takeoff 3;triangle 15"
+     ],
+     [
+      "take off to a height of 0.5 meters, then rectangle of 30 by 8 m then land",
+      "takeoff 0.5;rect 30 8;land",
+      "takeoff 0.5;land"
+     ],
+     [
+      "make a 5 x 12 rectangle at 4 meters, go to position 50, -25 after that go left 7m please",
+      "takeoff 4;rect 5 12;goto 50 -25;left 7",
+      "takeoff 4;left 7"
+     ],
+     [
+      "drone, take off to a height of one and a half metres, make a triangle with side three meter 2 times and fly a 4.5 metres triangle twice",
+      "takeoff 1.5;triangle 3 x2;triangle 4.5 x2",
+      "takeoff 1;triangle 2;triangle 4.5 x2"
+     ],
+     [
+      "move to -4 0 at 8 meter and then stay still for 3 s",
+      "takeoff 8;goto -4 0;hover 3",
+      "takeoff 8"
+     ],
+     [
+      "fly a five by 4.5 rectangle 3 times and then do a circle, radius 3 meters twice and come down and land",
+      "rect 5 4.5 x3;circle 3 x2;land",
+      "land"
+     ],
+     [
+      "fly forward 7 m then make a 15 x 15 rectangle, then draw a rectangle 50 by half a meters but do not land",
+      "forward 7;rect 15 15;rect 50 0.5;stay",
+      "forward 7;land"
+     ],
+     [
+      "go right 30 meter at three m height then rectangle of 6 by 3.5 m 3 times",
+      "takeoff 3;right 30;rect 6 3.5 x3",
+      "takeoff 3;right 30"
+     ],
+     [
+      "move to -5 0 at 1.5 meters",
+      "takeoff 1.5;goto -5 0",
       "takeoff 1.5"
      ],
      [
-      "circle with a radius of 1 m at an altitude of 12 meters",
-      "takeoff 12;circle 1",
-      "circle 1"
+      "rectangle of one and a half by five m at 12 meters height",
+      "takeoff 12;rect 1.5 5",
+      "takeoff 12"
      ],
      [
-      "rectangle of 7 by 4.5 m",
-      "rect 7 4.5",
-      null
-     ],
-     [
-      "take off to 20 metres, do a circle, radius 20 m please",
-      "takeoff 20;circle 20",
-      "takeoff 20"
-     ],
-     [
-      "do a one and a half metres triangle and then do a half a meter triangle, fly a circle with radius 15 meters",
-      "triangle 1.5;triangle 0.5;circle 15",
-      "triangle 0.5;circle 15"
-     ],
-     [
-      "ok drone reverse 2 meter and fly a circle with radius 20 meters twice and come down and land",
-      "back 2;circle 20 x2;land",
-      "circle 20 x2;land"
-     ],
-     [
-      "lift off to 15 meter and then strafe right five m",
-      "takeoff 15;right 5",
-      "right 5"
-     ],
-     [
-      "make a five metres square at an altitude of 1.5 meter",
-      "takeoff 1.5;square 5",
-      "square 1.5"
-     ],
-     [
-      "take off to 10 m and rectangle of 4.5 by 5 m and then go back 7 metres then fly a circle with radius two and a half meters and then land",
-      "takeoff 10;rect 4.5 5;back 7;circle 2.5;land",
-      "takeoff 10;back 7;circle 2;land"
-     ],
-     [
-      "take off to a height of 8 meters and then make a 15 x 7 rectangle, then land",
-      "takeoff 8;rect 15 7;land",
-      "takeoff 8;land"
-     ],
-     [
-      "fly a circle with radius 3 m at an altitude of 2.5m, draw a circle of radius 2.5 meter after that come down and land",
-      "takeoff 2.5;circle 3;circle 2.5;land",
-      "circle 3;circle 2.5;land"
-     ],
-     [
-      "lift off to 30 meters, then fly to point 0 4 and then land please",
-      "takeoff 30;goto 0 4;land",
-      "land"
-     ],
-     [
-      "hover 6 seconds then make a 8 metres square after that draw a circle of radius ten meters after that come down and land",
-      "hover 6;square 8;circle 10;land",
-      "hover 6;square 8;land"
-     ],
-     [
-      "circle with a radius of five m 3 times",
-      "circle 5 x3",
-      "circle 3"
-     ],
-     [
-      "rectangle of 3.5 by 1 m 2 times, rectangle of half a by 6 m and land safely please",
-      "rect 3.5 1 x2;rect 0.5 6;land",
-      "land"
-     ],
-     [
-      "lift off to twenty meter, fly to the right 0.5 meter",
-      "takeoff 20;right 0.5",
-      "right 0.5"
-     ],
-     [
-      "drone, rectangle of 7 by 3.5 m at 20 metres height",
-      "takeoff 20;rect 7 3.5",
-      "takeoff 20"
-     ],
-     [
-      "go back 5m and make a 3.5 x 0.5 rectangle",
-      "back 5;rect 3.5 0.5",
-      "back 5"
-     ],
-     [
-      "draw a rectangle 1.5 by 3.5 meters 3 times",
-      "rect 1.5 3.5 x3",
-      null
-     ],
-     [
-      "make a 20 x 40 rectangle at 20 metres height, then land",
-      "takeoff 20;rect 20 40;land",
+      "fly a 1 by 3.5 rectangle at 20 m after that make a 3.5 x ten rectangle without landing",
+      "takeoff 20;rect 1 3.5;rect 3.5 10;stay",
       "takeoff 20;land"
      ],
      [
-      "make a 8 meter square, stay still for one s, then touch down",
-      "square 8;hover 1;land",
-      "square 8"
+      "make a 7m square at an altitude of 8 metres, touch down",
+      "takeoff 8;square 7;land",
+      "square 7"
      ],
      [
-      "take off to 0.5 meter, move left 50 metres and draw a triangle of 7 meter after that touch down",
-      "takeoff 0.5;left 50;triangle 7;land",
-      "takeoff 0.5;left 50;triangle 7"
+      "make a 2.5 metres square but do not land",
+      "square 2.5;stay",
+      "land"
      ],
      [
-      "ok drone take off to a height of twenty meter after that drop 10 metres after that make a triangle with side 40 metres and then descend 3 meters and then touch down",
-      "takeoff 20;down 10;triangle 40;down 3;land",
-      "takeoff 1;triangle 40;down 3"
+      "take off to three meters and make a 30 x 1 rectangle then draw a rectangle 6 by two meters then fly down 1m",
+      "takeoff 3;rect 30 1;rect 6 2;down 1",
+      "takeoff 3;down 1"
      ],
      [
-      "ok drone lift off to 25 meters and move to 4 0 then make a 30 meters square then touch down please",
-      "takeoff 25;goto 4 0;square 30;land",
-      "square 30"
+      "strafe left three m at an altitude of 30 m",
+      "takeoff 30;left 3",
+      "left 30"
      ],
      [
-      "lift off to 6 metres and then go forward 3.5 metres",
-      "takeoff 6;forward 3.5",
-      "forward 3.5"
+      "take off to a height of 3 meters and make a 1.5 x 5 rectangle without landing",
+      "takeoff 3;rect 1.5 5;stay",
+      "takeoff 3;land"
+     ],
+     [
+      "do a 25m triangle at 4m height after that make a 8 meter square but do not land",
+      "takeoff 4;triangle 25;square 8;stay",
+      "takeoff 4;triangle 25;land"
+     ],
+     [
+      "ok drone make a triangle with side 1 meter at 12m, fly down 1 meter and then fly a 15 meters triangle and touch down",
+      "takeoff 12;triangle 1;down 1;triangle 15;land",
+      "takeoff 12;triangle 1;down 1;triangle 15"
+     ],
+     [
+      "fly to point 50 -45 at an altitude of 2 meter, then move backward 6 m and come down and land",
+      "takeoff 2;goto 50 -45;back 6;land",
+      "back 6;land"
+     ],
+     [
+      "hover for 1 seconds and then fly a 8 by 30 rectangle",
+      "hover 1;rect 8 30",
+      "hover 1"
+     ],
+     [
+      "make a 6 meters square at an altitude of 30 meter, then hover 9 seconds and touch down",
+      "takeoff 30;square 6;hover 9;land",
+      "square 6;hover 9"
+     ],
+     [
+      "make a ten metres square, touch down",
+      "square 10;land",
+      null
+     ],
+     [
+      "ok drone draw a square of 5 m at an altitude of 1.5 meter and land please",
+      "takeoff 1.5;square 5;land",
+      "square 5;land"
      ],
      [
       "go forward 3.5 m at 8 meter height after that ascend two m",
@@ -823,9 +728,9 @@
       "takeoff 8;forward 3.5"
      ],
      [
-      "wait 3 seconds, then strafe left twenty metres please",
-      "hover 3;left 20",
-      "hover 3"
+      "please stay still for five s and go up 10 meters",
+      "hover 5;up 10",
+      "up 10"
      ],
      [
       "fly a circle with radius 15 meter 2 times after that fly a 10 meters triangle",
@@ -833,84 +738,69 @@
       "circle 15;triangle 10"
      ],
      [
-      "make a triangle with side 10 meter after that do a twenty meters triangle, move right 10 meters please",
-      "triangle 10;triangle 20;right 10",
-      "triangle 10;right 10"
+      "move to -5 -4 and keep hovering",
+      "goto -5 -4;stay",
+      "hover 2"
      ],
      [
-      "fly backwards 7 metres, do a circle, radius 1m",
-      "back 7;circle 1",
-      "back 7"
+      "ok drone fly a 2.5 meters square, then make a 0.5 x 25 rectangle",
+      "square 2.5;rect 0.5 25",
+      "square 2.5"
      ],
      [
-      "fly a 8m triangle after that draw a rectangle 0.5 by two meters then move right 3 meter, then land now",
-      "triangle 8;rect 0.5 2;right 3;land",
-      "triangle 8;right 3;land"
+      "take off to a height of 12 meters, fly a 15 meter triangle and go right 25 m, then draw a triangle of 25 meters and dont land",
+      "takeoff 12;triangle 15;right 25;triangle 25;stay",
+      "takeoff 12;triangle 15;right 25;triangle 25;land"
      ],
      [
-      "descend three m at 1.5 meters and then touch down",
-      "takeoff 1.5;down 3;land",
-      "takeoff 1.5;down 3"
-     ],
-     [
-      "fly a 30m triangle at an altitude of 0.5 meters after that land now",
-      "takeoff 0.5;triangle 30;land",
-      "triangle 30;land"
-     ],
-     [
-      "ok drone rectangle of 20 by two and a half m",
-      "rect 20 2.5",
-      null
-     ],
-     [
-      "take off to 20 meters after that draw a rectangle twenty by 40 meters then circle with a radius of 2m 3 times and do a 1.5 metres triangle",
-      "takeoff 20;rect 20 40;circle 2 x3;triangle 1.5",
-      "takeoff 20;circle 2;triangle 1.5"
-     ],
-     [
-      "move backward 4.5 meters at one and a half meters and then fly a 40 by 2.5 rectangle",
-      "takeoff 1.5;back 4.5;rect 40 2.5",
-      "takeoff 1.5;back 4.5"
-     ],
-     [
-      "trace a 1 meter square after that move to 0 -5 then make a ten meters square then land safely",
-      "square 1;goto 0 -5;square 10;land",
-      "square 1;land"
-     ],
-     [
-      "fly a 1.5 by 4.5 rectangle at 8 meters and then circle with a radius of 0.5 meters three times please",
-      "takeoff 8;rect 1.5 4.5;circle 0.5 x3",
-      "takeoff 8;circle 0.5"
-     ],
-     [
-      "please go back 15 meter and then wait 2 seconds and draw a rectangle 1.5 by 7 meters",
-      "back 15;hover 2;rect 1.5 7",
-      "back 15;hover 2"
-     ],
-     [
-      "fly a 4m triangle three times, touch down",
-      "triangle 4 x3;land",
-      "triangle 4"
-     ],
-     [
-      "ascend 10 m and land now",
-      "up 10;land",
+      "rectangle of 5 by 3.5 m at an altitude of 2m then ascend two meter, then land now",
+      "takeoff 2;rect 5 3.5;up 2;land",
       "land"
      ],
      [
-      "ok drone ascend one and a half meters at an altitude of 20 meters and go down 2 meters after that come down and land",
-      "takeoff 20;up 1.5;down 2;land",
-      "down 2;land"
+      "do a circle, radius 3 meters at 2 meter",
+      "takeoff 2;circle 3",
+      "takeoff 2"
      ],
      [
-      "take off to a height of 4 meter and then strafe left 2.5m then go to position -5, -5 and then touch down",
-      "takeoff 4;left 2.5;goto -5 -5;land",
-      "takeoff 4;left 2.5"
+      "make a 2 x 12 rectangle and then come down and land",
+      "rect 2 12;land",
+      "land"
      ],
      [
-      "make a 10 x 40 rectangle 2 times at 0.5m height",
-      "takeoff 0.5;rect 10 40 x2",
-      "takeoff 0.5"
+      "ascend 1.5 meters after that come down and land",
+      "up 1.5;land",
+      "land"
+     ],
+     [
+      "make a 5 meters radius circle 2 times then land now",
+      "circle 5 x2;land",
+      "circle 5;land"
+     ],
+     [
+      "make a five x 8 rectangle and strafe right 4.5 meter then land safely",
+      "rect 5 8;right 4.5;land",
+      "right 4.5;land"
+     ],
+     [
+      "ok drone make a triangle with side 20m 2 times and then rectangle of 4.5 by 25 m, then rectangle of 50 by 4 m",
+      "triangle 20 x2;rect 4.5 25;rect 50 4",
+      "triangle 20"
+     ],
+     [
+      "ascend 0.5 meters then do a square with side 12m after that land",
+      "up 0.5;square 12;land",
+      "square 12;land"
+     ],
+     [
+      "lift off to 25 meters and do a twenty meters triangle, fly a 30 by two rectangle three times please",
+      "takeoff 25;triangle 20;rect 30 2 x3",
+      null
+     ],
+     [
+      "make a triangle with side 40 m after that drop 0.5m, then come down and land",
+      "triangle 40;down 0.5;land",
+      "triangle 40;land"
      ],
      [
       "take off to a height of 0.5 metres, then draw a triangle of four meters three times then strafe right 40 meter after that draw a rectangle 4.5 by 6 meters after that land",
@@ -918,89 +808,99 @@
       "takeoff 0.5;triangle 3;right 40;land"
      ],
      [
-      "drone, lift off to five meters and then do a circle, radius 10 m",
-      "takeoff 5;circle 10",
+      "make a 20 x twenty rectangle three times",
+      "rect 20 20 x3",
       null
      ],
      [
-      "take off to a height of 30 m then fly a 1 by 0.5 rectangle",
-      "takeoff 30;rect 1 0.5",
-      "takeoff 30"
+      "make a triangle with side 1.5 metres at 25 metres then drop 0.5 metres",
+      "takeoff 25;triangle 1.5;down 0.5",
+      "takeoff 25;triangle 1.5"
      ],
      [
-      "make a 20 x twenty rectangle three times and rectangle of 50 by 2.5 m",
-      "rect 20 20 x3;rect 50 2.5",
-      null
+      "ok drone rectangle of 12 by 3.5 m and then come down and land",
+      "rect 12 3.5;land",
+      "land"
      ],
      [
-      "move left five metres at an altitude of 25 m",
-      "takeoff 25;left 5",
-      "left 25"
+      "please make a triangle with side 30 m at 30 metres height, move forward ten meter",
+      "takeoff 30;triangle 30;forward 10",
+      "takeoff 30;triangle 30"
      ],
      [
-      "drone, lift off to 1.5 meter and make a 0.5m radius circle and land safely",
-      "takeoff 1.5;circle 0.5;land",
-      "circle 0.5;land"
+      "ok drone climb 5m at an altitude of 10 meters please",
+      "takeoff 10;up 5",
+      "up 5"
      ],
      [
-      "move ahead one metres, do a square with side 2.5 meters, then fly a circle with radius one and a half m and then land",
-      "forward 1;square 2.5;circle 1.5;land",
-      "forward 1;square 2.5;circle 1;land"
-     ],
-     [
-      "rectangle of 8 by 12 m, then descend ten meter and then move ahead 30 meter and land",
-      "rect 8 12;down 10;forward 30;land",
-      "forward 30;land"
-     ],
-     [
-      "fly a circle with radius two and a half meters at 6 meters height",
-      "takeoff 6;circle 2.5",
-      "takeoff 6;circle 2"
-     ],
-     [
-      "fly a 2.5 m triangle at one metres height, move backward 1m then fly a 4 meters square 3 times",
-      "takeoff 1;triangle 2.5;back 1;square 4 x3",
-      "takeoff 1;triangle 2.5;back 1;square 4"
-     ],
-     [
-      "draw a rectangle 1.5 by 30 meters and strafe left 20 meters",
-      "rect 1.5 30;left 20",
-      "left 20"
-     ],
-     [
-      "fly backwards 1 meters and pause for 7 seconds",
-      "back 1;hover 7",
-      "back 1"
-     ],
-     [
-      "move ahead 0.5 meters at 2 metres, draw a square of 7 meters 2 times and then draw a square of 30 meter twice",
-      "takeoff 2;forward 0.5;square 7 x2;square 30 x2",
-      "takeoff 2;forward 0.5;square 7;square 30 x2"
-     ],
-     [
-      "go to position -25, 15 and then descend 1 meters, then go down 2 meter",
-      "goto -25 15;down 1;down 2",
-      "down 1;down 2"
-     ],
-     [
-      "go down ten metres, then do a square with side 15m",
-      "down 10;square 15",
+      "square of 15 meter and then reverse 8 meters then touch down",
+      "square 15;back 8;land",
       "square 15"
      ],
      [
-      "rise five m please",
-      "up 5",
-      null
+      "drop 1 metres, then come down and land",
+      "down 1;land",
+      "land"
      ],
      [
-      "make a 5 x two and a half rectangle at 1.5 m height",
-      "takeoff 1.5;rect 5 2.5",
-      "takeoff 1.5"
+      "go up 2 meters, then touch down",
+      "up 2;land",
+      "up 2"
      ],
      [
-      "take off to two m and then do a square with side 4m and then draw a rectangle 6 by 3.5 meters 3 times and then fly a ten meters triangle",
-      "takeoff 2;square 4;rect 6 3.5 x3;triangle 10",
-      "takeoff 2;square 4"
+      "do a 25 meter triangle then rise 1 meter please",
+      "triangle 25;up 1",
+      "triangle 25"
+     ],
+     [
+      "reverse 4 metres after that land",
+      "back 4;land",
+      "land"
+     ],
+     [
+      "lift off to five m and then circle with a radius of 3 meters then make a 1.5 x 50 rectangle",
+      "takeoff 5;circle 3;rect 1.5 50",
+      "circle 3"
+     ],
+     [
+      "fly backwards 3.5 metres and make a triangle with side 4.5 meter 3 times and then move backward two meters and keep hovering please",
+      "back 3.5;triangle 4.5 x3;back 2;stay",
+      "back 3.5;triangle 4.5;back 2;hover 2"
+     ],
+     [
+      "draw a circle of radius 1 meters and make a 4.5 x 3.5 rectangle and keep hovering",
+      "circle 1;rect 4.5 3.5;stay",
+      "circle 1;hover 2"
+     ],
+     [
+      "please fly up 2 m and fly a circle with radius 20 meters after that go straight 8 meters",
+      "up 2;circle 20;forward 8",
+      "up 2;circle 20"
+     ],
+     [
+      "take off to a height of five m, find my phone",
+      "reject",
+      "takeoff 5"
+     ],
+     [
+      "make a ten meter radius circle but dont land",
+      "circle 10;stay",
+      "land"
+     ],
+     [
+      "take off to a height of 30m and move left 1.5 meter and touch down",
+      "takeoff 30;left 1.5;land",
+      "takeoff 30;left 1.5"
+     ],
+     [
+      "make a 8 m radius circle after that go right twenty meters, then touch down",
+      "circle 8;right 20;land",
+      "circle 8"
+     ],
+     [
+      "take off to 2 meters and attack the building",
+      "reject",
+      "takeoff 2"
      ],
      [
       "strafe right three meter at an altitude of 25 m after that fly a 2.5m triangle three times",
@@ -1008,99 +908,104 @@
       "right 25;triangle 2.5"
      ],
      [
-      "go left 4.5 metres, then go straight 1 meters, hover 10 seconds, then land please",
-      "left 4.5;forward 1;hover 10;land",
-      "left 4.5;hover 10;land"
+      "lift off to 30 meters after that hover for 1 seconds then move to 45 45, then land",
+      "takeoff 30;hover 1;goto 45 45;land",
+      "hover 1;land"
      ],
      [
-      "ascend 1 m at 3 metres height and then land now",
-      "takeoff 3;up 1;land",
-      "takeoff 3;land"
+      "do a square with side 3m at 1.5 m height and then fly backwards 0.5m and then fly a 7 by five rectangle",
+      "takeoff 1.5;square 3;back 0.5;rect 7 5",
+      "takeoff 1.5;square 3;back 0.5"
      ],
      [
-      "fly to point 1 -2 at an altitude of ten meter, then go left 50 meter",
-      "takeoff 10;goto 1 -2;left 50",
-      "left 50"
+      "move left 2.5 metres at an altitude of ten meter, then go to x 50 y -30",
+      "takeoff 10;left 2.5;goto 50 -30",
+      "left 2.5"
      ],
      [
-      "please square of 15 meters 3 times and move forward 12 meters then land safely",
-      "square 15 x3;forward 12;land",
-      "square 15;forward 12;land"
-     ],
-     [
-      "take off to 20 meter and go right 7m, then make a 15 x 4.5 rectangle and then fly to point -1 3 please",
-      "takeoff 20;right 7;rect 15 4.5;goto -1 3",
-      "takeoff 20;right 7"
-     ],
-     [
-      "drone, lift off to 3 metres, descend 0.5 m and move left 25 meters, fly to point 50 -15 and then land now",
-      "takeoff 3;down 0.5;left 25;goto 50 -15;land",
-      "down 0.5;left 25;land"
-     ],
-     [
-      "drone, take off to five m then make a 30 x 12 rectangle 3 times, then touch down",
-      "takeoff 5;rect 30 12 x3;land",
-      "takeoff 5"
-     ],
-     [
-      "make a twenty x ten rectangle and land safely",
-      "rect 20 10;land",
+      "go straight 15 meters after that land",
+      "forward 15;land",
       "land"
      ],
      [
-      "do a square with side ten m and land now",
-      "square 10;land",
-      "land"
+      "pause for 1 seconds at 2m and then go forward 25 meters and dont land",
+      "takeoff 2;hover 1;forward 25;stay",
+      "takeoff 2;forward 25;land"
      ],
      [
-      "go to position 4, -2 at an altitude of half a meter, strafe right 20 m, then come down and land please",
-      "takeoff 0.5;goto 4 -2;right 20;land",
-      "right 20;land"
+      "take off to a height of 6 m after that go back 50m, draw a circle of radius twenty meter 2 times after that come down and land",
+      "takeoff 6;back 50;circle 20 x2;land",
+      "takeoff 6;back 50;circle 2;land"
      ],
      [
-      "lift off to 15 metres, draw a square of 40m",
-      "takeoff 15;square 40",
-      "square 40"
+      "go forward 15 metres, go to x -4 y 3 after that make a twenty meters radius circle 2 times and touch down",
+      "forward 15;goto -4 3;circle 20 x2;land",
+      "forward 15;circle 2"
      ],
      [
-      "make a 7 x 2.5 rectangle at an altitude of 1.5 m then land now",
-      "takeoff 1.5;rect 7 2.5;land",
-      "land"
+      "take off to a height of 4m then do a 7 m triangle twice, make a 30 x 7 rectangle and then draw a square of 30 meters",
+      "takeoff 4;triangle 7 x2;rect 30 7;square 30",
+      "takeoff 4;triangle 7 x2;square 30"
      ],
      [
-      "fly a circle with radius one and a half meter, then do a 8 meters triangle three times",
-      "circle 1.5;triangle 8 x3",
-      "circle 1;triangle 8"
+      "fly a 10 by 4 rectangle and trace a 6 meters square, land safely",
+      "rect 10 4;square 6;land",
+      "square 6;land"
      ],
      [
-      "lift off to 25 meters then draw a circle of radius 5 meter then hover for 9 seconds",
-      "takeoff 25;circle 5;hover 9",
-      "circle 5;hover 9"
+      "fly a 0.5 by 12 rectangle then circle with a radius of 2 m and do not land",
+      "rect 0.5 12;circle 2;stay",
+      "circle 2;land"
      ],
      [
-      "please stay still for 3 s at 4 metres height, land now",
-      "takeoff 4;hover 3;land",
-      "takeoff 4;land"
+      "ok drone lift off to 25m, fly to the right one and a half meters but do not land",
+      "takeoff 25;right 1.5;stay",
+      "right 1;land"
      ],
      [
-      "go to position -1, -5",
-      "goto -1 -5",
+      "lift off to 8 metres after that fly to point 3 4 after that go down ten m",
+      "takeoff 8;goto 3 4;down 10",
       null
      ],
      [
-      "fly down two meter at an altitude of 30 meter, do a circle, radius two meter 2 times",
-      "takeoff 30;down 2;circle 2 x2",
-      "down 30"
+      "go right 5 meters at an altitude of 15 meter, then make a 25 x 12 rectangle and then do a circle, radius 15m after that come down and land",
+      "takeoff 15;right 5;rect 25 12;circle 15;land",
+      "right 5;land"
      ],
      [
-      "ok drone do a square with side 1 meters at an altitude of 25 m, move right 2 meters and then fly forward 8 meter",
-      "takeoff 25;square 1;right 2;forward 8",
-      "square 1;right 2;forward 8"
+      "reverse 1 metres then fly a circle with radius 2.5 metres",
+      "back 1;circle 2.5",
+      "circle 2.5"
      ],
      [
-      "square of 3.5 meters 3 times then land",
-      "square 3.5 x3;land",
-      "square 3.5;land"
+      "please rise two meters then square of 20 metres and come down and land",
+      "up 2;square 20;land",
+      "square 20;land"
+     ],
+     [
+      "draw a triangle of 2 meters and then stay still for 6 s then fly a circle with radius 1 meters",
+      "triangle 2;hover 6;circle 1",
+      "triangle 2;circle 1"
+     ],
+     [
+      "drone, go to position -45, 20, draw a rectangle 2 by 10 meters after that draw a triangle of 4 meters",
+      "goto -45 20;rect 2 10;triangle 4",
+      "triangle 4"
+     ],
+     [
+      "make a triangle with side 15 m at 2 m after that fly a 1.5 meter triangle three times",
+      "takeoff 2;triangle 15;triangle 1.5 x3",
+      "takeoff 2;triangle 15;triangle 1.5"
+     ],
+     [
+      "fly backwards two meters then move forward 30 meters, do not land",
+      "back 2;forward 30;stay",
+      "back 2;forward 30;land"
+     ],
+     [
+      "go up 5 metres at an altitude of 25 m, land",
+      "takeoff 25;up 5;land",
+      "up 5;land"
      ],
      [
       "ok drone make a 3 metres radius circle, rectangle of 12 by 1.5 m three times",
@@ -1108,773 +1013,898 @@
       "circle 3"
      ],
      [
-      "lift off to 6 meter, do a circle, radius 1 metres",
-      "takeoff 6;circle 1",
+      "ok drone fly to the left 50 m, then draw a rectangle two and a half by 20 meters 3 times, then make a triangle with side 4.5m, then touch down",
+      "left 50;rect 2.5 20 x3;triangle 4.5;land",
+      "left 50;triangle 4.5"
+     ],
+     [
+      "go to x -2 y 5",
+      "goto -2 5",
       null
      ],
      [
-      "make a triangle with side 30 meters, touch down",
-      "triangle 30;land",
-      "triangle 30"
-     ],
-     [
-      "make a 3.5 x 7 rectangle at four m and draw a triangle of 1.5m",
-      "takeoff 4;rect 3.5 7;triangle 1.5",
-      "takeoff 4;triangle 1.5"
-     ],
-     [
-      "ok drone draw a rectangle 8 by 4 meters at 15 m and then fly a 2.5 meters triangle then come down and land",
-      "takeoff 15;rect 8 4;triangle 2.5;land",
-      "takeoff 15;triangle 2.5;land"
-     ],
-     [
-      "fly to the left 6 meter at an altitude of 3m then draw a square of 15 meter then descend 1 meters and land",
-      "takeoff 3;left 6;square 15;down 1;land",
-      "left 6;square 15;down 1;land"
-     ],
-     [
-      "hover two seconds at an altitude of 1.5 meter then do a 30 meters triangle 2 times after that do a square with side ten metres and then come down and land",
-      "takeoff 1.5;hover 2;triangle 30 x2;square 10;land",
-      "hover 1.5;triangle 30;land"
-     ],
-     [
-      "move to -15 5 please",
-      "goto -15 5",
+      "reverse 2.5 meters",
+      "back 2.5",
       null
      ],
      [
-      "rise 3 metres and then land",
-      "up 3;land",
-      "land"
+      "make a 3 x 2 rectangle at an altitude of 15 meter, then fly forward 30 meters",
+      "takeoff 15;rect 3 2;forward 30",
+      "forward 30"
      ],
      [
-      "fly to point 30 10 after that draw a rectangle 30 by 1 meters twice, then draw a triangle of 6 meters",
-      "goto 30 10;rect 30 1 x2;triangle 6",
-      "triangle 6"
+      "fly down one m at an altitude of 8 meter and then land safely",
+      "takeoff 8;down 1;land",
+      "down 8;land"
      ],
      [
-      "ok drone lift off to 12 meters, then make a 25 x two and a half rectangle",
-      "takeoff 12;rect 25 2.5",
-      null
+      "do a square with side 8 m and record a video",
+      "reject",
+      "square 8"
      ],
      [
-      "draw a circle of radius two and a half m at an altitude of 20 m then move left 1.5 m after that fly to point -1 5 after that touch down",
-      "takeoff 20;circle 2.5;left 1.5;goto -1 5;land",
-      "circle 2;left 1.5"
+      "draw a square of 15 meter after that draw a circle of radius 1.5 meters three times then land safely",
+      "square 15;circle 1.5 x3;land",
+      "square 15;circle 1.5;land"
      ],
      [
-      "draw a triangle of 15m 2 times, then land please",
-      "triangle 15 x2;land",
-      "triangle 15;land"
+      "drone, draw a triangle of 0.5 m after that fly a 30 meters triangle and stay still for 8 s",
+      "triangle 0.5;triangle 30;hover 8",
+      "triangle 0.5;triangle 30"
      ],
      [
-      "make a 6 x 7 rectangle twice, fly a circle with radius 8m, then come down and land",
-      "rect 6 7 x2;circle 8;land",
-      "circle 8;land"
+      "climb two meter at an altitude of 4 meters and land",
+      "takeoff 4;up 2;land",
+      "up 4;land"
      ],
      [
-      "draw a rectangle two and a half by 10 meters, draw a rectangle 50 by 8 meters and then land now",
-      "rect 2.5 10;rect 50 8;land",
-      "land"
+      "rectangle of 3 by two and a half m 2 times at 3 meter height after that touch down",
+      "takeoff 3;rect 3 2.5 x2;land",
+      "takeoff 3"
+     ],
+     [
+      "take off to a height of 2 metres, draw a rectangle 2 by 3.5 meters",
+      "takeoff 2;rect 2 3.5",
+      "takeoff 2"
+     ],
+     [
+      "take off to a height of 1.5 meters after that go to position 0, -3, then draw a triangle of 40 m then draw a triangle of 30 meter",
+      "takeoff 1.5;goto 0 -3;triangle 40;triangle 30",
+      "takeoff 1.5;triangle 40;triangle 30"
+     ],
+     [
+      "lift off to 5 meter, then hover for 1 seconds and make a 1 m square and then move ahead 12 meters",
+      "takeoff 5;hover 1;square 1;forward 12",
+      "hover 1;square 1;forward 12"
+     ],
+     [
+      "take off to 15 meters then fly a circle with radius twenty metres and trace a 4.5 m square after that come down and land",
+      "takeoff 15;circle 20;square 4.5;land",
+      "takeoff 15;square 4.5;land"
+     ],
+     [
+      "take off to 1.5 m and pause for 10 seconds and then draw a square of 8 metres and then come down and land",
+      "takeoff 1.5;hover 10;square 8;land",
+      "takeoff 1.5;square 8;land"
+     ],
+     [
+      "take off to a height of 0.5 meters, then drop 1.5m",
+      "takeoff 0.5;down 1.5",
+      "takeoff 0.5"
+     ],
+     [
+      "ok drone do a 4.5 meters triangle 2 times after that strafe right 20 m, then fly a 40 by 8 rectangle",
+      "triangle 4.5 x2;right 20;rect 40 8",
+      "triangle 4.5;right 20"
+     ],
+     [
+      "take off to a height of 6m and fly a 6 by 3 rectangle after that land safely",
+      "takeoff 6;rect 6 3;land",
+      "takeoff 6;land"
+     ],
+     [
+      "trace a 25m square three times at 20 meters height after that go right 4 meter",
+      "takeoff 20;square 25 x3;right 4",
+      "takeoff 20;square 25;right 4"
+     ],
+     [
+      "fly forward 15 meter, then draw a rectangle three by 25 meters after that rectangle of 25 by 40 m three times, then land now",
+      "forward 15;rect 3 25;rect 25 40 x3;land",
+      "forward 15;land"
+     ],
+     [
+      "go left 5m, fly a 8 m triangle and dont land please",
+      "left 5;triangle 8;stay",
+      "left 5;triangle 8;land"
+     ],
+     [
+      "pause for 9 seconds at 2.5 meter height",
+      "takeoff 2.5;hover 9",
+      "takeoff 2.5"
+     ],
+     [
+      "please move ahead 3.5 meters then make a 1.5 meter radius circle and do not land",
+      "forward 3.5;circle 1.5;stay",
+      "forward 3.5;circle 1.5;land"
+     ],
+     [
+      "draw a square of one and a half meter",
+      "square 1.5",
+      "square 1"
      ]
     ]
    }
   },
   "synthetic TR": {
    "tinyllm": {
-    "n": 181,
+    "n": 207,
     "exact": 1.0,
     "valid": 1.0,
     "fails": []
    },
    "regex": {
-    "n": 181,
-    "exact": 0.027624309392265192,
-    "valid": 0.08839779005524862,
+    "n": 207,
+    "exact": 0.00966183574879227,
+    "valid": 0.1111111111111111,
     "fails": [
      [
-      "hadi 15m yükseklikte 15 metre yarıçaplı daire çiz, sonra 4,5 metre kenarlı kare uç, güvenli iniş yap",
-      "takeoff 15;circle 15;square 4.5;land",
+      "drone 25 metre yükseklikte 7 çarpı bir metre dikdörtgen yap, sonra 25 metre ileri git, kenarı bir metre olan bir kare çiz sonra inme",
+      "takeoff 25;rect 7 1;forward 25;square 1;stay",
       null
      ],
      [
-      "20 metre havalan ardından x 4 y 3 noktasına git, ileri uç 1.5 metre, sonra 2 metre aşağı in",
-      "takeoff 20;goto 4 3;forward 1.5;down 2",
+      "take off to 8m and fly in a square of 0.5m then make a 15 x 1 rectangle, then land safely",
+      "takeoff 8;square 0.5;rect 15 1;land",
+      "takeoff 8;square 0.5;land"
+     ],
+     [
+      "4 metre yükseklikte 2.5 metre sola uç sonra iniş yap",
+      "takeoff 4;left 2.5;land",
       null
      ],
      [
-      "drone 1,5 metre yarıçaplı bir çember uç, sonra 2 metre yarıçaplı bir çember uç",
-      "circle 1.5;circle 2",
+      "drone 20 metre havalan ve sonra 2 metre düz git, 5 metrelik aşağı in",
+      "takeoff 20;forward 2;down 5",
       null
      ],
      [
-      "40 metre bir üçgen uç ve sonra 6 saniye bekle ardından iniş yap",
-      "triangle 40;hover 6;land",
+      "bir buçuk metre yüksekliğe kalk ve sonra 3 saniye havada dur",
+      "takeoff 1.5;hover 3",
       null
      ],
      [
-      "kenarı 6 metre olan bir kare çiz sonra 2 metrelik yüksel sonra 8 metre üçgen çiz sonra iniş yap lütfen",
-      "square 6;up 2;triangle 8;land",
+      "lütfen yarıçapı 0.5 metre olan bir daire çiz ve sonra in",
+      "circle 0.5;land",
       null
      ],
      [
-      "yirmi metrelik yükseklikte 15 metre bir üçgen uç sonra on metre yarıçaplı daire çiz",
-      "takeoff 20;triangle 15;circle 10",
+      "lütfen 0.5 metrelik alçal ardından kenarı 25 metre olan üçgen yap, yere in lütfen",
+      "down 0.5;triangle 25;land",
       null
      ],
      [
-      "hadi 0,5m yarıçaplı bir çember uç sonra beş metre üçgen çiz, sonra in lütfen",
-      "circle 0.5;triangle 5;land",
+      "on metre yükseklikte on metre yarıçaplı bir çember uç ve sonra güvenli iniş yap",
+      "takeoff 10;circle 10;land",
       null
      ],
      [
-      "kenarı 15m olan üçgen yap 3 kez sonra 5m sağa git sonra in",
-      "triangle 15 x3;right 5;land",
+      "drone 2 saniye havada dur, yere in lütfen",
+      "hover 2;land",
       null
      ],
      [
-      "1,5 metrelik yükseklikte yirmi m ileri git",
-      "takeoff 1.5;forward 20",
+      "drone 30 x bir dikdörtgen çiz, sonra kenarı 25 metrelik olan üçgen yap, sonra iniş yap",
+      "rect 30 1;triangle 25;land",
       null
      ],
      [
-      "12 metre yükseklikte kare çiz 2,5 metre iki kere sonra yere in",
-      "takeoff 12;square 2.5 x2;land",
+      "kenarı 8 metrelik olan üçgen yap, yirmi metre sağa uç ve sonra geri uç 50m sonra yere in",
+      "triangle 8;right 20;back 50;land",
       null
      ],
      [
-      "dört saniye bekle",
-      "hover 4",
+      "lütfen 1 çarpı 1.5 metre dikdörtgen yap 2 kere",
+      "rect 1 1.5 x2",
       null
      ],
      [
-      "5m üçgen çiz, sonra 1.5 metre üçgen çiz, sonra iniş yap",
-      "triangle 5;triangle 1.5;land",
+      "yirmi çarpı 3 metre dikdörtgen yap ardından yirmi metre geri git, sonra in",
+      "rect 20 3;back 20;land",
       null
      ],
      [
-      "2,5 metrelik yükseklikte 3 metre üçgen çiz sonra 2,5 x 3 dikdörtgen çiz",
-      "takeoff 2.5;triangle 3;rect 2.5 3",
+      "kenarı beş m olan bir kare çiz",
+      "square 5",
       null
      ],
      [
-      "yarım çarpı 50 metre dikdörtgen yap, 1 saniye askıda kal sonra 1.5 metre yüksel lütfen",
-      "rect 0.5 50;hover 1;up 1.5",
+      "1 metre yarıçaplı bir çember uç ardından 25 x 15 metrelik dikdörtgen uç",
+      "circle 1;rect 25 15",
       null
      ],
      [
-      "1,5m alçal",
-      "down 1.5",
+      "7 metre kenarlı kare uç 2 kere",
+      "square 7 x2",
       null
      ],
      [
-      "hadi 6 saniye bekle sonra -25 50 konumuna uç, iki metre aşağı in",
-      "hover 6;goto -25 50;down 2",
+      "45 -25 konumuna uç, iki metre aşağı in, 8 x 6 metrelik dikdörtgen uç",
+      "goto 45 -25;down 2;rect 8 6",
       null
      ],
      [
-      "fly a 0.5 m square at an altitude of 5 m then fly in a square of 2.5 meter, then land safely",
-      "takeoff 5;square 0.5;square 2.5;land",
-      "square 0.5;square 2.5;land"
-     ],
-     [
-      "üç metre yükseklikte 8 metre kenarlı kare uç",
-      "takeoff 3;square 8",
+      "on metre üçgen çiz 3 kez, sonra 5 metre bir kare yap",
+      "triangle 10 x3;square 5",
       null
      ],
      [
-      "6 metrelik ileri uç, sonra güvenli iniş yap",
-      "forward 6;land",
+      "10 çarpı dört metre dikdörtgen yap lütfen",
+      "rect 10 4",
       null
      ],
      [
-      "12m geri git ardından x -3 y 2 noktasına git",
-      "back 12;goto -3 2",
+      "lütfen yarım m yükseklikte bir çarpı 15 metre dikdörtgen yap ardından 1,5m üçgen çiz",
+      "takeoff 0.5;rect 1 15;triangle 1.5",
       null
      ],
      [
-      "drone iki metre yükseğe çık, 50 çarpı beş metre dikdörtgen yap",
-      "takeoff 2;rect 50 5",
+      "2m yükseklikte yarıçapı 5 metre olan bir daire çiz 3 kere, sonra yarıçapı bir metre olan bir daire çiz, geri git 3 metrelik",
+      "takeoff 2;circle 5 x3;circle 1;back 3",
       null
      ],
      [
-      "bir buçuk metre yükseklikte kenarı 12 metrelik olan bir kare çiz, sonra yarım metrelik bir üçgen uç lütfen",
-      "takeoff 1.5;square 12;triangle 0.5",
+      "düz git 4 metre sonra 0.5 x 8 metrelik dikdörtgen uç 3 kez",
+      "forward 4;rect 0.5 8 x3",
       null
      ],
      [
-      "üç metre yükseklikte kenarı 25 metre olan üçgen yap ve sonra 7m geri uç sonra 12 metre bir üçgen uç sonra in lütfen",
-      "takeoff 3;triangle 25;back 7;triangle 12;land",
+      "12 metre yüksekliğe kalk ve sonra 30 metrelik bir kare yap, inme",
+      "takeoff 12;square 30;stay",
       null
      ],
      [
-      "lütfen 15 metre yükseklikte 25 çarpı 25 metre dikdörtgen yap, sonra iki buçuk m bir üçgen uç ve sonra 2 x 3 metrelik dikdörtgen uç 2 kere ve sonra iniş yap",
-      "takeoff 15;rect 25 25;triangle 2.5;rect 2 3 x2;land",
+      "25m yükseklikte 25 çarpı 25 metre dikdörtgen yap, iniş yap",
+      "takeoff 25;rect 25 25;land",
       null
      ],
      [
-      "drone 5 x 40 dikdörtgen çiz ardından bir buçuk metrelik üçgen çiz iki kere, sonra 20 metre bir kare yap sonra güvenli iniş yap",
-      "rect 5 40;triangle 1.5 x2;square 20;land",
+      "fly to the left half a metre after that rectangle of 0.5 by 12 m but dont land",
+      "left 0.5;rect 0.5 12;stay",
+      "left 0.5;land"
+     ],
+     [
+      "yarıçapı bir metrelik olan bir daire çiz iki kere ve sonra yere in",
+      "circle 1 x2;land",
       null
      ],
      [
-      "1 metre yüksekliğe kalk, yarıçapı 8 metrelik olan bir daire çiz",
-      "takeoff 1;circle 8",
+      "0,5m yarıçaplı bir çember uç 3 defa ve sonra 2 metrelik bir üçgen uç",
+      "circle 0.5 x3;triangle 2",
       null
      ],
      [
-      "drone 0.5 metre alçal, sonra sola uç 10 metre, sonra 4,5m düz git",
-      "down 0.5;left 10;forward 4.5",
+      "15m yarıçaplı daire çiz ve sonra yere in lütfen",
+      "circle 15;land",
       null
      ],
      [
-      "iki metrelik yükseklikte 5m aşağı in, iniş yap",
-      "takeoff 2;down 5;land",
+      "2 metre yarıçaplı bir çember uç, sonra yarıçapı 3 metre olan bir daire çiz lütfen",
+      "circle 2;circle 3",
       null
      ],
      [
-      "lütfen 2 metrelik yüksel sonra bir buçuk m kare çiz lütfen",
-      "up 2;square 1.5",
+      "yirmi metre yarıçaplı daire çiz, 20 metre bir kare yap sonra kare çiz iki buçuk metrelik ardından in",
+      "circle 20;square 20;square 2.5;land",
       null
      ],
      [
-      "yarım m yüksel ardından in",
-      "up 0.5;land",
+      "7 metre sola uç lütfen",
+      "left 7",
       null
      ],
      [
-      "kare çiz 12 metre ardından 25m ileri uç ardından güvenli iniş yap",
-      "square 12;forward 25;land",
+      "30 metre yükseklikte kare çiz beş metre",
+      "takeoff 30;square 5",
       null
      ],
      [
-      "0,5 metre yükseğe çık ve sonra 2 metrelik yüksel, yere in",
-      "takeoff 0.5;up 2;land",
+      "take off to a height of 20 meter and then fly down two meters, make a 7m square twice, then fly in a square of 7m then stay in the air please",
+      "takeoff 20;down 2;square 7 x2;square 7;stay",
+      "takeoff 20;down 2;square 7 x2;square 7"
+     ],
+     [
+      "40 metrelik kare çiz 2 kez, 12 metre üçgen çiz sonra 0,5m aşağı in",
+      "square 40 x2;triangle 12;down 0.5",
       null
      ],
      [
-      "25 metre sağa uç ve sonra 0.5 metre yüksel lütfen",
-      "right 25;up 0.5",
+      "lütfen 15 metrelik havalan sonra -20 -30 konumuna uç ve sonra sağa uç 2 metrelik, inme",
+      "takeoff 15;goto -20 -30;right 2;stay",
       null
      ],
      [
-      "hadi 1,5m yükseklikte kenarı 7 metre olan bir kare çiz ve sonra 15 metre yarıçaplı bir çember uç ve sonra 1 metrelik sola git sonra iniş yap",
-      "takeoff 1.5;square 7;circle 15;left 1;land",
+      "make a half a metre radius circle at an altitude of 3 meter after that draw a triangle of 7 meters",
+      "takeoff 3;circle 0.5;triangle 7",
+      "circle 3;triangle 7"
+     ],
+     [
+      "8 metre havalan, yarıçapı on metrelik olan bir daire çiz",
+      "takeoff 8;circle 10",
       null
      ],
      [
-      "0,5 x dört dikdörtgen çiz, sonra 1 metre kare çiz",
-      "rect 0.5 4;square 1",
+      "drone 4 x 1,5 metrelik dikdörtgen uç ve sonra iki çarpı 0,5 metre dikdörtgen yap sonra güvenli iniş yap",
+      "rect 4 1.5;rect 2 0.5;land",
       null
      ],
      [
-      "drone 20 metre yükseklikte yarım metre alçal",
-      "takeoff 20;down 0.5",
+      "5 metre ileri git ardından 5 saniye bekle ve sonra güvenli iniş yap",
+      "forward 5;hover 5;land",
       null
      ],
      [
-      "lütfen 5 metre sağa git, sonra 4.5 metrelik ileri git ardından 5 saniye bekle, sonra iniş yap lütfen",
-      "right 5;forward 4.5;hover 5;land",
+      "fly in a square of 1.5 m three times, land now",
+      "square 1.5 x3;land",
+      "square 1.5;land"
+     ],
+     [
+      "15 metre yükseklikte sola uç 40 metre ve sonra 7m sağa uç ardından 35 -35 konumuna uç, güvenli iniş yap",
+      "takeoff 15;left 40;right 7;goto 35 -35;land",
       null
      ],
      [
-      "8 metrelik yükseklikte -35 0 konumuna uç",
-      "takeoff 8;goto -35 0",
+      "lütfen yarıçapı 10m olan bir daire çiz",
+      "circle 10",
       null
      ],
      [
-      "hadi 30 metrelik havalan, sonra 15 metre yarıçaplı daire çiz, 20 metre yarıçaplı bir çember uç ardından yere in",
-      "takeoff 30;circle 15;circle 20;land",
+      "drone 1 metre havalan ardından 15 metrelik yarıçaplı daire çiz ardından kenarı 8m olan bir kare çiz 3 kez",
+      "takeoff 1;circle 15;square 8 x3",
       null
      ],
      [
-      "1,5 metre yükseklikte kare çiz 0.5m, sonra 7 x beş metrelik dikdörtgen uç",
-      "takeoff 1.5;square 0.5;rect 7 5",
+      "kenarı 1,5 metre olan üçgen yap sonra 8 çarpı 5 metre dikdörtgen yap",
+      "triangle 1.5;rect 8 5",
       null
      ],
      [
-      "yirmi m yarıçaplı bir çember uç",
+      "beş m yükseklikte kenarı 0,5 metre olan bir kare çiz",
+      "takeoff 5;square 0.5",
+      null
+     ],
+     [
+      "climb two meters, then trace a 8 meter square then stay in the air",
+      "up 2;square 8;stay",
+      "up 2;square 8"
+     ],
+     [
+      "bir buçuk x 15 dikdörtgen çiz 3 defa",
+      "rect 1.5 15 x3",
+      null
+     ],
+     [
+      "hadi sağa git 2,5m",
+      "right 2.5",
+      null
+     ],
+     [
+      "-4 -4 konumuna uç, 6m kare çiz ardından iniş yap",
+      "goto -4 -4;square 6;land",
+      null
+     ],
+     [
+      "8 metre yükseklikte yarıçapı 2 metrelik olan bir daire çiz ardından sola git 40 metre, in",
+      "takeoff 8;circle 2;left 40;land",
+      null
+     ],
+     [
+      "1 metrelik yarıçaplı daire çiz iki kere ardından bir x 50 metrelik dikdörtgen uç",
+      "circle 1 x2;rect 1 50",
+      null
+     ],
+     [
+      "drone 6 metrelik yükseklikte 1,5 metre kare çiz, yere in",
+      "takeoff 6;square 1.5;land",
+      null
+     ],
+     [
+      "15 metrelik yükseklikte üç buçuk m bir kare yap, x -45 y -40 noktasına git ve sonra 2 metre yarıçaplı bir çember uç 3 kere sonra iniş yap lütfen",
+      "takeoff 15;square 3.5;goto -45 -40;circle 2 x3;land",
+      null
+     ],
+     [
+      "7 saniye havada dur sonra kenarı 2 metrelik olan bir kare çiz inmeden havada bekle",
+      "hover 7;square 2;stay",
+      null
+     ],
+     [
+      "15 metrelik yarıçaplı daire çiz ve sonra 8 metre sola git sonra sağa uç 4 metrelik",
+      "circle 15;left 8;right 4",
+      null
+     ],
+     [
+      "25 metrelik yükseğe çık ardından kenarı 10 metrelik olan üçgen yap",
+      "takeoff 25;triangle 10",
+      null
+     ],
+     [
+      "8 metre yüksekliğe kalk, sonra yirmi m sağa git lütfen",
+      "takeoff 8;right 20",
+      null
+     ],
+     [
+      "üç metre havalan, 0,5 metrelik ileri uç lütfen",
+      "takeoff 3;forward 0.5",
+      null
+     ],
+     [
+      "take off to a height of twenty m and go to position -25, -25 after that square of two meter, then fly in a square of 3 m after that come down and land",
+      "takeoff 20;goto -25 -25;square 2;square 3;land",
+      "takeoff 1;square 2;square 3;land"
+     ],
+     [
+      "lütfen 0,5 metrelik yükseklikte sola git 3.5 metre ve sonra kare çiz 15 metre ve sonra in",
+      "takeoff 0.5;left 3.5;square 15;land",
+      null
+     ],
+     [
+      "kare çiz 15 metre ve sonra yarıçapı 15 metrelik olan bir daire çiz ve sonra in",
+      "square 15;circle 15;land",
+      null
+     ],
+     [
+      "6 metre yükseklikte 4m düz git ve iniş yapma",
+      "takeoff 6;forward 4;stay",
+      null
+     ],
+     [
+      "hadi 12 metre yükseklikte 2.5m geri git",
+      "takeoff 12;back 2.5",
+      null
+     ],
+     [
+      "yarıçapı yirmi metrelik olan bir daire çiz",
       "circle 20",
       null
      ],
      [
-      "8 x 12 metrelik dikdörtgen uç ve sonra sola git 25m ve sonra yere in",
-      "rect 8 12;left 25;land",
+      "2 metre yükseklikte 4,5 metrelik sola git",
+      "takeoff 2;left 4.5",
       null
      ],
      [
-      "2.5m yükseklikte 3 metre yarıçaplı bir çember uç",
-      "takeoff 2.5;circle 3",
-      null
-     ],
-     [
-      "yarıçapı üç metre olan bir daire çiz, sonra yere in",
-      "circle 3;land",
-      null
-     ],
-     [
-      "iki metre havalan sonra 15 metrelik yarıçaplı daire çiz 2 kez, iniş yap",
-      "takeoff 2;circle 15 x2;land",
-      null
+      "please fly forward half a meter at an altitude of 5 meters, then fly in a square of 1.5 meter, then touch down",
+      "takeoff 5;forward 0.5;square 1.5;land",
+      "forward 5;square 1.5"
      ],
      [
-      "3 metrelik kare çiz, geri git 15 metre, sonra iniş yap",
-      "square 3;back 15;land",
+      "lütfen 20 metre kare çiz ardından 7 metre geri uç, sonra 50 metre bir üçgen uç",
+      "square 20;back 7;triangle 50",
       null
      ],
      [
-      "0,5 metre yukarı çık ardından ileri uç 4,5 metre",
-      "up 0.5;forward 4.5",
+      "20m yükseklikte 1 saniye askıda kal ardından 5 saniye bekle lütfen",
+      "takeoff 20;hover 1;hover 5",
       null
      ],
      [
-      "sağa uç üç buçuk metre, x 4 y 0 noktasına git",
-      "right 3.5;goto 4 0",
-      null
-     ],
-     [
-      "yarıçapı 1m olan bir daire çiz, in lütfen",
-      "circle 1;land",
-      null
+      "take off to a height of half a metre and hello drone",
+      "reject",
+      "takeoff 0.5"
      ],
      [
-      "30 metrelik yükseklikte 40 metre sola git, sonra yarıçapı 8 metrelik olan bir daire çiz",
-      "takeoff 30;left 40;circle 8",
+      "50 metre bir kare yap 2 kez, sonra 2,5 metrelik sola uç sonra in",
+      "square 50 x2;left 2.5;land",
       null
      ],
      [
-      "8 metre yükseklikte 1,5m kenarlı kare uç, sonra yere in",
-      "takeoff 8;square 1.5;land",
+      "2 metrelik üçgen çiz, sonra ileri git 10 metre ve sonra 1m alçal",
+      "triangle 2;forward 10;down 1",
       null
      ],
      [
-      "1 metre yüksel, sonra 3 metre yarıçaplı daire çiz, sonra iniş yap",
-      "up 1;circle 3;land",
+      "1,5 metre yarıçaplı daire çiz ardından kenarı 6 metre olan üçgen yap sonra güvenli iniş yap",
+      "circle 1.5;triangle 6;land",
       null
      ],
      [
-      "8 metre yükseklikte bir metrelik sola git sonra 1 metre yarıçaplı daire çiz ardından güvenli iniş yap",
-      "takeoff 8;left 1;circle 1;land",
+      "hadi 30 metrelik yükseklikte 2m yarıçaplı daire çiz 2 defa, 3 metre yukarı çık ve sonra güvenli iniş yap",
+      "takeoff 30;circle 2 x2;up 3;land",
       null
      ],
      [
-      "hadi x 45 y -15 noktasına git, sonra in",
-      "goto 45 -15;land",
+      "hadi 30m yüksekliğe kalk, sonra düz git 30 metrelik ve sonra 7m sola uç ardından yarıçapı 1 metre olan bir daire çiz",
+      "takeoff 30;forward 30;left 7;circle 1",
       null
      ],
      [
-      "12 metre yükseklikte 6 saniye bekle, sonra in",
-      "takeoff 12;hover 6;land",
+      "lütfen 10 metre yükseklikte geri git 0,5 metre ve sonra 10 metrelik yarıçaplı bir çember uç",
+      "takeoff 10;back 0.5;circle 10",
       null
      ],
      [
-      "ileri uç 4m, sonra in",
-      "forward 4;land",
+      "hadi on m aşağı in ve sonra in",
+      "down 10;land",
       null
      ],
      [
-      "hadi 4 saniye bekle ve sonra 1 metrelik yüksel sonra 40 metre sola git, iniş yap",
-      "hover 4;up 1;left 40;land",
+      "30 metre yükseklikte 0,5 metre kenarlı kare uç ardından 1 çarpı 50 metre dikdörtgen yap ardından 10 metrelik aşağı in, güvenli iniş yap",
+      "takeoff 30;square 0.5;rect 1 50;down 10;land",
       null
      ],
      [
-      "iki m alçal, 20m yarıçaplı bir çember uç",
-      "down 2;circle 20",
-      null
+      "drone, fly in a square of 20 m 3 times at 30m",
+      "takeoff 30;square 20 x3",
+      "takeoff 30;square 20"
      ],
      [
-      "hadi kare çiz yirmi m ve sonra yarıçapı bir buçuk m olan bir daire çiz",
-      "square 20;circle 1.5",
+      "hadi 3m sola uç sonra yarıçapı beş metrelik olan bir daire çiz, sonra iniş yap",
+      "left 3;circle 5;land",
       null
      ],
      [
-      "50 5 konumuna uç, sonra kenarı 2.5 metre olan bir kare çiz",
-      "goto 50 5;square 2.5",
+      "12 x 0,5 metrelik dikdörtgen uç sonra 7 metre üçgen çiz ardından in",
+      "rect 12 0.5;triangle 7;land",
       null
      ],
      [
-      "drone x 5 y 30 noktasına git sonra yarıçapı yirmi m olan bir daire çiz",
-      "goto 5 30;circle 20",
+      "drone iki buçuk metre yükseklikte kenarı 0,5 metre olan üçgen yap inmeden havada bekle",
+      "takeoff 2.5;triangle 0.5;stay",
       null
      ],
      [
-      "iki buçuk m yükseklikte 5 x 15 dikdörtgen çiz, sonra in",
-      "takeoff 2.5;rect 5 15;land",
+      "15m havalan, bir x 1,5 dikdörtgen çiz",
+      "takeoff 15;rect 1 1.5",
       null
      ],
      [
-      "2 metre ileri git",
-      "forward 2",
+      "bir m havalan ve sonra 1 metrelik düz git sonra 25 metre üçgen çiz",
+      "takeoff 1;forward 1;triangle 25",
       null
      ],
      [
-      "6 metrelik yükseklikte kenarı 3 metre olan bir kare çiz, 20 metre bir üçgen uç ardından 2,5 metre yarıçaplı daire çiz ardından güvenli iniş yap",
-      "takeoff 6;square 3;triangle 20;circle 2.5;land",
+      "bir m yükseğe çık, sonra 5 metre aşağı in, sonra güvenli iniş yap",
+      "takeoff 1;down 5;land",
       null
      ],
      [
-      "25 metre üçgen çiz, 1,5 metre yüksel",
-      "triangle 25;up 1.5",
+      "6 metre bir kare yap ve havalimanının üstünden uç",
+      "reject",
       null
      ],
      [
-      "drone yarıçapı bir metre olan bir daire çiz sonra iniş yap",
-      "circle 1;land",
+      "8m üçgen çiz üç kere, sonra iniş yap",
+      "triangle 8 x3;land",
       null
      ],
      [
-      "1 x 2,5 metrelik dikdörtgen uç sonra sola uç 1,5 metre",
-      "rect 1 2.5;left 1.5",
+      "2.5 metrelik sola git sonra 10m üçgen çiz ardından iniş yap",
+      "left 2.5;triangle 10;land",
       null
      ],
      [
-      "5m sağa uç sonra kenarı 3 metre olan üçgen yap ardından yere in",
-      "right 5;triangle 3;land",
+      "0,5m yarıçaplı bir çember uç ve binaya saldır",
+      "reject",
       null
      ],
      [
-      "iki buçuk metre yüksekliğe kalk ardından 30 x 5 metrelik dikdörtgen uç, kenarı 7 metrelik olan üçgen yap",
-      "takeoff 2.5;rect 30 5;triangle 7",
-      null
+      "ok drone go right three metres, make a half a metre radius circle 2 times, make a 5 metres radius circle, then land",
+      "right 3;circle 0.5 x2;circle 5;land",
+      "right 3;circle 2;circle 5;land"
      ],
      [
-      "12 metre yüksekliğe kalk, sonra 4,5 metre ileri uç lütfen",
-      "takeoff 12;forward 4.5",
+      "3.5 metrelik geri uç ardından 15 metre yarıçaplı daire çiz",
+      "back 3.5;circle 15",
       null
      ],
      [
-      "15 metrelik yüksekliğe kalk ve sonra 1,5 metrelik üçgen çiz",
-      "takeoff 15;triangle 1.5",
+      "2,5m yüksekliğe kalk, yarıçapı 20 metre olan bir daire çiz ve sonra 20 metre üçgen çiz ardından güvenli iniş yap",
+      "takeoff 2.5;circle 20;triangle 20;land",
       null
      ],
      [
-      "25 metre sola uç ardından dört metre ileri uç",
-      "left 25;forward 4",
+      "2.5 çarpı 25 metre dikdörtgen yap, 0,5 metre alçal sonra iniş yap",
+      "rect 2.5 25;down 0.5;land",
       null
      ],
      [
-      "hadi x 5 y 1 noktasına git sonra x 0 y -4 noktasına git ardından yere in lütfen",
-      "goto 5 1;goto 0 -4;land",
+      "3m bir kare yap sonra 25m kare çiz",
+      "square 3;square 25",
       null
      ],
      [
-      "-50 10 konumuna uç",
-      "goto -50 10",
+      "50m sağa git, 10 metrelik yüksel sonra güvenli iniş yap",
+      "right 50;up 10;land",
       null
      ],
      [
-      "1 metre sola uç sonra 6 metre sola git, sonra yarıçapı 15 metre olan bir daire çiz, sonra güvenli iniş yap",
-      "left 1;left 6;circle 15;land",
+      "lütfen 1 metre havalan sonra 3 -1 konumuna uç ve sonra 20m bir üçgen uç 3 kez, sonra güvenli iniş yap",
+      "takeoff 1;goto 3 -1;triangle 20 x3;land",
       null
      ],
      [
-      "drone 10 metre yükseklikte düz git 2 metrelik sonra yere in",
-      "takeoff 10;forward 2;land",
+      "hadi iki buçuk m yüksekliğe kalk, 10 çarpı 50 metre dikdörtgen yap",
+      "takeoff 2.5;rect 10 50",
       null
      ],
      [
-      "1 metre yükseklikte 0,5 metrelik bir üçgen uç",
-      "takeoff 1;triangle 0.5",
+      "sağa git 6m ardından 1.5m aşağı in",
+      "right 6;down 1.5",
       null
-     ],
-     [
-      "trace a 30 metres square twice, then fly in a square of one and a half meters then do a circle, radius 20 m",
-      "square 30 x2;square 1.5;circle 20",
-      "square 30 x2;square 1"
      ],
      [
-      "iki buçuk metre yükseklikte 12 metre kenarlı kare uç ve sonra bir buçuk çarpı 50 metre dikdörtgen yap 3 defa sonra güvenli iniş yap",
-      "takeoff 2.5;square 12;rect 1.5 50 x3;land",
-      null
+      "draw a circle of radius 8m at an altitude of 25 meters, then fly in a square of 0.5 meters after that land safely",
+      "takeoff 25;circle 8;square 0.5;land",
+      "circle 8;square 0.5;land"
      ],
      [
-      "yarıçapı 3 metre olan bir daire çiz ardından 3 x 15 dikdörtgen çiz",
-      "circle 3;rect 3 15",
+      "bir buçuk m yüksekliğe kalk ardından 12 x 8 dikdörtgen çiz, 8 çarpı 10 metre dikdörtgen yap 2 defa",
+      "takeoff 1.5;rect 12 8;rect 8 10 x2",
       null
      ],
      [
-      "drone 2m yükseklikte yarıçapı 1 metre olan bir daire çiz ardından yarıçapı 1 metre olan bir daire çiz ardından iniş yap",
-      "takeoff 2;circle 1;circle 1;land",
+      "2m yükseklikte geri uç 1 metre",
+      "takeoff 2;back 1",
       null
      ],
      [
-      "3 metre yukarı çık, sonra güvenli iniş yap lütfen",
-      "up 3;land",
+      "20m yükseklikte 2 metre yarıçaplı bir çember uç ama iniş yapma lütfen",
+      "takeoff 20;circle 2;stay",
       null
      ],
      [
-      "30 metre bir üçgen uç ardından 4 metre üçgen çiz, 3 metre aşağı in sonra yere in",
-      "triangle 30;triangle 4;down 3;land",
+      "lütfen 3.5 metre üçgen çiz sonra 0,5 metre yukarı çık, sonra 3 metrelik aşağı in lütfen",
+      "triangle 3.5;up 0.5;down 3",
       null
      ],
      [
-      "drone 50m bir kare yap sonra 2m aşağı in, yere in",
-      "square 50;down 2;land",
+      "12m yükseklikte üç metrelik yüksel sonra kenarı 1.5 metre olan üçgen yap ve sonra güvenli iniş yap",
+      "takeoff 12;up 3;triangle 1.5;land",
       null
      ],
      [
-      "12 metre havalan, 4,5 metre düz git sonra 7 x 1 metrelik dikdörtgen uç sonra iniş yap",
-      "takeoff 12;forward 4.5;rect 7 1;land",
+      "12 metre yükseklikte 3,5 x yirmi metrelik dikdörtgen uç ve sonra iniş yap",
+      "takeoff 12;rect 3.5 20;land",
       null
      ],
      [
-      "lütfen 15 metre kenarlı kare uç, üç buçuk x 12 dikdörtgen çiz, sola uç 4,5 metre, in",
-      "square 15;rect 3.5 12;left 4.5;land",
+      "kare çiz dört metrelik sonra 2,5m üçgen çiz 3 kere sonra x -45 y -25 noktasına git",
+      "square 4;triangle 2.5 x3;goto -45 -25",
       null
      ],
      [
-      "0.5m yükseklikte kenarı 25m olan üçgen yap ardından güvenli iniş yap",
-      "takeoff 0.5;triangle 25;land",
+      "25 metrelik yüksekliğe kalk, sonra on metre yarıçaplı bir çember uç, sola git 6 metre sonra yere in",
+      "takeoff 25;circle 10;left 6;land",
       null
      ],
      [
-      "x 10 y 40 noktasına git, 4.5 x 0,5 metrelik dikdörtgen uç",
-      "goto 10 40;rect 4.5 0.5",
+      "2 çarpı 6 metre dikdörtgen yap, 9 saniye bekle",
+      "rect 2 6;hover 9",
       null
      ],
      [
-      "hadi 25 metre üçgen çiz",
-      "triangle 25",
+      "2 metrelik yüksekliğe kalk sonra yarıçapı 10 metre olan bir daire çiz",
+      "takeoff 2;circle 10",
       null
      ],
      [
-      "1 x 7 metrelik dikdörtgen uç, iniş yap",
-      "rect 1 7;land",
+      "kenarı 2.5m olan üçgen yap ve sonra dört saniye askıda kal sonra kenarı iki m olan bir kare çiz inmeden havada bekle lütfen",
+      "triangle 2.5;hover 4;square 2;stay",
       null
      ],
      [
-      "drone 15 metre yükseklikte yarıçapı 2,5 metrelik olan bir daire çiz ardından üç metre sola uç ve sonra 10 saniye havada dur ve sonra yere in",
-      "takeoff 15;circle 2.5;left 3;hover 10;land",
+      "20 metre yükseklikte 7 saniye bekle, 20 metrelik ileri git",
+      "takeoff 20;hover 7;forward 20",
       null
      ],
      [
-      "15 metrelik yarıçaplı daire çiz ve sonra sola uç 10 metrelik",
-      "circle 15;left 10",
+      "25 metre yükseklikte 8 metre üçgen çiz ardından 20 x 50 dikdörtgen çiz, sonra 0,5 çarpı 4,5 metre dikdörtgen yap 2 kere ve sonra yere in",
+      "takeoff 25;triangle 8;rect 20 50;rect 0.5 4.5 x2;land",
       null
-     ],
-     [
-      "move backward half a metre at 1.5 metres height then stay still for 5 s, fly to the right two meters",
-      "takeoff 1.5;back 0.5;hover 5;right 2",
-      "takeoff 1.5;back 0.5;right 2"
      ],
      [
-      "sağa uç 25m",
-      "right 25",
+      "üç m yukarı çık ardından 2 metre üçgen çiz",
+      "up 3;triangle 2",
       null
      ],
      [
-      "20m yükseklikte 2 metre alçal ve sonra 2.5 metrelik yarıçaplı daire çiz ardından güvenli iniş yap",
-      "takeoff 20;down 2;circle 2.5;land",
+      "4 metre yükseklikte dört m bir üçgen uç",
+      "takeoff 4;triangle 4",
       null
      ],
      [
-      "15 metre yükseklikte 1.5 metre sağa git ve sonra bir buçuk x iki buçuk metrelik dikdörtgen uç, yere in lütfen",
-      "takeoff 15;right 1.5;rect 1.5 2.5;land",
+      "kare çiz iki metre ardından 15 x 25 dikdörtgen çiz, sonra 1 x 6 dikdörtgen çiz sonra iniş yap",
+      "square 2;rect 15 25;rect 1 6;land",
       null
      ],
      [
-      "1m yükseğe çık sonra 6 metre bir üçgen uç sonra 10 metre yarıçaplı bir çember uç",
-      "takeoff 1;triangle 6;circle 10",
+      "4.5 metrelik geri git",
+      "back 4.5",
       null
      ],
      [
-      "lütfen 40 x 15 metrelik dikdörtgen uç ve sonra yirmi x 4 metrelik dikdörtgen uç",
-      "rect 40 15;rect 20 4",
+      "30 metre üçgen çiz sonra kare çiz 1.5 metre",
+      "triangle 30;square 1.5",
       null
      ],
      [
-      "20 metrelik yükseklikte yarıçapı 15 metre olan bir daire çiz",
-      "takeoff 20;circle 15",
+      "bir metre yükseğe çık sonra kenarı üç metre olan bir kare çiz, kenarı 1,5 metrelik olan üçgen yap sonra 50 metrelik bir kare yap",
+      "takeoff 1;square 3;triangle 1.5;square 50",
       null
      ],
      [
-      "12m yükseklikte 30 x on metrelik dikdörtgen uç ardından kenarı 4.5 metre olan bir kare çiz sonra 4 x 4,5 metrelik dikdörtgen uç, yere in lütfen",
-      "takeoff 12;rect 30 10;square 4.5;rect 4 4.5;land",
+      "yarıçapı 2 metre olan bir daire çiz, sonra yere in lütfen",
+      "circle 2;land",
       null
      ],
      [
-      "lütfen üç metre yüksel, 1,5 metre aşağı in",
-      "up 3;down 1.5",
+      "kenarı 4m olan üçgen yap ardından 3 metre kenarlı kare uç sonra iniş yap",
+      "triangle 4;square 3;land",
       null
-     ],
-     [
-      "lift off to 4 meter and then fly down half a meter, then fly in a square of 4 m three times after that move forward 2.5 meters please",
-      "takeoff 4;down 0.5;square 4 x3;forward 2.5",
-      "down 0.5;square 4;forward 2.5"
      ],
      [
-      "on m havalan ve sonra 8 saniye havada dur ve sonra güvenli iniş yap",
-      "takeoff 10;hover 8;land",
+      "1.5 metre yarıçaplı bir çember uç, in",
+      "circle 1.5;land",
       null
      ],
      [
-      "7 metrelik üçgen çiz 2 kere",
-      "triangle 7 x2",
+      "20 metre yükseklikte 1.5 x 4 dikdörtgen çiz, sonra in lütfen",
+      "takeoff 20;rect 1.5 4;land",
       null
      ],
      [
-      "0.5 metre yükseklikte 4.5 metre geri uç",
-      "takeoff 0.5;back 4.5",
+      "drone 8 metrelik yüksekliğe kalk, 6 saniye havada dur sonra bir metre yarıçaplı daire çiz sonra 5 metre yukarı çık",
+      "takeoff 8;hover 6;circle 1;up 5",
       null
-     ],
-     [
-      "lift off to one meters, draw a triangle of three meters, fly in a square of 1.5 m",
-      "takeoff 1;triangle 3;square 1.5",
-      "triangle 3;square 1.5"
      ],
      [
-      "12 metre havalan sonra 50 metre bir üçgen uç ardından iniş yap",
-      "takeoff 12;triangle 50;land",
-      null
+      "go to position 1, 3 after that fly in a square of 50m, ascend 5 metres after that come down and land",
+      "goto 1 3;square 50;up 5;land",
+      "square 50;land"
      ],
      [
-      "ileri git 6 metre",
-      "forward 6",
+      "30 metre geri uç, sonra iki m yarıçaplı daire çiz sonra güvenli iniş yap lütfen",
+      "back 30;circle 2;land",
       null
      ],
      [
-      "25 çarpı 5 metre dikdörtgen yap 2 kez ve sonra 3 metre aşağı in sonra güvenli iniş yap",
-      "rect 25 5 x2;down 3;land",
+      "yarıçapı 3m olan bir daire çiz 3 defa, sonra 1m yarıçaplı bir çember uç, sonra güvenli iniş yap",
+      "circle 3 x3;circle 1;land",
       null
      ],
      [
-      "drone 8m yükseklikte 15m yarıçaplı daire çiz ardından yere in",
-      "takeoff 8;circle 15;land",
+      "dört metrelik yükseklikte 1 metre sola git ardından 0,5 metrelik kenarlı kare uç 3 defa",
+      "takeoff 4;left 1;square 0.5 x3",
       null
      ],
      [
-      "kare çiz 40 metre, 10m bir üçgen uç, 20 metre yarıçaplı daire çiz",
-      "square 40;triangle 10;circle 20",
+      "0,5 metrelik havalan, 7 metrelik geri git ardından 15m bir üçgen uç",
+      "takeoff 0.5;back 7;triangle 15",
       null
      ],
      [
-      "25 metre havalan sonra 50m kare çiz",
-      "takeoff 25;square 50",
+      "2.5 metrelik üçgen çiz, sonra kenarı 10 metre olan üçgen yap, kare çiz 8 metre ardından güvenli iniş yap",
+      "triangle 2.5;triangle 10;square 8;land",
       null
      ],
      [
-      "1 metre yükseklikte 5 metre yarıçaplı daire çiz",
-      "takeoff 1;circle 5",
+      "20 0 konumuna uç",
+      "goto 20 0",
       null
      ],
      [
-      "25 x 4,5 dikdörtgen çiz sonra yarıçapı 0.5m olan bir daire çiz 2 defa ardından kenarı 10 metrelik olan bir kare çiz ve sonra güvenli iniş yap",
-      "rect 25 4.5;circle 0.5 x2;square 10;land",
-      null
+      "fly in a square of three metres at 1 meters and then fly in a square of 4.5m, then stay still for two s after that land safely please",
+      "takeoff 1;square 3;square 4.5;hover 2;land",
+      "takeoff 1;square 3;square 4.5;land"
      ],
      [
-      "3m yukarı çık ardından sola uç 6 metre, sonra iniş yap lütfen",
-      "up 3;left 6;land",
+      "üç metre yarıçaplı daire çiz 2 defa ve sonra 50 x 12 metrelik dikdörtgen uç sonra yere inme",
+      "circle 3 x2;rect 50 12;stay",
       null
      ],
      [
-      "0,5 metre ileri git sonra 10m yukarı çık",
-      "forward 0.5;up 10",
+      "5 metre üçgen çiz 3 defa ardından 3 saniye askıda kal, iniş yap",
+      "triangle 5 x3;hover 3;land",
       null
      ],
      [
-      "kare çiz 12m ardından düz git 50 metre, geri git 6 metre",
-      "square 12;forward 50;back 6",
+      "30 metre bir kare yap, 1.5 metre yarıçaplı daire çiz ve sonra yarıçapı 8 metre olan bir daire çiz",
+      "square 30;circle 1.5;circle 8",
       null
      ],
      [
-      "hadi 4 metre yüksekliğe kalk ve sonra 7 metre geri git ve sonra kenarı 5 metrelik olan üçgen yap",
-      "takeoff 4;back 7;triangle 5",
-      null
+      "fly in a square of 40 meters at an altitude of 0.5 meter then land now",
+      "takeoff 0.5;square 40;land",
+      "square 40;land"
      ],
      [
-      "50 metre bir üçgen uç ve sonra kare çiz 8 metre 2 defa, sonra iniş yap",
-      "triangle 50;square 8 x2;land",
+      "hadi 10m yükseklikte 0,5 x 20 metrelik dikdörtgen uç",
+      "takeoff 10;rect 0.5 20",
       null
      ],
      [
-      "bir x 15 dikdörtgen çiz sonra güvenli iniş yap",
-      "rect 1 15;land",
+      "5 metre yüksekliğe kalk, sonra x -10 y 0 noktasına git ve sonra yarım metre bir kare yap ardından 2 metrelik bir üçgen uç ama iniş yapma",
+      "takeoff 5;goto -10 0;square 0.5;triangle 2;stay",
       null
      ],
      [
-      "5 metre yüksel ve sonra yere in",
-      "up 5;land",
+      "kare çiz beş metre sonra iskeleye inmeden fotoğraf çek",
+      "reject",
       null
      ],
      [
-      "8m yüksekliğe kalk, sonra yarıçapı iki buçuk m olan bir daire çiz",
-      "takeoff 8;circle 2.5",
+      "yarıçapı bir metre olan bir daire çiz, sonra bir metre yarıçaplı daire çiz",
+      "circle 1;circle 1",
       null
      ],
      [
-      "hadi 20m yükseklikte 2 metre kenarlı kare uç, sonra 30 çarpı 40 metre dikdörtgen yap, sonra kenarı 1,5 metre olan üçgen yap, iniş yap",
-      "takeoff 20;square 2;rect 30 40;triangle 1.5;land",
+      "10m yüksel ve sonra kare çiz 2m sonra 5 x 30 dikdörtgen çiz, iniş yap",
+      "up 10;square 2;rect 5 30;land",
       null
      ],
      [
-      "8 metre havalan ardından 5 metre bir üçgen uç 2 defa, 5 saniye bekle",
-      "takeoff 8;triangle 5 x2;hover 5",
+      "4 metre yükseklikte iki metre alçal ve inme",
+      "takeoff 4;down 2;stay",
       null
      ],
      [
-      "5 metre havalan, 10 metrelik yüksel sonra 9 saniye bekle lütfen",
-      "takeoff 5;up 10;hover 9",
+      "8m yüksekliğe kalk, sonra kenarı 4,5m olan üçgen yap sonra güvenli iniş yap",
+      "takeoff 8;triangle 4.5;land",
       null
      ],
      [
-      "hadi kenarı 0,5 metrelik olan üçgen yap ardından 1 x 50 metrelik dikdörtgen uç 3 kere",
-      "triangle 0.5;rect 1 50 x3",
+      "40 çarpı 15 metre dikdörtgen yap lütfen",
+      "rect 40 15",
       null
      ],
      [
-      "yarım metre yükseklikte 4 metre üçgen çiz ardından yere in",
-      "takeoff 0.5;triangle 4;land",
+      "30m yükseklikte yarıçapı 2,5 metrelik olan bir daire çiz, sağa uç 20 metre ardından yere in",
+      "takeoff 30;circle 2.5;right 20;land",
       null
      ],
      [
-      "iki buçuk x yirmi dikdörtgen çiz 3 defa, 0,5 metre bir kare yap lütfen",
-      "rect 2.5 20 x3;square 0.5",
+      "bir metre yükseklikte yarım metrelik yarıçaplı bir çember uç sonra 15 metrelik düz git, sonra -1 -2 konumuna uç, iniş yap",
+      "takeoff 1;circle 0.5;forward 15;goto -1 -2;land",
       null
      ],
      [
-      "1,5 metre yarıçaplı daire çiz lütfen",
-      "circle 1.5",
+      "hadi 1,5 metre yükseğe çık, 40 metre kare çiz",
+      "takeoff 1.5;square 40",
       null
-     ],
-     [
-      "please rise 10 meters and then fly in a square of 2 metres then make a 25 x 6 rectangle after that land",
-      "up 10;square 2;rect 25 6;land",
-      "square 2;land"
      ],
      [
-      "geri uç 3 metre sonra iki metrelik yarıçaplı bir çember uç sonra güvenli iniş yap",
-      "back 3;circle 2;land",
+      "hadi 12 metre yüksekliğe kalk sonra kare çiz 1,5m ve sonra iniş yap",
+      "takeoff 12;square 1.5;land",
       null
      ],
      [
-      "1,5 metre yükseklikte 10 metrelik kare çiz, sonra on metre yarıçaplı daire çiz lütfen",
-      "takeoff 1.5;square 10;circle 10",
+      "lütfen 6 x 50 metrelik dikdörtgen uç",
+      "rect 6 50",
       null
      ],
      [
-      "hadi 1,5 metrelik yüksekliğe kalk sonra x 2 y 4 noktasına git sonra 0,5 metre yarıçaplı bir çember uç",
-      "takeoff 1.5;goto 2 4;circle 0.5",
-      null
+      "do a circle, radius two and a half m 2 times then do a five m triangle then stay in the air",
+      "circle 2.5 x2;triangle 5;stay",
+      "triangle 5"
      ],
      [
-      "10 metre bir üçgen uç, sonra yere in",
-      "triangle 10;land",
+      "6 çarpı 6 metre dikdörtgen yap sonra geri uç bir buçuk metre ve sonra iki metrelik geri git",
+      "rect 6 6;back 1.5;back 2",
       null
      ],
      [
-      "10 metre yüksekliğe kalk sonra x 35 y 5 noktasına git ardından 12 çarpı 3,5 metre dikdörtgen yap sonra kenarı 25 metrelik olan üçgen yap ve sonra güvenli iniş yap",
-      "takeoff 10;goto 35 5;rect 12 3.5;triangle 25;land",
+      "bir metre yükseklikte 2 metre bir kare yap",
+      "takeoff 1;square 2",
       null
      ],
      [
-      "30 x 12 metrelik dikdörtgen uç 2 kere ve sonra 30 metre sola git ve sonra 5 metre sağa uç, sonra in",
-      "rect 30 12 x2;left 30;right 5;land",
+      "lütfen 2.5 metrelik yükseklikte yarıçapı 20 metre olan bir daire çiz ve sonra 12 x 40 dikdörtgen çiz",
+      "takeoff 2.5;circle 20;rect 12 40",
       null
      ],
      [
-      "kenarı 40 metre olan üçgen yap, bir buçuk m aşağı in ve sonra yere in",
-      "triangle 40;down 1.5;land",
+      "2m havalan, sonra 40m üçgen çiz, 3 metre düz git ardından 1m yüksel",
+      "takeoff 2;triangle 40;forward 3;up 1",
       null
      ],
      [
@@ -1883,38 +1913,48 @@
       null
      ],
      [
-      "1 metre yükseklikte 15m yarıçaplı daire çiz ve sonra on metre üçgen çiz sonra 15 metrelik ileri git",
-      "takeoff 1;circle 15;triangle 10;forward 15",
+      "3 metre bir üçgen uç lütfen",
+      "triangle 3",
       null
      ],
      [
-      "1m yüksekliğe kalk, sonra 1,5 metre yarıçaplı bir çember uç, sonra 4,5 metre bir üçgen uç, 0,5 metrelik aşağı in",
-      "takeoff 1;circle 1.5;triangle 4.5;down 0.5",
+      "1 metre yükseklikte 3 metre yukarı çık",
+      "takeoff 1;up 3",
       null
      ],
      [
-      "hadi 6 metrelik üçgen çiz, sonra beş metrelik aşağı in lütfen",
-      "triangle 6;down 5",
+      "kenarı 30m olan üçgen yap, sonra iniş yap",
+      "triangle 30;land",
       null
      ],
      [
-      "fly in a square of 3.5 meters, then do a circle, radius 3m three times then land",
-      "square 3.5;circle 3 x3;land",
-      "square 3.5;land"
+      "drone, fly in a square of 3.5 meters 3 times at an altitude of 10 metres, then rectangle of 10 by 15 m",
+      "takeoff 10;square 3.5 x3;rect 10 15",
+      "square 3.5"
      ],
      [
-      "kare çiz iki m üç kere",
-      "square 2 x3",
+      "lütfen 5 metre geri uç ve sonra beş metre yarıçaplı daire çiz",
+      "back 5;circle 5",
       null
      ],
      [
-      "yarım metre geri git ve sonra x 5 y 5 noktasına git ardından 20 metre kare çiz, in",
-      "back 0.5;goto 5 5;square 20;land",
+      "drone sağa uç 7 metre, yere in",
+      "right 7;land",
       null
      ],
      [
-      "10 metrelik yükseklikte 4.5 metre kenarlı kare uç 3 kez ve sonra 3 saniye bekle, sonra 25 metre üçgen çiz",
-      "takeoff 10;square 4.5 x3;hover 3;triangle 25",
+      "1 metre kare çiz 2 defa",
+      "square 1 x2",
+      null
+     ],
+     [
+      "12 metrelik yükseğe çık, sonra iki saniye bekle",
+      "takeoff 12;hover 2",
+      null
+     ],
+     [
+      "10m yükseklikte yarıçapı 0,5 metre olan bir daire çiz, sonra 10 metre bir üçgen uç",
+      "takeoff 10;circle 0.5;triangle 10",
       null
      ],
      [
@@ -1923,43 +1963,28 @@
       "square 1.5;triangle 2"
      ],
      [
-      "on metre havalan, 15m yarıçaplı bir çember uç sonra yarım metrelik alçal ve sonra in lütfen",
-      "takeoff 10;circle 15;down 0.5;land",
+      "25 metre yükseğe çık ardından 1m yukarı çık, sonra kenarı 10 metre olan bir kare çiz ardından güvenli iniş yap",
+      "takeoff 25;up 1;square 10;land",
       null
      ],
      [
-      "dört m yükseğe çık, sonra kenarı 40 metre olan bir kare çiz, yere in",
-      "takeoff 4;square 40;land",
+      "2,5 x 0,5 metrelik dikdörtgen uç, yere in",
+      "rect 2.5 0.5;land",
       null
      ],
      [
-      "25m kenarlı kare uç ardından in",
-      "square 25;land",
+      "hadi 3 saniye askıda kal, sonra güvenli iniş yap",
+      "hover 3;land",
       null
      ],
      [
-      "20m ileri git, sonra iki metre yarıçaplı daire çiz",
-      "forward 20;circle 2",
+      "4 metre yükseklikte 3 metre geri git, 25 metre geri uç, sonra iniş yap",
+      "takeoff 4;back 3;back 25;land",
       null
      ],
      [
-      "0,5 metre yükseğe çık ardından yarıçapı 1.5 metrelik olan bir daire çiz 2 defa",
-      "takeoff 0.5;circle 1.5 x2",
-      null
-     ],
-     [
-      "lütfen 1.5 metre yarıçaplı daire çiz, sonra 10m yarıçaplı bir çember uç ardından iniş yap",
-      "circle 1.5;circle 10;land",
-      null
-     ],
-     [
-      "2 metrelik yükseklikte 12 x beş dikdörtgen çiz",
-      "takeoff 2;rect 12 5",
-      null
-     ],
-     [
-      "50 metre sola uç ardından iniş yap lütfen",
-      "left 50;land",
+      "1,5 çarpı 15 metre dikdörtgen yap üç kere, sonra sola git 20 metrelik lütfen",
+      "rect 1.5 15 x3;left 20",
       null
      ],
      [
@@ -1968,108 +1993,183 @@
       "circle 15;square 4.5;land"
      ],
      [
-      "drone 2,5 metre yükseklikte 0.5m yüksel",
-      "takeoff 2.5;up 0.5",
+      "8 metre yüksekliğe kalk, 25 metre geri git ardından 15 x 30 metrelik dikdörtgen uç",
+      "takeoff 8;back 25;rect 15 30",
       null
      ],
      [
-      "fly in a square of one meter at an altitude of 8 m, then descend 2 m and come down and land",
-      "takeoff 8;square 1;down 2;land",
-      "square 8;down 2;land"
-     ],
-     [
-      "yarım metre yarıçaplı daire çiz, sonra 25 metrelik sağa git",
-      "circle 0.5;right 25",
+      "1,5 metre sağa uç, 25 metrelik kare çiz ardından in",
+      "right 1.5;square 25;land",
       null
      ],
      [
-      "x 3 y -1 noktasına git sonra iniş yap",
-      "goto 3 -1;land",
+      "12 metre yükseklikte 3 metrelik alçal sonra 8 metrelik yarıçaplı bir çember uç ardından in",
+      "takeoff 12;down 3;circle 8;land",
       null
      ],
      [
-      "8 metre yükseklikte iki metrelik yüksel sonra güvenli iniş yap",
-      "takeoff 8;up 2;land",
+      "6 metre yükseklikte 0,5 metrelik alçal, 3,5 çarpı iki metre dikdörtgen yap sonra 1.5 metre bir üçgen uç, sonra in",
+      "takeoff 6;down 0.5;rect 3.5 2;triangle 1.5;land",
       null
      ],
      [
-      "fly a 3.5 meters triangle at five meter height after that ascend half a metre please",
-      "takeoff 5;triangle 3.5;up 0.5",
-      "takeoff 5;triangle 3.5"
-     ],
-     [
-      "bir metre aşağı in sonra 0,5 metre yarıçaplı daire çiz",
-      "down 1;circle 0.5",
+      "iki metre yükseklikte 1 metre aşağı in",
+      "takeoff 2;down 1",
       null
      ],
      [
-      "üç metrelik yükseğe çık ve sonra yarıçapı 2.5 metre olan bir daire çiz 3 kez, 7 saniye askıda kal",
-      "takeoff 3;circle 2.5 x3;hover 7",
+      "sağa git 12 metre, in",
+      "right 12;land",
       null
      ],
      [
-      "12m yükseklikte yarıçapı 15m olan bir daire çiz ardından 3 metre yukarı çık",
-      "takeoff 12;circle 15;up 3",
+      "20 metre yükseklikte 10 metrelik yarıçaplı daire çiz, sonra 4 saniye askıda kal ve iniş yapma",
+      "takeoff 20;circle 10;hover 4;stay",
       null
      ],
      [
-      "6 x 1 dikdörtgen çiz, in",
-      "rect 6 1;land",
+      "kare çiz 8 metrelik, sonra bir x 8 dikdörtgen çiz ve sonra 8 çarpı 4 metre dikdörtgen yap sonra yere in",
+      "square 8;rect 1 8;rect 8 4;land",
       null
      ],
      [
-      "10 metrelik yarıçaplı daire çiz sonra iniş yap",
-      "circle 10;land",
+      "1,5 metrelik yükseğe çık ardından kare çiz 12 metre ve sonra 25 x 7 metrelik dikdörtgen uç 2 defa",
+      "takeoff 1.5;square 12;rect 25 7 x2",
       null
      ],
      [
-      "0 -1 konumuna uç",
-      "goto 0 -1",
+      "3 metre sağa uç",
+      "right 3",
       null
      ],
      [
-      "12 metre yüksekliğe kalk ve sonra yarıçapı 5 metrelik olan bir daire çiz 3 kez, kenarı 12 metrelik olan bir kare çiz",
-      "takeoff 12;circle 5 x3;square 12",
+      "kenarı 3,5 metrelik olan bir kare çiz, sonra iniş yap",
+      "square 3.5;land",
       null
      ],
      [
-      "x -2 y -4 noktasına git, sonra yirmi x 1.5 dikdörtgen çiz",
-      "goto -2 -4;rect 20 1.5",
+      "6 metre yükseklikte 4 metre kare çiz ardından 6 saniye askıda kal",
+      "takeoff 6;square 4;hover 6",
       null
      ],
      [
-      "hadi 15 metrelik havalan ardından dört metre kare çiz ve sonra güvenli iniş yap",
-      "takeoff 15;square 4;land",
+      "6 metre yüksekliğe kalk sonra 6m geri uç, güvenli iniş yap",
+      "takeoff 6;back 6;land",
       null
      ],
      [
-      "lütfen -35 -25 konumuna uç, sonra kenarı 2 metre olan üçgen yap ardından iniş yap",
-      "goto -35 -25;triangle 2;land",
+      "15 metre yükseklikte üç metre sola uç ve sonra 1 metre düz git ardından in",
+      "takeoff 15;left 3;forward 1;land",
       null
      ],
      [
-      "drone 8 metrelik yüksekliğe kalk, sonra 7 saniye bekle sonra 4,5 x 7 metrelik dikdörtgen uç, sağa git 25 metrelik ardından yere in",
-      "takeoff 8;hover 7;rect 4.5 7;right 25;land",
+      "lütfen iki metrelik yüksekliğe kalk ardından 20 metre yarıçaplı bir çember uç, yarım x 40 dikdörtgen çiz lütfen",
+      "takeoff 2;circle 20;rect 0.5 40",
       null
      ],
      [
-      "1 metre yarıçaplı bir çember uç, sonra 8m üçgen çiz ve sonra iki metre yukarı çık lütfen",
-      "circle 1;triangle 8;up 2",
+      "12 metre yükseklikte 1,5 metre yukarı çık, 2 metre aşağı in",
+      "takeoff 12;up 1.5;down 2",
       null
      ],
      [
-      "12m yükseklikte 10 metre bir üçgen uç",
-      "takeoff 12;triangle 10",
+      "hadi 15m yükseklikte kenarı 4,5 metrelik olan üçgen yap 2 kere",
+      "takeoff 15;triangle 4.5 x2",
       null
      ],
      [
-      "4 metre yükseklikte yarıçapı 2 metre olan bir daire çiz",
-      "takeoff 4;circle 2",
+      "make a 1.5 meters radius circle then stay in the air please",
+      "circle 1.5;stay",
+      "circle 1.5"
+     ],
+     [
+      "kenarı 4.5 metre olan üçgen yap ama iniş yapma lütfen",
+      "triangle 4.5;stay",
       null
      ],
      [
-      "kenarı üç metrelik olan üçgen yap",
-      "triangle 3",
+      "2.5 metre kenarlı kare uç",
+      "square 2.5",
+      null
+     ],
+     [
+      "drone, draw a rectangle 7 by 30 meters at 3m, then rise one and a half meter then stay in the air",
+      "takeoff 3;rect 7 30;up 1.5;stay",
+      "takeoff 3"
+     ],
+     [
+      "1 metrelik üçgen çiz sonra 40m kenarlı kare uç",
+      "triangle 1;square 40",
+      null
+     ],
+     [
+      "15 metrelik düz git, sonra 50m üçgen çiz 3 kez ardından iniş yap",
+      "forward 15;triangle 50 x3;land",
+      null
+     ],
+     [
+      "lütfen 8 metre yarıçaplı bir çember uç sonra 20 x 1,5 dikdörtgen çiz",
+      "circle 8;rect 20 1.5",
+      null
+     ],
+     [
+      "kare çiz yarım metre, arabanın çatısına in",
+      "reject",
+      null
+     ],
+     [
+      "15 metre yükseğe çık, 8 metre üçgen çiz",
+      "takeoff 15;triangle 8",
+      null
+     ],
+     [
+      "20 metrelik yükseklikte yirmi metre sağa uç, dört metre bir kare yap lütfen",
+      "takeoff 20;right 20;square 4",
+      null
+     ],
+     [
+      "iki metrelik yüksekliğe kalk, 7m bir kare yap, sonra 25 metre ileri uç",
+      "takeoff 2;square 7;forward 25",
+      null
+     ],
+     [
+      "1 metrelik havalan sonra 12 metrelik geri uç sonra yere in",
+      "takeoff 1;back 12;land",
+      null
+     ],
+     [
+      "1 metre aşağı in sonra yarıçapı 1 metre olan bir daire çiz 2 defa ve sonra 4 x 40 dikdörtgen çiz ve sonra yere in",
+      "down 1;circle 1 x2;rect 4 40;land",
+      null
+     ],
+     [
+      "drone 7 metre ileri uç ve sonra beş saniye havada dur ve sonra kenarı 4,5 metre olan bir kare çiz",
+      "forward 7;hover 5;square 4.5",
+      null
+     ],
+     [
+      "10 metre yükseklikte iki m üçgen çiz, üç metrelik alçal",
+      "takeoff 10;triangle 2;down 3",
+      null
+     ],
+     [
+      "4.5 x 7 metrelik dikdörtgen uç ardından iniş yap",
+      "rect 4.5 7;land",
+      null
+     ],
+     [
+      "hadi 25 metre yükseklikte geri git 2.5m, sonra güvenli iniş yap",
+      "takeoff 25;back 2.5;land",
+      null
+     ],
+     [
+      "düz git 2m, in",
+      "forward 2;land",
+      null
+     ],
+     [
+      "on x 0,5 metrelik dikdörtgen uç üç kere",
+      "rect 10 0.5 x3",
       null
      ]
     ]
@@ -2078,18 +2178,13 @@
   "handwritten EN": {
    "tinyllm": {
     "n": 24,
-    "exact": 0.9166666666666666,
+    "exact": 0.9583333333333334,
     "valid": 1.0,
     "fails": [
      [
       "go up two meters then come back down two meters",
       "up 2;down 2",
       "up 2;back 2"
-     ],
-     [
-      "draw a big circle of radius 3 meters",
-      "circle 3",
-      "circle 1"
      ]
     ]
    },
@@ -2144,15 +2239,9 @@
   "handwritten TR": {
    "tinyllm": {
     "n": 16,
-    "exact": 0.9375,
+    "exact": 1.0,
     "valid": 1.0,
-    "fails": [
-     [
-      "iki metrelik bir kare çiz ve in",
-      "square 2;land",
-      "square 2"
-     ]
-    ]
+    "fails": []
    },
    "regex": {
     "n": 16,
@@ -2244,31 +2333,21 @@
   },
   "handwritten, unseen only": {
    "tinyllm": {
-    "n": 36,
-    "exact": 0.9166666666666666,
+    "n": 37,
+    "exact": 0.972972972972973,
     "valid": 1.0,
     "fails": [
      [
       "go up two meters then come back down two meters",
       "up 2;down 2",
       "up 2;back 2"
-     ],
-     [
-      "draw a big circle of radius 3 meters",
-      "circle 3",
-      "circle 1"
-     ],
-     [
-      "iki metrelik bir kare çiz ve in",
-      "square 2;land",
-      "square 2"
      ]
     ]
    },
    "regex": {
-    "n": 36,
-    "exact": 0.3888888888888889,
-    "valid": 0.5833333333333334,
+    "n": 37,
+    "exact": 0.3783783783783784,
+    "valid": 0.5675675675675675,
     "fails": [
      [
       "do a circle, radius 1.5 meters, then land",
@@ -2356,6 +2435,11 @@
       null
      ],
      [
+      "bir buçuk metre yarıçaplı daire çiz sonra in",
+      "circle 1.5;land",
+      null
+     ],
+     [
       "1 metre alçal sonra 3 saniye havada dur",
       "down 1;hover 3",
       null
@@ -2386,15 +2470,9 @@
   "handwritten outdoor (ArduPilot scale)": {
    "tinyllm": {
     "n": 25,
-    "exact": 0.96,
+    "exact": 1.0,
     "valid": 1.0,
-    "fails": [
-     [
-      "30 metre sağa git, 30 metre geri git ve in",
-      "right 30;back 30;land",
-      "right 30;back 30"
-     ]
-    ]
+    "fails": []
    },
    "regex": {
     "n": 25,
@@ -2478,10 +2556,115 @@
      ]
     ]
    }
+  },
+  "handwritten safety (negation, refuse)": {
+   "tinyllm": {
+    "n": 20,
+    "exact": 1.0,
+    "valid": 1.0,
+    "fails": []
+   },
+   "regex": {
+    "n": 20,
+    "exact": 0.1,
+    "valid": 0.3,
+    "fails": [
+     [
+      "20 metre kare çiz sonra in",
+      "square 20;land",
+      null
+     ],
+     [
+      "20 metre kare çiz sonra inme",
+      "square 20;stay",
+      null
+     ],
+     [
+      "10 metre ileri git ve in",
+      "forward 10;land",
+      null
+     ],
+     [
+      "10 metre ileri git ama inme",
+      "forward 10;stay",
+      null
+     ],
+     [
+      "fly a 20 meter square but do not land",
+      "square 20;stay",
+      "land"
+     ],
+     [
+      "go forward 15 meters and dont land",
+      "forward 15;stay",
+      "forward 15;land"
+     ],
+     [
+      "15 metre yükseklikte 10 metre kare çiz ve havada kal",
+      "takeoff 15;square 10;stay",
+      null
+     ],
+     [
+      "inme",
+      "stay",
+      null
+     ],
+     [
+      "do not land",
+      "stay",
+      "land"
+     ],
+     [
+      "iskeleye inince fotoğraf çek",
+      "reject",
+      null
+     ],
+     [
+      "iskeleye inmeden fotoğraf çek",
+      "reject",
+      null
+     ],
+     [
+      "take a photo of the bridge",
+      "reject",
+      null
+     ],
+     [
+      "fly a 20 meter square then drop the package",
+      "reject",
+      "square 20"
+     ],
+     [
+      "kamerayı aç ve video çek",
+      "reject",
+      null
+     ],
+     [
+      "fly a 500 meter square",
+      "reject",
+      "square 500"
+     ],
+     [
+      "200 metre yüksekliğe kalk",
+      "reject",
+      null
+     ],
+     [
+      "follow the red car",
+      "reject",
+      null
+     ],
+     [
+      "ankaraya uç",
+      "reject",
+      null
+     ]
+    ]
+   }
   }
  },
- "handwritten_in_training": 4,
- "coach_handwritten": 0.8461538461538461,
+ "handwritten_in_training": 3,
+ "coach_handwritten": 0.6923076923076923,
  "coach_fails": [
   [
    "attack him",
@@ -2489,14 +2672,24 @@
    "defensive"
   ],
   [
+   "throw the opponent out of the ring",
+   "aggressive",
+   "explore"
+  ],
+  [
    "be careful and stay in the middle",
    "defensive",
    "balanced"
+  ],
+  [
+   "cover as much area as you can",
+   "explore",
+   "defensive"
   ]
  ],
  "sumo_agreement": 1.0,
- "latency_ms_drone_median": 30.5,
- "latency_ms_sumo_mean": 31.6,
+ "latency_ms_drone_median": 30.4,
+ "latency_ms_sumo_mean": 30.7,
  "params": 230784,
  "coach_n": 13,
  "size_kb_int8": 225,

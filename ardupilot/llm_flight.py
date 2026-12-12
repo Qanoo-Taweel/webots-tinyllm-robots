@@ -57,6 +57,9 @@ def plan_to_steps(actions, default_alt=DEFAULT_ALT):
 
     for a in actions:
         t = a["type"]
+        if t == "stay":             # "do not land": end with the drone hovering
+            steps.append(("stay",))
+            break
         if t == "takeoff":          # a second height in the sentence: climb / descend to it
             go(fwd, left, max(MIN_ALT, a["z"]))
         elif t == "hover":
@@ -92,6 +95,8 @@ def describe(steps):
             out.append(f"takeoff({s[1]:g})")
         elif s[0] == "hover":
             out.append(f"hover {s[1]:g} s")
+        elif s[0] == "stay":
+            out.append("(no land: keep hovering)")
         else:
             out.append("land()")
     return out
@@ -178,6 +183,9 @@ def fly(k, steps, log, land_at_end=True):
             log.target = (log.target[0], log.target[1], 0.0)
             k.land()
             return time.time() - t_start
+        elif s[0] == "stay":
+            print("The sentence said not to land: the drone keeps hovering in GUIDED mode.")
+            return time.time() - t_start
     if land_at_end:
         print("The sentence did not say 'land': landing for safety (use --stay to keep hovering).")
         log.target = (log.target[0], log.target[1], 0.0)
@@ -196,9 +204,12 @@ def main():
 
     parser = CommandParser()
     plan = parser.drone(command)
-    steps = plan_to_steps(plan["actions"])
     print(f'[tiny LM] "{command}"')
     print(f"[tiny LM] -> {plan['dsl']}   ({plan['source']}, {plan['ms']} ms, {parser.lm.n_params:,} parameters)")
+    if plan.get("refused"):
+        print("[safety] Refused: the drone will not fly this command.")
+        return
+    steps = plan_to_steps(plan["actions"])
     print(f"[planner] {len(steps)} steps for kontrol.py:")
     for line in describe(steps):
         print("           " + line)

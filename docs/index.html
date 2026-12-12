@@ -32,8 +32,10 @@ nav a:hover{color:var(--orange)}
 .paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:22px}
 .lede{font-size:18px;color:var(--muted)}
-.team{font-size:15px;color:var(--muted);margin:0}
-.team b{color:var(--ink)}
+.team{display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;justify-content:start;border-left:4px solid var(--orange);padding:6px 0 6px 16px;margin:0}
+.team span{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.team b{font-stretch:112%;font-size:20px;color:var(--ink)}
+.team small{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:stretch}
 .panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}
 form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -86,7 +88,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Tiny LM robot pilots</b><a href="#planner">Drone demo</a><a href="#how">How it works</a><a href="#sitl">ArduPilot flights</a><a href="#sumo">Sumo</a><a href="#results">Results</a><a href="#models">Models</a><a href="#run">Run it</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots">GitHub</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots/blob/main/report/report.pdf">Report</a></div></nav>
+<nav><div class="wrap"><b>Tiny LM robot pilots</b><a href="#planner">Drone demo</a><a href="#limits">Commands</a><a href="#how">How it works</a><a href="#sitl">ArduPilot flights</a><a href="#sumo">Sumo</a><a href="#results">Results</a><a href="#models">Models</a><a href="#run">Run it</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots">GitHub</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots/blob/main/report/report.pdf">Report</a></div></nav>
 
 <section class="band paper" id="planner">
  <div class="wrap">
@@ -95,7 +97,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
     <h1>A 230K-parameter language model that flies a drone</h1>
     <p class="lede">Type a command in English or Turkish. A tiny Llama model with the stories260K shape writes a flight plan, and the plan is drawn below. The model runs right here in your browser, with no server and no cloud LLM. The same plan flies a real ArduPilot autopilot in the course simulator (ArduCopter SITL).</p>
    </div>
-   <p class="team"><b>Qunoo A K Taweel</b> (23291712)<br><b>Zeynep Arican</b> (24290319)<br>Software for AI, second assignment</p>
+   <div class="team"><span>Made by</span><b>Qunoo A K Taweel</b><small>23291712</small><b>Zeynep Arican</b><small>24290319</small></div>
   </div>
   <div class="planner">
    <div>
@@ -113,7 +115,30 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
  </div>
 </section>
 
-<section class="band" id="how">
+<section class="band" id="limits">
+ <div class="wrap">
+  <h2>What the drone understands, and the safe ranges</h2>
+  <p>Sentences can mix these steps in English or Turkish. Numbers can be digits, decimals with a comma (1,5) or words (two, yirmi). A plan outside the ranges is refused before the drone takes off, and so is anything the drone cannot do (taking photos, dropping a package, flying to a city).</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Step</th><th>Example</th><th>Command</th><th class="n">Allowed range</th></tr></thead>
+   <tbody>
+    <tr><td>Take off / fly at a height</td><td>take off to 10 meters, 15 metre yükseklikte</td><td class="mono">takeoff 10</td><td class="n">0.3 to 30 m</td></tr>
+    <tr><td>Square, triangle</td><td>fly a 20 m square, kenarı 15 metre olan üçgen</td><td class="mono">square 20</td><td class="n">side 0.2 to 50 m</td></tr>
+    <tr><td>Circle</td><td>circle with radius 10 m</td><td class="mono">circle 10</td><td class="n">radius 0.2 to 50 m</td></tr>
+    <tr><td>Rectangle</td><td>30 by 10 rectangle, 25 x 10 dikdörtgen</td><td class="mono">rect 30 10</td><td class="n">0.2 to 50 m</td></tr>
+    <tr><td>Move</td><td>go forward 20 m, sağa git 30 metre, climb 5 m</td><td class="mono">forward 20</td><td class="n">0.1 to 50 m</td></tr>
+    <tr><td>Go to a point (north, west)</td><td>go to x 20 y -20</td><td class="mono">goto 20 -20</td><td class="n">within 50 m</td></tr>
+    <tr><td>Hover</td><td>hover for 5 seconds, 10 saniye bekle</td><td class="mono">hover 5</td><td class="n">up to 30 s</td></tr>
+    <tr><td>Repeat a shape</td><td>twice, 3 kez</td><td class="mono">square 10 x2</td><td class="n">1 to 5 times</td></tr>
+    <tr><td>Land</td><td>then land, sonra in</td><td class="mono">land</td><td class="n">–</td></tr>
+    <tr><td>Do not land</td><td>but do not land, sonra inme, havada kal</td><td class="mono">stay</td><td class="n">–</td></tr>
+    <tr><td>Refuse</td><td>fotoğraf çek, fly a 500 meter square</td><td class="mono">reject</td><td class="n">–</td></tr>
+   </tbody></table></div>
+  <p class="note">The map above is a top view: up is forward (north), left is west. The ArduCopter geofence in the course parameters is 150 m, so 50 m keeps every plan well inside it.</p>
+ </div>
+</section>
+
+<section class="band paper" id="how">
  <div class="wrap">
   <h2>The model plans, ordinary control code flies</h2>
   <p>The language model runs once per command (drone) or once per motion (sumo). It never sits inside the fast control loop, which runs inside the ArduPilot autopilot. That keeps the robot stable even if the model makes a mistake, and a validator catches bad plans before they reach the motors.</p>
@@ -128,7 +153,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
  </div>
 </section>
 
-<section class="band paper" id="sitl">
+<section class="band" id="sitl">
  <div class="wrap">
   <h2 id="stitle">Flown in ArduCopter SITL with the course starter code</h2>
   <p>The drone part runs in the simulator our course uses: ArduPilot's ArduCopter SITL with MAVProxy, started by <code>Simulasyonu Baslat.bat</code> from the course <code>ardu-sim</code> package. Our script <code>ardupilot/llm_flight.py</code> asks the tiny LM for a plan and flies it with the unchanged course <code>kontrol.py</code> functions <code>set_mode</code>, <code>arm</code>, <code>takeoff</code>, <code>goto</code> and <code>land</code>, on the same port <code>udpin:127.0.0.1:14560</code>.</p>
@@ -139,7 +164,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
  </div>
 </section>
 
-<section class="band" id="sumo">
+<section class="band paper" id="sumo">
  <div class="wrap">
   <h2>In the sumo ring the same model picks the next move</h2>
   <p>For the webots.cloud Humanoid Robot Wrestling competition, our NAO describes what it sees in a short line of text and the tiny LM answers with one of eight actions. A coach sentence before the match sets the style. Try it:</p>
@@ -157,7 +182,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
  </div>
 </section>
 
-<section class="band paper" id="results">
+<section class="band" id="results">
  <div class="wrap">
   <h2 id="rtitle">Results</h2>
   <div class="res" id="tiles"></div>
@@ -221,7 +246,8 @@ python PATH\webots-tinyllm-robots\ardupilot\plot_flight.py flight_log.csv</pre>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const EX = ["fly a 20 meter square at 10 meters then land", "take off to 10 meters, go forward 20 meters, then right 20 meters and land",
-  "10 metre yükseklikte 20 metre kare çiz sonra in", "fly a circle with radius 10 m at 12 meters then land", "fly a 2 meter square at 1.5 meters then land", "3 x 2 dikdörtgen çiz sonra in"];
+  "10 metre yükseklikte 20 metre kare çiz sonra in", "10 metre yükseklikte 20 metre kare çiz sonra inme", "fly a circle with radius 10 m at 12 meters then land",
+  "iskeleye inince fotoğraf çek", "fly a 500 meter square"];
 $("chips").innerHTML = EX.map((e, i) => `<button type="button" class="chip" data-i="${i}">${esc(e)}</button>`).join("");
 const lib = window.TinyLMLib;
 let lm = null, wps = [], anim = 0, t0 = 0;
@@ -273,17 +299,24 @@ function loop(ts) { if (!t0) t0 = ts; const p = Math.min(1, (ts - t0) / Math.max
 function fly() { cancelAnimationFrame(anim); t0 = 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches) drawMap(1); else anim = requestAnimationFrame(loop); }
 
 function plan(text) {
-  const clean = text.toLowerCase().replace(/>/g, " ").split(/\s+/).filter(Boolean).join(" ");
+  const clean = text.toLowerCase().replace(/>/g, " ").replace(/['\u2019]/g, "").split(/\s+/).filter(Boolean).join(" ");
   const t = performance.now(); const raw = lm.complete(`d:${clean}>`); const ms = performance.now() - t;
   $("dsl").textContent = raw || "(empty)";
   try {
     const acts = lib.parseDSL(raw);
-    wps = lib.toWaypoints(acts);
-    $("json").textContent = JSON.stringify({ actions: acts }, null, 1);
-    let len = 0; for (let i = 1; i < wps.length; i++) len += Math.hypot(wps[i][0] - wps[i - 1][0], wps[i][1] - wps[i - 1][1], wps[i][2] - wps[i - 1][2]);
-    $("pathinfo").textContent = `${wps.length} waypoints, ${len.toFixed(1)} m of flight. Model took ${ms.toFixed(0)} ms.`;
+    if (acts[0] && acts[0].type === "reject") {
+      wps = []; $("json").textContent = "Refused: the drone cannot or must not do this, so it does not take off. Numbers must stay in the safe ranges (height 0.3 to 30 m, sizes and moves up to 50 m, see the table below), and actions like photos or deliveries are not supported.";
+      $("pathinfo").textContent = `Nothing is flown. Model took ${ms.toFixed(0)} ms.`;
+    } else {
+      wps = lib.toWaypoints(acts);
+      $("json").textContent = JSON.stringify({ actions: acts }, null, 1);
+      let len = 0; for (let i = 1; i < wps.length; i++) len += Math.hypot(wps[i][0] - wps[i - 1][0], wps[i][1] - wps[i - 1][1], wps[i][2] - wps[i - 1][2]);
+      const end = acts.some((a) => a.type === "stay") ? " Ends hovering (the sentence said not to land)." : acts.some((a) => a.type === "land") ? " Ends with a landing." : "";
+      $("pathinfo").textContent = `${wps.length} waypoints, ${len.toFixed(1)} m of flight.${end} Model took ${ms.toFixed(0)} ms.`;
+    }
   } catch (e) {
-    wps = []; $("json").textContent = `Rejected by the validator: ${e.message}. The robot would fall back to the rule parser, then to "hover 3;land".`;
+    wps = [];
+    $("json").textContent = e.message.startsWith("bad step") ? `Not valid: ${e.message}. The drone falls back to the rule parser, then to "hover 3;land".` : `Refused by the safety check: ${e.message}. The drone does not take off.`;
     $("pathinfo").textContent = `Model took ${ms.toFixed(0)} ms.`;
   }
   fly();

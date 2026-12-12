@@ -31,13 +31,13 @@ One tiny model, three jobs. The model only *plans*. Normal control code does the
 
 **Why a small command language and not JSON?** The model writes `square 2`, not `{"type":"shape","name":"square","size":2}`. Short outputs are much easier for a tiny model to learn. Python then turns the text into JSON and checks it.
 
-**Safety.** Every plan goes through a validator (grammar plus limits: altitude 0.3 to 30 m, sizes and moves up to 50 m, inside the 150 m SITL geofence). If the model's answer is invalid, we use a regex parser, and if that fails too, the drone hovers and lands.
+**Safety.** In Turkish one suffix can flip the meaning: *in* means "land", *inme* means "do not land". The model learned both: `20 metre kare çiz sonra in` gives `square 20;land`, and `20 metre kare çiz sonra inme` gives `square 20;stay` (the drone keeps hovering). For anything the drone cannot or must not do (`iskeleye inince fotoğraf çek`, `drop the package`, `fly a 500 meter square`) the model answers `reject` and the drone does not take off. Every plan also goes through a validator: grammar plus limits (altitude 0.3 to 30 m, sizes and moves up to 50 m, inside the 150 m SITL geofence). A plan that breaks a limit is refused; a plan that is not valid text falls back to a regex parser, and then to "hover and land".
 
 # 3. Model and data
 
 - **Model:** Llama architecture with exactly the stories260K shape: 5 layers, dimension 64, 8 attention heads, 4 key/value heads, RoPE, SwiGLU, tied embeddings. With our {vocab}-symbol character vocabulary it has **{params:,} parameters** (stories260K has 260K because its vocabulary is 512 tokens). The code uses llama2.c parameter names, so `train.py --init stories260K.pt` fine-tunes the original checkpoint.
 - **Data:** {examples:,} synthetic examples from templates: 75% drone commands (35% of them in Turkish), 10% coach sentences, 15% sumo states. Numbers appear as digits, decimals with a comma, and words ("two and a half", "bir buçuk", "twenty", "yirmi"). Sizes go from 0.5 m (indoor) to 50 m (outdoor, like the 20 m legs at 10 m altitude in `kontrol.py`).
-- **Training:** {steps:,} steps, batch 96, AdamW, cosine learning rate, loss only on the answer part. About {minutes} minutes on a 4-core laptop CPU.
+- **Training:** {steps:,} steps, batch 96, AdamW, cosine learning rate, loss only on the answer part. About {minutes} minutes on a 4-core laptop CPU. Then a short fine-tune ({ft_steps:,} steps, about {ft_minutes} minutes) that added "do not land" (`stay`) and refusal (`reject`) examples.
 - **Running it:** we wrote the model again in pure NumPy for the drone script and the Webots controller and in JavaScript for the website, so no PyTorch is needed at run time. Outputs match PyTorch to within 1e-6.
 - **Size:** {fp32} KB as float32, **{int8} KB as int8**. That fits easily in the 2 MB flash of the STM32 used in the TinyStories-260K-on-Cortex-M7 article.
 
@@ -53,6 +53,8 @@ One tiny model, three jobs. The model only *plans*. Normal control code does the
 **Test in the real simulator.** We built ArduCopter SITL {sitl_version} from source on Linux and started it exactly like `Simulasyonu Baslat.bat` (same command line, the course `copter.parm`, MAVProxy on TCP 5760, scripts on UDP 14560). `ardupilot/evaluate_sitl.py` flew {sitl_runs} handwritten sentences (3 in Turkish) one after another. A run counts as a success if the plan is exactly right, every `kontrol.py` step finished, and the drone stayed within 3 m of the leg it was flying.
 
 {sitl_table}
+
+We also flew the negation case: `10 metre yükseklikte 20 metre kare çiz sonra inme` flew the square and stayed hovering at 10 m, and `iskeleye inince fotoğraf çek` was refused without taking off.
 
 **{sitl_success} of {sitl_runs} flights succeeded.** Mean distance from the planned path was {sitl_mean} m. The largest errors are at corners: `kontrol.goto` counts a point as reached within 1 m, so the next leg starts before the corner.
 
@@ -74,12 +76,13 @@ The policy was learned from a rule "teacher" (knowledge distillation). The teach
 - Sumo: the tiny LM agrees with the teacher on **{sumo:.1%}** of all 576 possible states.
 - Speed: **{drone_ms} ms** median per drone command in Python/NumPy on a laptop CPU.
 
-*Exact* means the whole plan is correct. The synthetic test commands come from a different random seed, and any command that also appears in the training data was removed. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. {hw_in} of the 40 handwritten commands happen to be identical to a training sentence, so the "unseen only" row shows the other {hw_unseen} only. The outdoor row has 25 new commands with 5 to 50 m distances (the 10 flown in SITL plus 15 more). The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
+*Exact* means the whole plan is correct. The synthetic test commands come from a different random seed, and any command that also appears in the training data was removed. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. {hw_in} of the 40 handwritten commands happen to be identical to a training sentence, so the "unseen only" row shows the other {hw_unseen} only. The safety row has 20 sentences with *in* / *inme*, "do not land" and commands that must be refused. The outdoor row has 25 new commands with 5 to 50 m distances (the 10 flown in SITL plus 15 more). The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
 
 # 7. Limits and next steps
 
 - The SITL test uses ArduCopter {sitl_version} built on Linux; the course package downloads the Windows build of the stable channel. The command line, parameters and starter code are the same.
 - `kontrol.goto` stops 1 m before each point, so shapes smaller than about 3 m are rough. `takeoff` also returns 1 m below the target height.
+- After the safety fine-tune, the coach sentences we wrote dropped from 85% to {coach:.0%} (13 sentences, unusual phrasings like "attack him"). More coach paraphrases in the training data would fix this; the sumo state policy itself stayed at 100%.
 - The sumo vision is a simple colour-blob heuristic, and edge detection needs a GPS.
 - Training data is template-based, so unusual phrasings can fail. More paraphrases (for example from Tatoeba sentence pairs) and the OPUS-MT translation step (`tinyllm/translate.py`) would help.
 - Next: Moonshine Micro for voice commands, BabyLM as a larger comparison model, and running the int8 model on a simulated ESP32 or STM32 in Wokwi or Mokxi.

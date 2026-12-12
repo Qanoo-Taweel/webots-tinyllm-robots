@@ -14,12 +14,19 @@ for k, v in r["drone"].items():
 fails = [f"\"{t}\" gave `{o}` instead of `{g}`" for s in ("handwritten EN", "handwritten TR")
          for t, g, o in r["drone"][s]["tinyllm"]["fails"]]
 note = ("The tiny LM's mistakes on the handwritten set: " + "; ".join(fails) +
-        ". Both use words the training templates never contained (\"come back down\", \"big\").") if fails else ""
+        ". They come from phrasings the training templates never contained (\"come back down\", \"big\", a final \"ve in\").") if fails else ""
+sitl = json.load(open("eval/sitl_results.json", encoding="utf-8"))
+srows = ["| Sentence | Tiny LM plan | Time | Path error mean / max | Result |", "|---|---|---:|---:|---|"]
+for x in sitl["results"]:
+    srows.append(f"| {x['command']} | `{x['tiny_lm']}` | {x['seconds']:.0f} s | {x['path_error_mean_m']} / {x['path_error_max_m']} m | "
+                 f"{'**success**' if x['success'] else 'fail'} |")
 vals = dict(
+    sitl_table="\n".join(srows), sitl_runs=sitl["runs"], sitl_success=sitl["success"], sitl_mean=sitl["mean_path_error_m"],
+    sitl_version=sitl.get("version", "4.6.3"),
     vocab=cfg["vocab_size"], params=r["params"], examples=log["examples"], steps=log["steps"],
     minutes=round(log["seconds"] / 60), fp32=r["size_kb_fp32"], int8=r["size_kb_int8"],
     sumo_ms=r["latency_ms_sumo_mean"], drone_ms=r["latency_ms_drone_median"], table="\n".join(rows),
-    coach=r["coach_handwritten"], coach_n=r["coach_n"], sumo=r["sumo_agreement"], fails_note=note, hw_in=r["handwritten_in_training"], hw_unseen=40 - r["handwritten_in_training"])
+    coach=r["coach_handwritten"], coach_n=r["coach_n"], sumo=r["sumo_agreement"], fails_note=note, hw_in=r["handwritten_in_training"], hw_unseen=r["drone"]["handwritten, unseen only"]["tinyllm"]["n"])
 txt = open("report/report.template.md", encoding="utf-8").read()
 for k, v in vals.items():  # only known {key} or {key:fmt} fields are replaced
     import re

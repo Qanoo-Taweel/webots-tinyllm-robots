@@ -8,14 +8,14 @@ date: "Software for AI, second assignment, December 2026"
 
 # 1. Task
 
-The assignment points to the Webots robot simulator and its competition site, webots.cloud. It has two parts:
+The assignment has two parts:
 
-1. **Drone:** make a drone follow a path, using a language model.
-2. **Sumo:** propose an idea for the humanoid **sumo-style wrestling** competition (two NAO robots in a ring; a robot loses if it stays down for 10 s, otherwise the robot that covered more of the ring wins after 3 minutes).
+1. **Drone:** make a drone follow a path, using a language model, in the course simulator: **ArduPilot ArduCopter SITL with MAVProxy** (the course `ardu-sim` package, started with `Simulasyonu Baslat.bat`), controlled from Python with the course starter code `kontrol.py` (pymavlink, `udpin:127.0.0.1:14560`).
+2. **Sumo:** propose an idea for the webots.cloud for the humanoid **sumo-style wrestling** competition (two NAO robots in a ring; a robot loses if it stays down for 10 s, otherwise the robot that covered more of the ring wins after 3 minutes).
 
 We had to use one of the small models from the course list (stories260K, BabyLM, OPUS-MT, Moonshine Micro, and others). All of them are built for very small hardware, so our goal was a **language model small enough for a microcontroller that is still useful in the robot loop**.
 
-*Assumption:* we found no official drone competition on webots.cloud, so we used the Webots DJI Mavic 2 Pro model. The same planner could drive a Gazebo drone, because only the low-level controller is simulator-specific.
+The drone part is built directly on the course starter code: our script imports `kontrol.py` unchanged and only decides *where* to fly. (An earlier Webots Mavic 2 Pro controller is still in the repository as an alternative; only the low-level controller is simulator-specific.)
 
 # 2. Idea
 
@@ -25,27 +25,38 @@ One tiny model, three jobs. The model only *plans*. Normal control code does the
 
 | Job | Input | Output |
 |---|---|---|
-| D: drone command | `fly a 2 meter square at 1.5 meters then land` | `takeoff 1.5;square 2;land` |
+| D: drone command | `fly a 20 meter square at 10 meters then land` | `takeoff 10;square 20;land` |
 | C: sumo coach | `attack hard and push him out` | `aggressive` |
 | S: sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
 
 **Why a small command language and not JSON?** The model writes `square 2`, not `{"type":"shape","name":"square","size":2}`. Short outputs are much easier for a tiny model to learn. Python then turns the text into JSON and checks it.
 
-**Safety.** Every plan goes through a validator (grammar plus limits: altitude 0.3 to 5 m, sizes 0.2 to 10 m). If the model's answer is invalid, we use a regex parser, and if that fails too, the drone hovers and lands.
+**Safety.** Every plan goes through a validator (grammar plus limits: altitude 0.3 to 30 m, sizes and moves up to 50 m, inside the 150 m SITL geofence). If the model's answer is invalid, we use a regex parser, and if that fails too, the drone hovers and lands.
 
 # 3. Model and data
 
 - **Model:** Llama architecture with exactly the stories260K shape: 5 layers, dimension 64, 8 attention heads, 4 key/value heads, RoPE, SwiGLU, tied embeddings. With our {vocab}-symbol character vocabulary it has **{params:,} parameters** (stories260K has 260K because its vocabulary is 512 tokens). The code uses llama2.c parameter names, so `train.py --init stories260K.pt` fine-tunes the original checkpoint.
-- **Data:** {examples:,} synthetic examples from templates: 75% drone commands (35% of them in Turkish), 10% coach sentences, 15% sumo states. Numbers appear as digits, decimals with a comma, and words ("two and a half", "bir buçuk").
+- **Data:** {examples:,} synthetic examples from templates: 75% drone commands (35% of them in Turkish), 10% coach sentences, 15% sumo states. Numbers appear as digits, decimals with a comma, and words ("two and a half", "bir buçuk", "twenty", "yirmi"). Sizes go from 0.5 m (indoor) to 50 m (outdoor, like the 20 m legs at 10 m altitude in `kontrol.py`).
 - **Training:** {steps:,} steps, batch 96, AdamW, cosine learning rate, loss only on the answer part. About {minutes} minutes on a 4-core laptop CPU.
-- **Running it:** we wrote the model again in pure NumPy for the Webots controllers and in JavaScript for the website, so no PyTorch is needed at run time. Outputs match PyTorch to within 1e-6.
+- **Running it:** we wrote the model again in pure NumPy for the drone script and the Webots controller and in JavaScript for the website, so no PyTorch is needed at run time. Outputs match PyTorch to within 1e-6.
 - **Size:** {fp32} KB as float32, **{int8} KB as int8**. That fits easily in the 2 MB flash of the STM32 used in the TinyStories-260K-on-Cortex-M7 article.
 
-# 4. Drone controller (Webots)
+# 4. Drone in ArduCopter SITL (course starter code)
 
-The Mavic 2 Pro controller reads the sentence from the robot's `customData`, calls the tiny LM once, and turns the plan into waypoints every 0.5 m (square, rectangle, triangle, circle, relative moves, go-to, hover, land, repeats). A stabiliser in the style of the official Webots Mavic sample keeps roll, pitch and altitude steady. An outer loop turns the drone towards the next waypoint and pitches forward, slowing down near it. The flight is logged to CSV, and `plot_flight.py` draws the planned and flown paths and the tracking error.
+`ardupilot/llm_flight.py "fly a 20 meter square at 10 meters then land"` does four things:
 
-![Paths planned from real model outputs (top view, metres; the blue dot is the start)](plans.png){width=100%}
+1. The tiny LM turns the sentence into a plan (`takeoff 10;square 20;land`); the validator checks it.
+2. The plan becomes a list of `kontrol.py` calls relative to where the drone is: `takeoff(10)`, `goto(north=20, east=0, altitude=10)`, `goto(north=20, east=-20, altitude=10)`, ... , `land()`. "Forward" is north and "left" is west. Long legs are split every 5 m, circle points closer than 2 m are merged, and the drone lands at the end for safety.
+3. The course `kontrol.py` flies it unchanged (`set_mode("GUIDED")`, `arm`, `takeoff`, `goto`, `land`). ArduPilot's own position controller does the real control.
+4. Every `LOCAL_POSITION_NED` message is logged to CSV, and `plot_flight.py` draws planned vs flown paths.
+
+**Test in the real simulator.** We built ArduCopter SITL {sitl_version} from source on Linux and started it exactly like `Simulasyonu Baslat.bat` (same command line, the course `copter.parm`, MAVProxy on TCP 5760, scripts on UDP 14560). `ardupilot/evaluate_sitl.py` flew {sitl_runs} handwritten sentences (3 in Turkish) one after another. A run counts as a success if the plan is exactly right, every `kontrol.py` step finished, and the drone stayed within 3 m of the leg it was flying.
+
+{sitl_table}
+
+**{sitl_success} of {sitl_runs} flights succeeded.** Mean distance from the planned path was {sitl_mean} m. The largest errors are at corners: `kontrol.goto` counts a point as reached within 1 m, so the next leg starts before the corner.
+
+![Six of the SITL flights, top view in metres: planned (dashed) and flown (solid)](sitl_paths.png){width=100%}
 
 # 5. Sumo controller (wrestling competition)
 
@@ -63,11 +74,12 @@ The policy was learned from a rule "teacher" (knowledge distillation). The teach
 - Sumo: the tiny LM agrees with the teacher on **{sumo:.1%}** of all 576 possible states.
 - Speed: **{drone_ms} ms** median per drone command in Python/NumPy on a laptop CPU.
 
-*Exact* means the whole plan is correct. The synthetic test commands come from a different random seed, and any command that also appears in the training data was removed. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. {hw_in} of the 40 handwritten commands happen to be identical to a training sentence, so the last row shows the other {hw_unseen} only. The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
+*Exact* means the whole plan is correct. The synthetic test commands come from a different random seed, and any command that also appears in the training data was removed. The **handwritten** sets were written by us and include phrasings the templates never produced, so they are the honest test. {hw_in} of the 40 handwritten commands happen to be identical to a training sentence, so the "unseen only" row shows the other {hw_unseen} only. The outdoor row has 25 new commands with 5 to 50 m distances (the 10 flown in SITL plus 15 more). The regex rules work for plain English with digits but miss number words and Turkish, while the tiny LM handles both. {fails_note}
 
 # 7. Limits and next steps
 
-- The figures in this report show the *planned* paths. The flown path and tracking error come from running the Webots world and `scripts/plot_flight.py`, and the PID gains may need tuning for very small shapes.
+- The SITL test uses ArduCopter {sitl_version} built on Linux; the course package downloads the Windows build of the stable channel. The command line, parameters and starter code are the same.
+- `kontrol.goto` stops 1 m before each point, so shapes smaller than about 3 m are rough. `takeoff` also returns 1 m below the target height.
 - The sumo vision is a simple colour-blob heuristic, and edge detection needs a GPS.
 - Training data is template-based, so unusual phrasings can fail. More paraphrases (for example from Tatoeba sentence pairs) and the OPUS-MT translation step (`tinyllm/translate.py`) would help.
 - Next: Moonshine Micro for voice commands, BabyLM as a larger comparison model, and running the int8 model on a simulated ESP32 or STM32 in Wokwi or Mokxi.

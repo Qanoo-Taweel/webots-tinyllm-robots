@@ -32,6 +32,10 @@ python ardupilot/llm_flight.py --dry-run "10 metre yükseklikte 20 metre kare ç
 python -m tinyllm.cli --coach "dikkatli ol"
 ```
 
+**Safe ranges.** Altitude 0.3 to 30 m; shapes, moves and go-to points up to 50 m; hover up to 30 s; repeats 1 to 5.
+`sonra in` / `then land` ends with a landing, `sonra inme` / `but do not land` keeps the drone hovering (`stay`),
+and anything the drone cannot or must not do (`fotoğraf çek`, `fly a 500 meter square`) is refused (`reject`): it does not take off.
+
 ## Fly the drone in the course simulator (ArduCopter SITL, Windows)
 
 We use the course simulator package [`ardu-sim`](https://github.com/savastakan/ardu-sim) unchanged.

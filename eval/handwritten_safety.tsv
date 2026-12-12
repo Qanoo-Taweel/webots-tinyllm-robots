@@ -1,0 +1,20 @@
+20 metre kare çiz sonra in	square 20;land
+20 metre kare çiz sonra inme	square 20;stay
+10 metre ileri git ve in	forward 10;land
+10 metre ileri git ama inme	forward 10;stay
+fly a 20 meter square then land	square 20;land
+fly a 20 meter square but do not land	square 20;stay
+go forward 15 meters and dont land	forward 15;stay
+15 metre yükseklikte 10 metre kare çiz ve havada kal	takeoff 15;square 10;stay
+inme	stay
+do not land	stay
+iskeleye inince fotoğraf çek	reject
+iskeleye inmeden fotoğraf çek	reject
+take a photo of the bridge	reject
+fly a 20 meter square then drop the package	reject
+kamerayı aç ve video çek	reject
+fly a 500 meter square	reject
+200 metre yüksekliğe kalk	reject
+follow the red car	reject
+ankaraya uç	reject
+hover for 5 seconds then land	hover 5;land

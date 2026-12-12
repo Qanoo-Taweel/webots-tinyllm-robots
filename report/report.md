@@ -11,7 +11,7 @@ date: "Software for AI, second assignment, December 2026"
 The assignment has two parts:
 
 1. **Drone:** make a drone follow a path, using a language model, in the course simulator: **ArduPilot ArduCopter SITL with MAVProxy** (the course `ardu-sim` package, started with `Simulasyonu Baslat.bat`), controlled from Python with the course starter code `kontrol.py` (pymavlink, `udpin:127.0.0.1:14560`).
-2. **Sumo:** propose an idea for the webots.cloud for the humanoid **sumo-style wrestling** competition (two NAO robots in a ring; a robot loses if it stays down for 10 s, otherwise the robot that covered more of the ring wins after 3 minutes).
+2. **Sumo:** propose an idea for the humanoid **sumo-style wrestling** competition on webots.cloud (two NAO robots in a ring; a robot loses if it stays down for 10 s, otherwise the robot that covered more of the ring wins after 3 minutes).
 
 We had to use one of the small models from the course list (stories260K, BabyLM, OPUS-MT, Moonshine Micro, and others). All of them are built for very small hardware, so our goal was a **language model small enough for a microcontroller that is still useful in the robot loop**.
 

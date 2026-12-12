@@ -58,6 +58,8 @@ def main():
     unseen = [s for s in hw_all if "d:" + " ".join(s[0].lower().split()) not in train_inputs]
     res = {"drone": {}, "handwritten_in_training": len(hw_all) - len(unseen)}
     sets["handwritten, unseen only"] = unseen
+    # outdoor-scale commands for ArduCopter SITL (10-50 m), written by us
+    sets["handwritten outdoor (ArduPilot scale)"] = read_tsv("eval/handwritten_outdoor.tsv")
     for name, pairs in sets.items():
         res["drone"][name] = {"tinyllm": score(pairs, lm), "regex": score(pairs, regex_baseline)}
 

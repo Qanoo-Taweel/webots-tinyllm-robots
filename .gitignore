@@ -5,3 +5,4 @@ webots/flight_log.csv
 flight_plot.png
 sumo/participant/tinyllm/
 sumo/participant/weights/
+flight_log.csv

@@ -1,0 +1,10 @@
+fly a 20 meter square at 10 meters then land	takeoff 10;square 20;land
+take off to 10 meters, go forward 20 meters, then right 20 meters and land	takeoff 10;forward 20;right 20;land
+draw a triangle with side 25 meters at 8 meters height and then land	takeoff 8;triangle 25;land
+fly a circle with radius 10 m at 12 meters then land	takeoff 12;circle 10;land
+fly a 30 by 10 rectangle at 15 m and land	takeoff 15;rect 30 10;land
+10 metre yükseklikte 20 metre kare çiz sonra in	takeoff 10;square 20;land
+15 metre yüksekliğe kalk, 30 metre ileri git ve sonra iniş yap	takeoff 15;forward 30;land
+kenarı 15 metre olan üçgen yap ardından yere in	triangle 15;land
+go to x 20 y -20 at 10 meters, hover for 3 seconds then land	takeoff 10;goto 20 -20;hover 3;land
+take off to 5 meters, fly a 10 meter square twice, then land	takeoff 5;square 10 x2;land

@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--init", default=None, help="llama2.c checkpoint, e.g. stories260K.pt")
     ap.add_argument("--tokenizer", default=None, help="SentencePiece model for --init, e.g. tok512.model")
+    ap.add_argument("--resume", default=None, help="continue training our own checkpoint, e.g. weights/tinyllm.pt")
+    ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--out", default="weights")
     ap.add_argument("--seed", type=int, default=1337)
     a = ap.parse_args()
@@ -55,7 +57,12 @@ def main():
     os.makedirs(a.out, exist_ok=True)
 
     pairs = make_dataset(a.n, seed=a.seed)
-    if a.init:
+    if a.resume:  # same character vocabulary, so the old weights can keep learning
+        ck = torch.load(a.resume, map_location="cpu")
+        tok = CharTokenizer(json.load(open(os.path.join(os.path.dirname(a.resume), "tokenizer.json"), encoding="utf-8"))["chars"])
+        model = Transformer(ModelArgs(**ck["model_args"]))
+        model.load_state_dict(ck["model"])
+    elif a.init:
         tok = SPTokenizer(a.tokenizer)
         model = load_llama2c_checkpoint(a.init)
     else:
@@ -66,7 +73,7 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01, betas=(0.9, 0.95))
     gen = torch.Generator().manual_seed(a.seed)
     it = batches(pairs, tok, a.bs, gen)
-    warm = 200
+    warm = a.warmup
     t0 = time.time()
     log = []
     for step in range(1, a.steps + 1):
@@ -87,7 +94,7 @@ def main():
     with open(f"{a.out}/tokenizer.json", "w", encoding="utf-8") as f:
         json.dump(tok.to_json(), f, ensure_ascii=False)
     with open(f"{a.out}/train_log.json", "w") as f:
-        json.dump({"params": model.n_params(), "steps": a.steps, "batch": a.bs, "examples": len(pairs),
+        json.dump({"params": model.n_params(), "steps": a.steps, "resumed_from": a.resume, "batch": a.bs, "examples": len(pairs),
                    "seconds": round(time.time() - t0), "log": log}, f)
     print("saved to", a.out)
 

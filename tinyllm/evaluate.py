@@ -60,6 +60,8 @@ def main():
     sets["handwritten, unseen only"] = unseen
     # outdoor-scale commands for ArduCopter SITL (10-50 m), written by us
     sets["handwritten outdoor (ArduPilot scale)"] = read_tsv("eval/handwritten_outdoor.tsv")
+    # "in" (land) vs "inme" (do not land), and commands the drone must refuse
+    sets["handwritten safety (negation, refuse)"] = read_tsv("eval/handwritten_safety.tsv")
     for name, pairs in sets.items():
         res["drone"][name] = {"tinyllm": score(pairs, lm), "regex": score(pairs, regex_baseline)}
 

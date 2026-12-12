@@ -132,9 +132,26 @@
     `^(?:(takeoff) (${NUM})|(land)|(hover) (${NUM})|(forward|back|left|right|up|down) (${NUM})` +
     `|(goto) (${NUM}) (${NUM})|(rect) (${NUM}) (${NUM})(?: x(\\d+))?|(square|triangle|circle) (${NUM})(?: x(\\d+))?)$`);
 
+  // safety limits, the same as LIMITS in tinyllm/dsl.py
+  const LIMITS = { size: [0.2, 50], alt: [0.3, 30], move: [0.1, 50], hover: [0, 30], goto: 50 };
+  class LimitError extends Error {}
+
+  function checkLimits(acts) {
+    const inR = (v, [lo, hi]) => v >= lo && v <= hi;
+    for (const a of acts) {
+      if (a.type === "takeoff" && !inR(a.z, LIMITS.alt)) throw new LimitError(`altitude ${a.z} m is outside 0.3 to 30 m`);
+      if (a.type === "hover" && !inR(a.seconds, LIMITS.hover)) throw new LimitError("hover longer than 30 s");
+      if (a.type === "move" && !inR(a.dist, LIMITS.move)) throw new LimitError(`move of ${a.dist} m is outside 0.1 to 50 m`);
+      if (a.type === "goto" && Math.max(Math.abs(a.x), Math.abs(a.y)) > LIMITS.goto) throw new LimitError("go-to point farther than 50 m");
+      if (a.type === "shape") for (const k of ["size", "radius", "w", "h"]) if (k in a && !inR(a[k], LIMITS.size)) throw new LimitError(`${k} ${a[k]} m is outside 0.2 to 50 m`);
+    }
+  }
+
   function parseDSL(text) {
     const acts = [];
+    if (text.trim() === "reject") return [{ type: "reject" }];
     for (const raw of text.trim().split(";")) {
+      if (raw.trim() === "stay") { acts.push({ type: "stay" }); continue; }
       const m = raw.trim().match(STEP);
       if (!m) throw new Error(`bad step: "${raw.trim()}"`);
       if (m[1]) acts.push({ type: "takeoff", z: +m[2] });
@@ -145,6 +162,7 @@
       else if (m[11]) acts.push({ type: "shape", name: "rect", w: +m[12], h: +m[13], repeat: +(m[14] || 1) });
       else acts.push({ type: "shape", name: m[15], [m[15] === "circle" ? "radius" : "size"]: +m[16], repeat: +(m[17] || 1) });
     }
+    checkLimits(acts);
     return acts;
   }
 

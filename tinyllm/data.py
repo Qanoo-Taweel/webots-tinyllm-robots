@@ -13,11 +13,23 @@ from .dsl import fmt
 
 # --------------------------------------------------------------------- numbers
 EN_WORDS = {0.5: ["half a"], 1: ["one"], 1.5: ["one and a half"], 2: ["two"], 2.5: ["two and a half"],
-            3: ["three"], 4: ["four"], 5: ["five"]}
+            3: ["three"], 4: ["four"], 5: ["five"], 10: ["ten"], 20: ["twenty"]}
 TR_WORDS = {0.5: ["yarım"], 1: ["bir"], 1.5: ["bir buçuk"], 2: ["iki"], 2.5: ["iki buçuk"], 3: ["üç"],
-            3.5: ["üç buçuk"], 4: ["dört"], 5: ["beş"]}
-SIZES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
-ALTS = [0.5, 1, 1.5, 2, 2.5, 3]
+            3.5: ["üç buçuk"], 4: ["dört"], 5: ["beş"], 10: ["on"], 20: ["yirmi"]}
+# Small numbers fit the Webots arena; large ones fit an outdoor drone (ArduCopter SITL),
+# e.g. the professor's kontrol.py example flies 20 m legs at 10 m altitude.
+SMALL_SIZES = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
+BIG_SIZES = [6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50]
+SIZES = SMALL_SIZES + BIG_SIZES
+CIRCLE_SIZES = SMALL_SIZES[:6] + [5, 8, 10, 15, 20]
+ALTS = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]
+UPDOWN = [0.5, 1, 1.5, 2, 3, 5, 10]
+
+
+def goto_xy(r):
+    if r.random() < 0.5:
+        return r.randint(-5, 5), r.randint(-5, 5)
+    return r.randrange(-50, 51, 5), r.randrange(-50, 51, 5)
 
 
 def en_num(v, r):
@@ -66,7 +78,7 @@ def en_step(kind, r):
                       f"do a {L} triangle"])
         return t, f"triangle {fmt(s)}"
     if kind == "circle":
-        s = r.choice(SIZES[:6]); L = en_len(s, r)
+        s = r.choice(CIRCLE_SIZES); L = en_len(s, r)
         t = r.choice([f"fly a circle with radius {L}", f"draw a circle of radius {L}", f"make a {L} radius circle",
                       f"circle with a radius of {L}", f"do a circle, radius {L}"])
         return t, f"circle {fmt(s)}"
@@ -84,7 +96,7 @@ def en_step(kind, r):
                  "right": ["go right", "move right", "fly to the right", "strafe right"]}[kind]
         return f"{r.choice(words)} {L}", f"{kind} {fmt(d)}"
     if kind in ("up", "down"):
-        d = r.choice([0.5, 1, 1.5, 2]); L = en_len(d, r)
+        d = r.choice(UPDOWN); L = en_len(d, r)
         words = {"up": ["go up", "climb", "rise", "fly up", "ascend"],
                  "down": ["go down", "descend", "drop", "fly down"]}[kind]
         return f"{r.choice(words)} {L}", f"{kind} {fmt(d)}"
@@ -95,7 +107,7 @@ def en_step(kind, r):
                       f"hover {n} seconds", f"pause for {n} seconds"])
         return t, f"hover {s}"
     if kind == "goto":
-        x, y = r.randint(-5, 5), r.randint(-5, 5)
+        x, y = goto_xy(r)
         t = r.choice([f"go to x {x} y {y}", f"fly to point {x} {y}", f"go to position {x}, {y}",
                       f"move to {x} {y}"])
         return t, f"goto {x} {y}"
@@ -117,7 +129,7 @@ def tr_step(kind, r):
         s = r.choice(SIZES); L = tr_len(s, r)
         return r.choice([f"{L} üçgen çiz", f"kenarı {L} olan üçgen yap", f"{L} bir üçgen uç"]), f"triangle {fmt(s)}"
     if kind == "circle":
-        s = r.choice(SIZES[:6]); L = tr_len(s, r)
+        s = r.choice(CIRCLE_SIZES); L = tr_len(s, r)
         return r.choice([f"yarıçapı {L} olan bir daire çiz", f"{L} yarıçaplı daire çiz",
                          f"{L} yarıçaplı bir çember uç"]), f"circle {fmt(s)}"
     if kind == "rect":
@@ -132,7 +144,7 @@ def tr_step(kind, r):
         w = r.choice(words)
         return (f"{L} {w}" if r.random() < 0.7 else f"{w} {L}"), f"{kind} {fmt(d)}"
     if kind in ("up", "down"):
-        d = r.choice([0.5, 1, 1.5, 2]); L = tr_len(d, r)
+        d = r.choice(UPDOWN); L = tr_len(d, r)
         w = r.choice({"up": ["yüksel", "yukarı çık"], "down": ["alçal", "aşağı in"]}[kind])
         return f"{L} {w}", f"{kind} {fmt(d)}"
     if kind == "hover":
@@ -140,7 +152,7 @@ def tr_step(kind, r):
         n = tr_num(s, r) if s <= 5 else str(s)
         return r.choice([f"{n} saniye bekle", f"{n} saniye havada dur", f"{n} saniye askıda kal"]), f"hover {s}"
     if kind == "goto":
-        x, y = r.randint(-5, 5), r.randint(-5, 5)
+        x, y = goto_xy(r)
         return r.choice([f"x {x} y {y} noktasına git", f"{x} {y} konumuna uç"]), f"goto {x} {y}"
     if kind == "land":
         return r.choice(["in", "iniş yap", "yere in", "güvenli iniş yap"]), "land"

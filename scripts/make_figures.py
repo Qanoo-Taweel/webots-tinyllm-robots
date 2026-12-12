@@ -18,11 +18,11 @@ os.makedirs("report", exist_ok=True)
 # 1. pipeline
 fig, ax = plt.subplots(figsize=(10, 2.6))
 ax.set_xlim(0, 10); ax.set_ylim(0, 2.6); ax.axis("off")
-boxes = [("Sentence", '"fly a 2 m square\nat 1.5 m,\nthen land"', BL),
+boxes = [("Sentence", '"fly a 20 m square\nat 10 m,\nthen land"', BL),
          ("Tiny LM", "stories260K\nshape, 230K\nparameters", OR),
-         ("Command text", "takeoff 1.5;\nsquare 2;land", BL),
+         ("Command text", "takeoff 10;\nsquare 20;land", BL),
          ("Validator", "grammar and\nlimits ->\nJSON plan", BL),
-         ("Robot", "waypoints\n+ PID\n(Webots)", BL)]
+         ("Robot", "kontrol.py\ngoto() calls\n(ArduCopter SITL)", BL)]
 for i, (t, s, c) in enumerate(boxes):
     x = 0.15 + i * 2
     ax.add_patch(FancyBboxPatch((x, 0.45), 1.6, 1.6, boxstyle="round,pad=0.02,rounding_size=0.12",

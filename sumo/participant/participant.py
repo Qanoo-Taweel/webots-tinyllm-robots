@@ -58,7 +58,9 @@ class TinyLMWrestler(Robot):
         self.camera = self._device("CameraTop")
         self.imu = self._device("inertial unit")
         self.gps = self._device("gps")
-        for d in (self.camera, self.imu, self.gps):
+        # The competition NAO has no inertial unit, only an accelerometer: use it for fall detection.
+        self.acc = self._device("accelerometer")
+        for d in (self.camera, self.imu, self.gps, self.acc):
             if d is not None:
                 d.enable(4 * self.dt)
         self.motions = self._load_motions()
@@ -72,10 +74,8 @@ class TinyLMWrestler(Robot):
         self.explore_flip = False
 
     def _device(self, name):
-        try:
-            return self.getDevice(name)
-        except Exception:  # missing device
-            return None
+        names = [d.getName() for d in (self.getDeviceByIndex(i) for i in range(self.getNumberOfDevices()))]
+        return self.getDevice(name) if name in names else None  # no warning for devices this NAO lacks
 
     def _load_motions(self):
         dirs = find_motion_dirs()
@@ -112,10 +112,17 @@ class TinyLMWrestler(Robot):
         return opp, dist
 
     def _fallen(self):
-        if self.imu is None:
-            return False, 0.0
-        roll, pitch, _ = self.imu.getRollPitchYaw()
-        return (abs(roll) > 1.0 or abs(pitch) > 1.0), pitch
+        """(fallen?, sign): sign > 0 = fell on the front, < 0 = on the back or side."""
+        if self.imu is not None:
+            roll, pitch, _ = self.imu.getRollPitchYaw()
+            return (abs(roll) > 1.0 or abs(pitch) > 1.0), pitch
+        if self.acc is not None:  # same thresholds as the competition's own fall_detection.py
+            ax, ay, _ = self.acc.getValues()
+            if ax < -7:
+                return True, 1.0
+            if ax > 7 or abs(ay) > 7:
+                return True, -1.0
+        return False, 0.0
 
     def _edge(self):
         if self.gps is None:

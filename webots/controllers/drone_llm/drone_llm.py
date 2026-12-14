@@ -3,7 +3,7 @@
 Where the command comes from (first one found wins):
   1. the robot's `customData` field in the world file (edit it in the scene tree)
   2. the file  webots/command.txt
-Flight log: webots/flight_log.csv (planned and flown positions) -> plot with scripts/plot_flight.py
+Flight log: webots/flight_log.csv (planned and flown positions) -> plot with webots/plot_flight.py
 
 The low-level stabilisation (roll / pitch / yaw / altitude) follows the
 structure of the official Webots `mavic2pro_patrol` Python sample. The tiny LM

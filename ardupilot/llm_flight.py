@@ -160,32 +160,59 @@ def wait_for_altitude(k, alt, timeout=30):
             return
 
 
+class FlightError(RuntimeError):
+    """A step failed in the air. The drone was told to land where it is (failsafe)."""
+
+
+def failsafe_land(k, reason):
+    """Something went wrong after take-off: land where we are, never leave the drone flying blind."""
+    print(f"[failsafe] {reason} -> landing where the drone is now.")
+    try:
+        k.land()
+        return True
+    except Exception as e:  # noqa: BLE001  (landing can fail too, e.g. the link is gone)
+        print(f"[failsafe] landing command failed as well ({e}). Take over in MAVProxy: mode LAND or RTL.")
+        return False
+
+
 def fly(k, steps, log, land_at_end=True):
-    """Runs the steps with kontrol.py. Positions are shifted to where the drone is now."""
+    """Runs the steps with kontrol.py. Positions are shifted to where the drone is now.
+
+    Failure handling: no position from the drone -> stop before arming. Arming refused ->
+    stop, nothing flew. Any error or Ctrl+C after arming -> failsafe landing, then FlightError.
+    """
     n0, e0 = (round(v, 2) for v in current_position(k))
     t_start = time.time()
     k.set_mode("GUIDED")
     k.arm()
-    for i, s in enumerate(steps, 1):
-        log.step = i
-        if s[0] == "takeoff":
-            log.target = (round(n0, 2), round(e0, 2), s[1])
-            k.takeoff(s[1])
-            wait_for_altitude(k, 0.9 * s[1])
-        elif s[0] == "goto":
-            log.target = (round(n0 + s[1], 2), round(e0 + s[2], 2), s[3])
-            k.goto(north=n0 + s[1], east=e0 + s[2], altitude=s[3])
-        elif s[0] == "hover":
-            end = time.time() + s[1]
-            while time.time() < end:
-                k.vehicle.recv_match(type="LOCAL_POSITION_NED", blocking=True, timeout=1)
-        elif s[0] == "land":
-            log.target = (log.target[0], log.target[1], 0.0)
-            k.land()
-            return time.time() - t_start
-        elif s[0] == "stay":
-            print("The sentence said not to land: the drone keeps hovering in GUIDED mode.")
-            return time.time() - t_start
+    try:
+        for i, s in enumerate(steps, 1):
+            log.step = i
+            if s[0] == "takeoff":
+                log.target = (round(n0, 2), round(e0, 2), s[1])
+                k.takeoff(s[1])
+                wait_for_altitude(k, 0.9 * s[1])
+            elif s[0] == "goto":
+                log.target = (round(n0 + s[1], 2), round(e0 + s[2], 2), s[3])
+                k.goto(north=n0 + s[1], east=e0 + s[2], altitude=s[3])
+            elif s[0] == "hover":
+                end = time.time() + s[1]
+                while time.time() < end:
+                    k.vehicle.recv_match(type="LOCAL_POSITION_NED", blocking=True, timeout=1)
+            elif s[0] == "land":
+                log.target = (log.target[0], log.target[1], 0.0)
+                k.land()
+                return time.time() - t_start
+            elif s[0] == "stay":
+                print("The sentence said not to land: the drone keeps hovering in GUIDED mode.")
+                return time.time() - t_start
+    except KeyboardInterrupt:
+        failsafe_land(k, "stopped by the user (Ctrl+C)")
+        raise FlightError("stopped by the user, failsafe landing") from None
+    except Exception as e:  # noqa: BLE001
+        log.target = (log.target[0], log.target[1], 0.0)
+        landed = failsafe_land(k, f"step {log.step} failed: {e}")
+        raise FlightError(f"step {log.step} failed ({e}); failsafe landing {'done' if landed else 'FAILED'}") from e
     if land_at_end:
         print("The sentence did not say 'land': landing for safety (use --stay to keep hovering).")
         log.target = (log.target[0], log.target[1], 0.0)
@@ -224,6 +251,9 @@ def main():
     log = FlightLog(k.vehicle, a.log)
     try:
         seconds = fly(k, steps, log, land_at_end=not a.stay)
+    except FlightError as e:
+        print(f"[error] {e}. Path so far saved to {a.log}.")
+        sys.exit(1)
     finally:
         log.close()
     print(f"[done] flight finished in {seconds:.0f} s, path saved to {a.log} "

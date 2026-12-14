@@ -1,0 +1,14 @@
+{
+ "simulator": "Webots R2023b, headless (xvfb), official cyberbotics/wrestling world, referee and example opponent",
+ "how": "scripts/run_sumo_match.sh <wrestling-repo> \"<coach sentence>\"",
+ "our_robot": "red (participant), tiny LM policy from sumo/participant",
+ "opponent": "the repository's example opponent.py (plays the HandWave motion, does not attack)",
+ "games": [
+  {"coach": "attack hard and push him out", "style": "aggressive", "result": "Blue is KO. Red wins!", "winner": "us"},
+  {"coach": "be careful and do not fall", "style": "defensive", "result": "Blue is KO. Red wins!", "winner": "us"},
+  {"coach": "cover the whole ring", "style": "explore", "result": "Blue is KO. Red wins!", "winner": "us"},
+  {"coach": "dengeli oyna", "style": "balanced", "result": "Blue is KO. Red wins!", "winner": "us"}
+ ],
+ "control_game": {"note": "both robots only wave (no tiny LM)", "result": "Red is KO. Blue wins!"},
+ "honest_note": "The example opponent does not fight back and the control game shows a waving NAO can fall by itself, so these wins show the controller runs end to end in the real competition world (vision, fall detection with the accelerometer, get-up, LM decisions), not that it beats strong opponents."
+}

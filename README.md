@@ -1,49 +1,164 @@
 # Tiny LM robot pilots
 
 **Qunoo A K Taweel (23291712) · Zeynep Arican (24290319)**
-Software engineering for AI
 
-A **230K-parameter language model** (the same Llama shape as Karpathy's *stories260K*) turns a sentence
-into robot commands, in English or Turkish:
+[![tests](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml/badge.svg)](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml)
 
-| Robot | Sentence | Tiny LM output |
+A **230K-parameter language model** (the Llama shape of Karpathy's *stories260K*) turns a spoken-style sentence,
+in English or Turkish, into a short robot plan. The plan flies a drone in the course **ArduCopter SITL** simulator
+and drives a NAO robot in the webots.cloud **humanoid wrestling (sumo)** competition.
+
+![Demo: the tiny LM plans a 20 m square, the course kontrol.py flies it in ArduCopter SITL](docs/img/demo_flight.gif)
+
+*`python ardupilot/llm_flight.py "fly a 20 meter square at 10 meters then land"`: the tiny LM writes the plan
+(grey, dashed), ArduCopter SITL flies it (blue).*
+
+| | Link |
+|---|---|
+| Report (PDF) | [`report/report.pdf`](report/report.pdf) |
+| Website with a live in-browser demo of the model | <https://qanoo-taweel.github.io/webots-tinyllm-robots/> (or open [`docs/index.html`](docs/index.html)) |
+| SITL flight results | [`eval/sitl_results.json`](eval/sitl_results.json), flown paths in [`eval/sitl/`](eval/sitl/) |
+| Accuracy results | [`eval/results.json`](eval/results.json) |
+
+---
+
+## Contents
+
+1. [The task](#1-the-task)
+2. [How the language model is used](#2-how-the-language-model-is-used)
+3. [Results](#3-results)
+4. [Safety and failure handling](#4-safety-and-failure-handling)
+5. [Quick start (no simulator)](#5-quick-start-no-simulator)
+6. [Fly the drone in the course simulator](#6-fly-the-drone-in-the-course-simulator-ardupilot-sitl)
+7. [Run the sumo robot](#7-run-the-sumo-robot-webotscloud-wrestling)
+8. [Train and test it yourself](#8-train-and-test-it-yourself)
+9. [Project structure](#9-project-structure)
+10. [Limitations and honest notes](#10-limitations-and-honest-notes)
+11. [Türkçe özet](#11-türkçe-özet)
+
+---
+
+## 1. The task
+
+1. **Drone:** make a drone follow a path using a language model, in the course simulator
+   (ArduPilot **ArduCopter SITL + MAVProxy**, package [`ardu-sim`](https://github.com/savastakan/ardu-sim)),
+   driven from Python with the course starter code `kontrol.py`.
+2. **Sumo:** propose a controller for the webots.cloud
+   [Humanoid Robot Wrestling](https://github.com/cyberbotics/wrestling) competition (two NAO robots in a ring).
+
+One of the small models from the course list had to be used. We chose **stories260K** (llama2.c), so the whole
+system has to work with a model small enough for a microcontroller.
+
+## 2. How the language model is used
+
+The model only **plans**. Normal control code does the moving.
+
+![Pipeline: sentence → tiny LM → command text → validator → robot](report/pipeline.png)
+
+```
+"10 metre yükseklikte 20 metre kare çiz sonra in"
+        │
+        ▼  tiny LM (character level, 30 ms on a laptop CPU)
+"takeoff 10;square 20;land"
+        │
+        ▼  validator (grammar + safety limits)  ── fails? → regex rules → "hover 3;land"
+JSON plan → waypoints
+        │
+        ▼  course kontrol.py: set_mode("GUIDED"), arm(), takeoff(10), goto(...), land()
+ArduCopter SITL autopilot flies the path
+```
+
+The same model does three jobs. A one-letter prefix tells it which:
+
+| Job | Input | Model output |
 |---|---|---|
-| Drone (ArduCopter SITL, course `kontrol.py`) | `fly a 20 meter square at 10 meters then land` | `takeoff 10;square 20;land` |
-| Drone | `10 metre yükseklikte 20 metre kare çiz sonra in` | `takeoff 10;square 20;land` |
-| Sumo coach (NAO wrestling, Webots) | `attack hard and push him out` | `aggressive` |
-| Sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
+| `d:` drone command | `fly a 20 meter square at 10 meters then land` | `takeoff 10;square 20;land` |
+| `d:` drone command (Turkish) | `10 metre ileri git ama inme` | `forward 10;stay` |
+| `d:` impossible command | `iskeleye inince fotoğraf çek` | `reject` |
+| `c:` sumo coach | `attack hard and push him out` | `aggressive` |
+| `s:` sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
 
-The model only **plans**. Normal control code does the moving: for the drone that is the course starter code
-`kontrol.py` (`set_mode`, `arm`, `takeoff`, `goto`, `land`) and the ArduPilot autopilot; for the NAO it is motion files.
-A validator checks every plan; if it is wrong we fall back to regex rules, then to "hover and land".
+**Why a small command language and not JSON?** Short outputs are much easier for a tiny model to learn.
+The model writes `square 20`; Python turns it into JSON and checks it ([`tinyllm/dsl.py`](tinyllm/dsl.py)).
 
-- Website with a live in-browser demo: <https://qanoo-taweel.github.io/webots-tinyllm-robots/> (or open [`docs/index.html`](docs/index.html) in a browser)
-- Report: [`report/report.pdf`](report/report.pdf)
-- Flights in ArduCopter SITL: [`eval/sitl_results.json`](eval/sitl_results.json), paths in [`eval/sitl/`](eval/sitl/)
+| Model | |
+|---|---|
+| Architecture | Llama (RoPE, SwiGLU, RMSNorm, grouped-query attention), exactly the stories260K shape |
+| Size | 5 layers, d = 64, 8 heads, 4 KV heads, **230,784 parameters** |
+| Vocabulary | 55 characters (English + Turkish letters, digits, `;`, `>`) |
+| File size | 915 KB float32, **225 KB int8** |
+| Training data | 80,000 synthetic examples from templates (drone 75 %, 35 % of them Turkish; coach 10 %; sumo 15 %) |
+| Training | about 43 min on a 4-core CPU, then a 10 min fine-tune for `stay` / `reject` |
+| Runtime | pure NumPy (drone, Webots) and JavaScript (website), no PyTorch needed; matches PyTorch to 1e-6 |
+| Original checkpoint | `python -m tinyllm.train --init stories260K.pt` fine-tunes Karpathy's checkpoint instead |
 
-## Quick start (no simulator, no training)
+## 3. Results
 
-The trained weights are already in `weights/`.
+**Drone in ArduCopter SITL: 10 of 10 flights succeeded** (3 of them in Turkish). Mean distance from the
+planned path 0.14 m, worst 0.85 m (at corners, because `kontrol.goto` counts a point as reached within 1 m).
+
+| Sentence | Tiny LM plan | Path error mean / max |
+|---|---|---:|
+| fly a 20 meter square at 10 meters then land | `takeoff 10;square 20;land` | 0.15 / 0.81 m |
+| take off to 10 meters, go forward 20 meters, then right 20 meters and land | `takeoff 10;forward 20;right 20;land` | 0.13 / 0.79 m |
+| draw a triangle with side 25 meters at 8 meters height and then land | `takeoff 8;triangle 25;land` | 0.13 / 0.84 m |
+| fly a circle with radius 10 m at 12 meters then land | `takeoff 12;circle 10;land` | 0.22 / 0.85 m |
+| fly a 30 by 10 rectangle at 15 m and land | `takeoff 15;rect 30 10;land` | 0.14 / 0.83 m |
+| 10 metre yükseklikte 20 metre kare çiz sonra in | `takeoff 10;square 20;land` | 0.14 / 0.82 m |
+| 15 metre yüksekliğe kalk, 30 metre ileri git ve sonra iniş yap | `takeoff 15;forward 30;land` | 0.09 / 0.82 m |
+| kenarı 15 metre olan üçgen yap ardından yere in | `triangle 15;land` | 0.13 / 0.82 m |
+| go to x 20 y -20 at 10 meters, hover for 3 seconds then land | `takeoff 10;goto 20 -20;hover 3;land` | 0.11 / 0.82 m |
+| take off to 5 meters, fly a 10 meter square twice, then land | `takeoff 5;square 10 x2;land` | 0.21 / 0.84 m |
+
+![Six SITL flights, top view: planned (dashed) and flown (solid)](docs/img/sitl_paths.png)
+
+**Plan accuracy: tiny LM vs. hand-written regex rules** (exact = the whole plan is right).
+The handwritten sets were written by us, with phrasings the training templates never produced, so they are the honest test.
+
+| Test set | Commands | Tiny LM | Regex rules |
+|---|---:|---:|---:|
+| synthetic English (unseen seed) | 293 | **100 %** | 24 % |
+| synthetic Turkish (unseen seed) | 207 | **100 %** | 1 % |
+| handwritten, not in training | 37 | **97 %** | 38 % |
+| handwritten outdoor (5 to 50 m, ArduPilot scale) | 25 | **100 %** | 40 % |
+| handwritten safety (`in` / `inme`, refusals) | 20 | **100 %** | 10 % |
+| sumo states (all 576) | 576 | **100 %** agreement with the rule teacher | |
+| sumo coach sentences | 13 | 69 % | |
+
+Speed: 30 ms median per drone command, 31 ms per sumo decision (Python/NumPy, laptop CPU).
+
+## 4. Safety and failure handling
+
+| Situation | What happens | Checked in |
+|---|---|---|
+| `sonra in` / `then land` | plan ends with `land` | `tests/test_core.py::test_turkish_suffix_negation` |
+| `sonra inme` / `but do not land` (one letter different!) | plan ends with `stay`, the drone keeps hovering | same test, SITL flight `eval/sitl/inme.csv` |
+| Command the drone cannot or must not do (`fotoğraf çek`, `follow the red car`, `ankaraya uç`) | model answers `reject`, the drone does not take off | `test_model_on_safety_sentences` |
+| Plan breaks a limit (`fly a 500 meter square`, `200 metre yüksekliğe kalk`) | refused by the validator; never "repaired" by the regex rules | `test_limits_are_refused` |
+| Model writes text that is not a valid plan | regex rules are tried, then the safe default `hover 3;land` | `tinyllm/runtime.py` (`CommandParser.drone`) |
+| Sumo model writes an unknown action | the rule teacher's action is used | `CommandParser.sumo` |
+
+Limits: altitude 0.3 to 30 m; shapes, moves and go-to points up to 50 m (inside the 150 m SITL geofence);
+hover up to 30 s; repeats 1 to 5.
+
+## 5. Quick start (no simulator)
+
+The trained weights are already in [`weights/`](weights/). Only NumPy is needed.
 
 ```bash
 pip install numpy
 python -m tinyllm.cli "fly a 20 m circle at 10 m then land"
-python ardupilot/llm_flight.py --dry-run "10 metre yükseklikte 20 metre kare çiz"   # shows the kontrol.py calls
+python ardupilot/llm_flight.py --dry-run "10 metre yükseklikte 20 metre kare çiz sonra in"   # shows the kontrol.py calls
 python -m tinyllm.cli --coach "dikkatli ol"
 ```
 
-**Safe ranges.** Altitude 0.3 to 30 m; shapes, moves and go-to points up to 50 m; hover up to 30 s; repeats 1 to 5.
-`sonra in` / `then land` ends with a landing, `sonra inme` / `but do not land` keeps the drone hovering (`stay`),
-and anything the drone cannot or must not do (`fotoğraf çek`, `fly a 500 meter square`) is refused (`reject`): it does not take off.
+## 6. Fly the drone in the course simulator (ArduPilot SITL)
 
-## Fly the drone in the course simulator (ArduCopter SITL, Windows)
-
-We use the course simulator package [`ardu-sim`](https://github.com/savastakan/ardu-sim) unchanged.
+We use the course simulator package [`ardu-sim`](https://github.com/savastakan/ardu-sim) unchanged (Windows).
 
 1. In the `ardu-sim` folder run `Kur.bat` once (installs Python, MAVProxy and ArduCopter SITL into that folder).
 2. Download this repository (**Code → Download ZIP**) and unzip it, for example to your Desktop.
-3. Start the simulator: `Simulasyonu Baslat.bat` (or the "SITL + MAVProxy Başlat" shortcut). Wait about 30 seconds,
-   until the vehicle has a GPS position.
+3. Start the simulator: `Simulasyonu Baslat.bat`. Wait about 30 seconds, until the vehicle has a GPS position.
 4. Open `Betik Konsolu.bat` and type (once): `python -m pip install numpy matplotlib`
 5. Fly a sentence (tip: type `python `, then drag `llm_flight.py` into the window):
 
@@ -52,70 +167,108 @@ We use the course simulator package [`ardu-sim`](https://github.com/savastakan/a
    ```
 
    The script prints the tiny LM's plan and the `kontrol.py` calls, then flies them on `udpin:127.0.0.1:14560`.
-   Watch it on the MAVProxy map, or in 3D with `FlightGear Goruntusu.bat` (FlightGear installed separately).
-6. Plot planned vs flown path: `python C:\...\ardupilot\plot_flight.py flight_log.csv` → `flight_plot.png`.
-7. Optional, the full test (10 sentences, about 15 minutes): `python C:\...\ardupilot\evaluate_sitl.py`.
+   Watch it on the MAVProxy map, or in 3D with `FlightGear Goruntusu.bat`.
+6. Plot planned vs flown path: `python ...\ardupilot\plot_flight.py flight_log.csv` → `flight_plot.png`.
+7. Optional, the full test (10 sentences, about 15 minutes): `python ...\ardupilot\evaluate_sitl.py`.
 
-Only one script can use port 14560 at a time, so close `kontrol.py` or other scripts first.
+Only one script can use port 14560 at a time, so close other scripts first.
 On Linux or macOS, build ArduCopter SITL from <https://github.com/ArduPilot/ardupilot> and start it with the same
-command line as `Simulasyonu Baslat.bat` (`arducopter -w --model + --speedup 1 --defaults copter.parm -I0 --serial1 udpclient:127.0.0.1:14560`,
+command line as `Simulasyonu Baslat.bat`
+(`arducopter -w --model + --speedup 1 --defaults copter.parm -I0 --serial1 udpclient:127.0.0.1:14560`,
 then `mavproxy.py --master tcp:127.0.0.1:5760 --out 127.0.0.1:14550`).
 
 | File | What it does |
 |---|---|
-| `ardupilot/kontrol.py` | course starter code, unchanged (connects on import; `set_mode`, `arm`, `takeoff`, `goto`, `land`) |
+| `ardupilot/kontrol.py` | course starter code, unchanged (`set_mode`, `arm`, `takeoff`, `goto`, `land`) |
 | `ardupilot/llm_flight.py` | sentence → tiny LM → plan → `kontrol.py` calls; logs the flown path to CSV |
 | `ardupilot/evaluate_sitl.py` | flies `eval/sitl_commands.tsv` and scores every flight |
 | `ardupilot/plot_flight.py` | planned vs flown path and path error |
 
-## Run the sumo robot
+An earlier version of the drone part for Webots (Mavic 2 Pro) is kept in [`webots/`](webots/).
 
-See [`sumo/README.md`](sumo/README.md). In short: fork <https://github.com/cyberbotics/wrestling>,
-run `scripts/package_sumo.sh`, copy `sumo/participant/*` into `controllers/participant/` of the fork, push.
+## 7. Run the sumo robot (webots.cloud wrestling)
 
-## How to submit to the webots.cloud competition
+Every time a NAO motion ends, the robot describes its situation as text (opponent position and size in the
+camera, fallen or not, near the ring edge, match time). The tiny LM picks one of 8 actions (`get_up`, `push`,
+`advance`, `turn_left`, ...), and each action plays a NAO motion file. A coach sentence sets the style.
+Details and our competition proposal are in [`sumo/README.md`](sumo/README.md) and the report.
 
-We follow the official steps of the Humanoid Robot Wrestling competition (<https://github.com/cyberbotics/wrestling>):
+To enter the competition, following the official steps of <https://github.com/cyberbotics/wrestling>:
 
-1. On <https://github.com/cyberbotics/wrestling> click **Use this template** → create your own repo.
-   If the repo is private, add the organizer account named in the template README as a collaborator.
-2. In **this** repo run `scripts/package_sumo.sh` (copies the tiny LM and weights into `sumo/participant/`).
-3. Copy everything in `sumo/participant/` into `controllers/participant/` of your new repo
-   (only that folder is evaluated).
+1. On the wrestling repository click **Use this template** to create your own repository.
+2. In **this** repository run `scripts/package_sumo.sh` (copies the tiny LM and weights into `sumo/participant/`).
+3. Copy everything in `sumo/participant/` into `controllers/participant/` of your new repository.
 4. Replace the template's `participant.json` with ours (`sumo/participant.json`) and set your name and country.
 5. If numpy is missing, add the line in `sumo/Dockerfile.snippet` to `controllers/Dockerfile`.
-6. Commit and push to `main`. GitHub Actions checks the entry and plays a game. Results and logs are in the Actions tab,
-   and the organizer opens an issue if something fails. You can also run the "Trigger Test Game" workflow.
+6. Commit and push to `main`. GitHub Actions checks the entry and plays a game; results are in the Actions tab.
 
-## Train and test it yourself
+## 8. Train and test it yourself
 
 ```bash
 pip install -r requirements.txt
-python -m tinyllm.train        # ~40 min on a 4-core CPU, writes weights/tinyllm.pt
-python -m tinyllm.export       # NumPy + website weights
-python -m tinyllm.evaluate     # accuracy vs regex rules, latency, size
-python scripts/make_figures.py # report figures
-python scripts/build_report.py # report.md / .docx / .pdf (needs pandoc and LibreOffice)
+python -m pytest tests          # 47 tests: command language, safety, trained model (about 3 s, NumPy only)
+python -m tinyllm.train         # about 40 min on a 4-core CPU, writes weights/tinyllm.pt
+python -m tinyllm.export        # NumPy + website weights
+python -m tinyllm.evaluate      # accuracy vs regex rules, latency, size → eval/results.json
+python scripts/make_figures.py  # report figures
+python scripts/build_report.py  # report.md / .docx / .pdf (needs pandoc and LibreOffice)
 ```
 
-Fine-tune the **original stories260K checkpoint** instead of training from scratch
-(download `stories260K.pt` and `tok512.model` from <https://huggingface.co/karpathy/tinyllamas/tree/main/stories260K>):
+To fine-tune the **original stories260K checkpoint** instead of training from scratch, download `stories260K.pt`
+and `tok512.model` from <https://huggingface.co/karpathy/tinyllamas/tree/main/stories260K>, then:
 
 ```bash
 pip install sentencepiece
 python -m tinyllm.train --init stories260K.pt --tokenizer tok512.model --out weights_sp
 ```
 
-## Folder map
+## 9. Project structure
 
 ```
-tinyllm/      the model: data generator, training, NumPy runtime, command language, evaluation
-weights/      trained weights (PyTorch, NumPy, int8)
-ardupilot/    drone in ArduCopter SITL with the course kontrol.py (main drone part)
-webots/       earlier drone version for Webots (Mavic 2 Pro world + controller)
-sumo/         wrestling participant controller
-docs/         project website (GitHub Pages ready)
-eval/         handwritten test sets, results.json, SITL flight logs and sitl_results.json
-report/       report (md, pdf) and figures
-scripts/      plots and packaging
+tinyllm/
+  model.py        Llama model in PyTorch (llama2.c parameter names)
+  data.py         synthetic training data: drone (EN/TR), coach, sumo states + rule teacher
+  tokenizer.py    character tokenizer
+  train.py        training / fine-tuning
+  export.py       weights for NumPy, int8 and the website
+  runtime.py      NumPy inference + CommandParser (LM → validator → fallbacks)
+  dsl.py          command language, safety limits, waypoints, regex baseline
+  evaluate.py     accuracy, latency and size → eval/results.json
+  cli.py          try a sentence from the command line
+ardupilot/        drone in ArduCopter SITL with the course kontrol.py (main drone part)
+sumo/             wrestling participant controller and competition files
+webots/           earlier drone version for Webots (Mavic 2 Pro world + controller)
+weights/          trained model (PyTorch, NumPy, int8) and training log
+eval/             handwritten test sets, results.json, SITL flight logs and sitl_results.json
+tests/            unit tests (pytest)
+report/           report (Markdown source, PDF, DOCX) and figures
+docs/             project website (GitHub Pages) and demo images
+scripts/          figures, report build, sumo packaging
 ```
+
+## 10. Limitations and honest notes
+
+- The SITL tests used ArduCopter 4.6.3 built on Linux; the course package uses the Windows build.
+  The command line, parameters and starter code are the same.
+- `kontrol.goto` stops 1 m before each point, so shapes smaller than about 3 m are rough.
+- Training data comes from templates, so unusual phrasings can still fail. Example from the handwritten set:
+  "go up two meters then come back down two meters" gave `up 2;back 2` instead of `up 2;down 2`.
+- Known bug found while checking the README: a Turkish square command **without** an ending and with a height of 10 m or more
+  (`10 metre yükseklikte 20 metre kare çiz`) is refused (`reject`). With an ending (`... sonra in`), with other shapes,
+  or in English it works. This came from the refusal fine-tune (it learned "large number + yükseklik" from
+  `200 metre yüksekliğe kalk`). The fix is more such examples in the fine-tune data.
+- After the safety fine-tune the coach sentences dropped from 85 % to 69 % (13 sentences). The sumo state policy stayed at 100 %.
+- The sumo policy was learned from a rule teacher, not from real games yet, and its vision is a simple colour-blob detector.
+- The sumo controller has not been scored in an official competition game yet.
+- Next steps: more paraphrases (Tatoeba / OPUS-MT), voice commands with Moonshine Micro, and running the int8 model
+  on a simulated microcontroller (Wokwi).
+
+## 11. Türkçe özet
+
+230 bin parametreli küçük bir dil modeli (stories260K ile aynı Llama yapısı), Türkçe veya İngilizce bir cümleyi
+kısa bir robot planına çevirir: `10 metre yükseklikte 20 metre kare çiz sonra in` → `takeoff 10;square 20;land`.
+Plan önce bir doğrulayıcıdan geçer, sonra dersin `kontrol.py` dosyasıyla ArduCopter SITL'de uçurulur.
+SITL'de 10 uçuşun 10'u başarılı oldu (ortalama yol hatası 0,14 m). Model `in` ile `inme` farkını ayırt eder
+(`inme` → drone havada kalır) ve yapılamayacak komutları (`fotoğraf çek`, `500 metre kare`) reddeder.
+Aynı model, webots.cloud güreş (sumo) yarışmasında NAO robotunun bir sonraki hareketini de seçer.
+Kurulum ve çalıştırma adımları yukarıdaki 5. ve 6. bölümlerdedir.

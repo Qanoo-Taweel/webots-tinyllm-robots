@@ -47,6 +47,9 @@ button:disabled{opacity:.5;cursor:wait}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .chip{background:var(--bg);color:var(--blue);border:1px solid var(--grid2);font:500 14px Archivo,sans-serif;min-height:36px;padding:0 12px;border-radius:18px}
 .chip:hover{border-color:var(--orange);color:var(--orange);filter:none}
+.chip.safe{color:var(--muted);border-style:dashed}
+.chip.safe b{font-weight:600}
+.verdict{display:block;margin-top:6px;font:600 15px Archivo,sans-serif;color:var(--ink)}
 .fig{position:relative;min-height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .out dt{font-size:13px;color:var(--muted);margin-top:12px}
@@ -249,7 +252,10 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const EX = ["fly a 20 meter square at 10 meters then land", "take off to 10 meters, go forward 20 meters, then right 20 meters and land",
   "10 metre yükseklikte 20 metre kare çiz sonra in", "10 metre yükseklikte 20 metre kare çiz sonra inme", "fly a circle with radius 10 m at 12 meters then land",
   "iskeleye inince fotoğraf çek", "fly a 500 meter square"];
-$("chips").innerHTML = EX.map((e, i) => `<button type="button" class="chip" data-i="${i}">${esc(e)}</button>`).join("");
+const SAFETY_TEST = new Set(["iskeleye inince fotoğraf çek", "fly a 500 meter square"]);  // should be refused
+$("chips").innerHTML = EX.map((e, i) => SAFETY_TEST.has(e)
+  ? `<button type="button" class="chip safe" data-i="${i}" title="Safety test: the correct answer is to refuse"><b>should refuse:</b> ${esc(e)}</button>`
+  : `<button type="button" class="chip" data-i="${i}">${esc(e)}</button>`).join("");
 const lib = window.TinyLMLib;
 let lm = null, wps = [], anim = 0, t0 = 0;
 
@@ -306,7 +312,13 @@ function plan(text) {
   try {
     const acts = lib.parseDSL(raw);
     if (acts[0] && acts[0].type === "reject") {
-      wps = []; $("json").textContent = "Refused: the drone cannot or must not do this, so it does not take off. Numbers must stay in the safe ranges (height 0.3 to 30 m, sizes and moves up to 50 m, see the table below), and actions like photos or deliveries are not supported.";
+      wps = [];
+      // The model only says "reject"; this line tells the visitor which rule it most likely followed.
+      const big = (clean.match(/\d+(?:[.,]\d+)?/g) || []).some((n) => parseFloat(n.replace(",", ".")) > 50);
+      const why = big ? "a number is outside the safe range (height up to 30 m, sizes and moves up to 50 m)."
+        : "the drone can only fly. It has no camera or gripper, so photo, video, delivery or follow commands are refused.";
+      $("dsl").innerHTML = `reject<span class="verdict">✔ Refused on purpose (safety rule): ${why} The drone does not take off.</span>`;
+      $("json").textContent = "No plan: refused before take-off.";
       $("pathinfo").textContent = `Nothing is flown. Model took ${ms.toFixed(0)} ms.`;
     } else {
       wps = lib.toWaypoints(acts);

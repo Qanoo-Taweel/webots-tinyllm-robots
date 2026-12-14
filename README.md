@@ -1,6 +1,7 @@
 # Tiny LM robot pilots
 
 **Qunoo A K Taweel (23291712) · Zeynep Arican (24290319)**
+<sub>Some of the code and writing was done with help from Claude (AI assistant).</sub>
 
 [![tests](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml/badge.svg)](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml)
 
@@ -117,15 +118,20 @@ The handwritten sets were written by us, with phrasings the training templates n
 
 | Test set | Commands | Tiny LM | Regex rules |
 |---|---:|---:|---:|
-| synthetic English (unseen seed) | 293 | **100 %** | 24 % |
-| synthetic Turkish (unseen seed) | 207 | **100 %** | 1 % |
-| handwritten, not in training | 37 | **97 %** | 38 % |
-| handwritten outdoor (5 to 50 m, ArduPilot scale) | 25 | **100 %** | 40 % |
-| handwritten safety (`in` / `inme`, refusals) | 20 | **100 %** | 10 % |
+| synthetic English (unseen seed) | 309 | **100 %** | 25 % |
+| synthetic Turkish (unseen seed) | 191 | **100 %** | 4 % |
+| handwritten, not in training | 39 | **97 %** | 41 % |
+| handwritten outdoor (5 to 50 m, ArduPilot scale) | 29 | **100 %** | 34 % |
+| handwritten safety (`in` / `inme`, refusals) | 44 | **98 %** | 9 % |
 | sumo states (all 576) | 576 | **100 %** agreement with the rule teacher | |
-| sumo coach sentences | 13 | 69 % | |
+| sumo coach sentences | 37 | 81 % | |
 
-Speed: 30 ms median per drone command, 31 ms per sumo decision (Python/NumPy, laptop CPU).
+Speed: 33 ms median per drone command, 32 ms per sumo decision (Python/NumPy, laptop CPU).
+
+**Sumo in real Webots:** 4 games in the official wrestling world (Webots R2023b, its own referee and example
+opponent), one per coach style: **4 wins by knock-out**. The example opponent only waves and does not fight back,
+so this shows the whole controller works in the real competition world (camera, fall detection, get-up, LM
+decisions), not that it beats strong robots. Details: [`eval/sumo_webots_games.json`](eval/sumo_webots_games.json).
 
 ## 4. Safety and failure handling
 
@@ -137,6 +143,12 @@ Speed: 30 ms median per drone command, 31 ms per sumo decision (Python/NumPy, la
 | Plan breaks a limit (`fly a 500 meter square`, `200 metre yüksekliğe kalk`) | refused by the validator; never "repaired" by the regex rules | `test_limits_are_refused` |
 | Model writes text that is not a valid plan | regex rules are tried, then the safe default `hover 3;land` | `tinyllm/runtime.py` (`CommandParser.drone`) |
 | Sumo model writes an unknown action | the rule teacher's action is used | `CommandParser.sumo` |
+| Simulator not running / no position from the drone | stops before arming, nothing flies | `tests/test_flight_failures.py` |
+| Arming refused | stops, no take-off | same file |
+| Waypoint not reached, take-off refused, any error in the air | **failsafe landing** where the drone is, then a clear error | same file |
+| Ctrl+C during the flight | failsafe landing | same file |
+| Even the landing command fails (link lost) | error says so and tells you to take over in MAVProxy | same file |
+| Sumo robot falls (the competition NAO has no inertial unit) | accelerometer detects it, LM answers `get_up` | real Webots games |
 
 Limits: altitude 0.3 to 30 m; shapes, moves and go-to points up to 50 m (inside the 150 m SITL geofence);
 hover up to 30 s; repeats 1 to 5.
@@ -202,11 +214,14 @@ To enter the competition, following the official steps of <https://github.com/cy
 5. If numpy is missing, add the line in `sumo/Dockerfile.snippet` to `controllers/Dockerfile`.
 6. Commit and push to `main`. GitHub Actions checks the entry and plays a game; results are in the Actions tab.
 
+To play a game on your own computer (Webots R2023b, no window needed):
+`scripts/run_sumo_match.sh <path-to-wrestling-repo> "be careful and do not fall"`.
+
 ## 8. Train and test it yourself
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests          # 47 tests: command language, safety, trained model (about 3 s, NumPy only)
+python -m pytest tests          # 81 tests: command language, safety, trained model, flight failures (about 3 s, NumPy only)
 python -m tinyllm.train         # about 40 min on a 4-core CPU, writes weights/tinyllm.pt
 python -m tinyllm.export        # NumPy + website weights
 python -m tinyllm.evaluate      # accuracy vs regex rules, latency, size → eval/results.json
@@ -237,13 +252,13 @@ tinyllm/
   cli.py          try a sentence from the command line
 ardupilot/        drone in ArduCopter SITL with the course kontrol.py (main drone part)
 sumo/             wrestling participant controller and competition files
-webots/           earlier drone version for Webots (Mavic 2 Pro world + controller)
+webots/           earlier drone version for Webots (Mavic 2 Pro world, controller, plot)
 weights/          trained model (PyTorch, NumPy, int8) and training log
 eval/             handwritten test sets, results.json, SITL flight logs and sitl_results.json
-tests/            unit tests (pytest)
+tests/            unit tests and flight failure tests (pytest)
 report/           report (Markdown source, PDF, DOCX) and figures
 docs/             project website (GitHub Pages) and demo images
-scripts/          figures, report build, sumo packaging
+scripts/          figures, report build, sumo packaging, headless sumo game
 ```
 
 ## 10. Limitations and honest notes
@@ -251,15 +266,14 @@ scripts/          figures, report build, sumo packaging
 - The SITL tests used ArduCopter 4.6.3 built on Linux; the course package uses the Windows build.
   The command line, parameters and starter code are the same.
 - `kontrol.goto` stops 1 m before each point, so shapes smaller than about 3 m are rough.
-- Training data comes from templates, so unusual phrasings can still fail. Example from the handwritten set:
-  "go up two meters then come back down two meters" gave `up 2;back 2` instead of `up 2;down 2`.
-- Known bug found while checking the README: a Turkish square command **without** an ending and with a height of 10 m or more
-  (`10 metre yükseklikte 20 metre kare çiz`) is refused (`reject`). With an ending (`... sonra in`), with other shapes,
-  or in English it works. This came from the refusal fine-tune (it learned "large number + yükseklik" from
-  `200 metre yüksekliğe kalk`). The fix is more such examples in the fine-tune data.
-- After the safety fine-tune the coach sentences dropped from 85 % to 69 % (13 sentences). The sumo state policy stayed at 100 %.
+- Training data comes from templates, so unusual phrasings can still fail. Mistakes left on the handwritten sets:
+  "go up two meters then come back down two meters" gives `up 2;back 2` instead of `up 2;down 2`, and
+  "deliver this package to my friend" is not refused. Coach sentences: 7 of 37 wrong (for example "kendini koru").
+- Fixed in the second fine-tune: `10 metre yükseklikte 20 metre kare çiz` (height of 10 m or more, no ending) used to be
+  refused, because the refusal data had "large number + yükseklik". Counter-examples fixed it (0 of 210 such sentences
+  refused now) and the coach score went from 69 % to 81 %. The 10 SITL sentences give the same plans as before.
 - The sumo policy was learned from a rule teacher, not from real games yet, and its vision is a simple colour-blob detector.
-- The sumo controller has not been scored in an official competition game yet.
+  It has only played the example opponent locally, not an official competition game.
 - Next steps: more paraphrases (Tatoeba / OPUS-MT), voice commands with Moonshine Micro, and running the int8 model
   on a simulated microcontroller (Wokwi).
 
@@ -268,7 +282,8 @@ scripts/          figures, report build, sumo packaging
 230 bin parametreli küçük bir dil modeli (stories260K ile aynı Llama yapısı), Türkçe veya İngilizce bir cümleyi
 kısa bir robot planına çevirir: `10 metre yükseklikte 20 metre kare çiz sonra in` → `takeoff 10;square 20;land`.
 Plan önce bir doğrulayıcıdan geçer, sonra dersin `kontrol.py` dosyasıyla ArduCopter SITL'de uçurulur.
-SITL'de 10 uçuşun 10'u başarılı oldu (ortalama yol hatası 0,14 m). Model `in` ile `inme` farkını ayırt eder
+SITL'de 10 uçuşun 10'u başarılı oldu (ortalama yol hatası 0,14 m). Uçuşta bir hata olursa drone olduğu yere iner. Model `in` ile `inme` farkını ayırt eder
 (`inme` → drone havada kalır) ve yapılamayacak komutları (`fotoğraf çek`, `500 metre kare`) reddeder.
-Aynı model, webots.cloud güreş (sumo) yarışmasında NAO robotunun bir sonraki hareketini de seçer.
+Aynı model, webots.cloud güreş (sumo) yarışmasında NAO robotunun bir sonraki hareketini de seçer;
+gerçek Webots'ta örnek rakibe karşı 4 maçın 4'ünü kazandı.
 Kurulum ve çalıştırma adımları yukarıdaki 5. ve 6. bölümlerdedir.

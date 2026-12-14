@@ -173,6 +173,8 @@ NEG_TR = [" ama inme", " sonra inme", " ve inme", " ama iniş yapma", " ve iniş
           " ve havada kal", ", inme", " inmeden havada bekle"]
 NEG_ONLY_EN = ["do not land", "dont land", "stay in the air", "keep hovering, do not land"]
 NEG_ONLY_TR = ["inme", "iniş yapma", "yere inme", "havada kal", "sakın inme"]
+LAND_ONLY_EN = ["land", "land please", "touch down", "come down and land", "land right now"]
+LAND_ONLY_TR = ["in", "iniş yap", "yere in", "şimdi in", "hemen in"]
 
 # commands the drone cannot or must not do -> the model answers "reject"
 REJECT_EN = ["take a photo", "take a picture of the house", "drop the package", "follow that car", "fly to istanbul",
@@ -204,6 +206,22 @@ def reject_example(r, tr):
     return t
 
 
+def height_shape_example(r, tr):
+    """A safe height plus one shape and no ending ("10 metre yükseklikte 20 metre kare çiz").
+
+    Counter-examples for the refusal data: there a large number before "yükseklikte" means
+    reject, so the model must also see many normal heights (up to 30 m) in the same sentence shape.
+    """
+    z = r.choice([z for z in ALTS if z >= 3])
+    kind = r.choice(SHAPE_KINDS)
+    t, d = (tr_step if tr else en_step)(kind, r)
+    if tr:
+        t = f"{tr_len(z, r)} yükseklikte {t}"
+    else:
+        t += r.choice([f" at {en_len(z, r)}", f" at {en_len(z, r)} height", f" at an altitude of {en_len(z, r)}"])
+    return f"D:{t}", f"takeoff {fmt(z)};{d}"
+
+
 def drone_example(r):
     tr = r.random() < 0.35
     k = r.random()
@@ -211,6 +229,10 @@ def drone_example(r):
         return f"D:{reject_example(r, tr)}", "reject"
     if k < 0.10:
         return f"D:{r.choice(NEG_ONLY_TR if tr else NEG_ONLY_EN)}", "stay"
+    if k < 0.11:
+        return f"D:{r.choice(LAND_ONLY_TR if tr else LAND_ONLY_EN)}", "land"
+    if k < 0.14:
+        return height_shape_example(r, tr)
     negate = k < 0.18
     step = tr_step if tr else en_step
     n = r.choices([1, 2, 3], [0.4, 0.4, 0.2])[0]
@@ -259,13 +281,22 @@ def drone_example(r):
 STYLES = {
     "aggressive": ["be aggressive", "attack hard", "push him out", "go for the knockout", "fight hard",
                    "attack the opponent", "push the other robot", "agresif ol", "saldır", "rakibi it",
-                   "sert oyna", "rakibe saldır", "rakibi ringden at"],
+                   "sert oyna", "rakibe saldır", "rakibi ringden at",
+                   "go for him", "attack now", "hit him", "push hard", "be offensive", "take him down",
+                   "tackle him", "attack", "push", "saldırıya geç", "hücuma geç", "rakibi devir", "onu it",
+                   "güçlü saldır", "rakibi yere düşür"],
     "defensive": ["be careful", "stay in the center", "play safe", "do not fall", "defend", "stay safe",
-                  "dikkatli ol", "ortada kal", "güvenli oyna", "düşme", "savunma yap", "merkezde kal"],
+                  "dikkatli ol", "ortada kal", "güvenli oyna", "düşme", "savunma yap", "merkezde kal",
+                  "be safe", "avoid risks", "stay in the middle", "keep your balance", "dont fall", "careful",
+                  "protect your position", "no risks", "riske girme", "dengede kal", "merkezde dur",
+                  "temkinli ol", "kendini savun", "risk alma ve düşme"],
     "explore": ["move around a lot", "cover the whole ring", "explore the ring", "win on coverage",
-                "walk everywhere", "ringi gez", "çok hareket et", "her yeri dolaş", "ringin her yerine git"],
+                "walk everywhere", "ringi gez", "çok hareket et", "her yeri dolaş", "ringin her yerine git",
+                "go everywhere", "move a lot", "explore everything", "cover more area", "walk all around",
+                "keep walking around", "her yere git", "ringi dolaş", "hareketli ol", "dur durak bilme"],
     "balanced": ["play normally", "balanced strategy", "normal mode", "just wrestle", "normal oyna",
-                 "dengeli oyna", "normal mod"],
+                 "dengeli oyna", "normal mod", "regular play", "play standard", "just play", "default strategy",
+                 "be balanced", "olağan oyna", "standart oyna", "sıradan oyna", "normal davran"],
 }
 SHORT = {"aggressive": "agg", "defensive": "def", "explore": "exp", "balanced": "bal"}
 
@@ -273,6 +304,8 @@ SHORT = {"aggressive": "agg", "defensive": "def", "explore": "exp", "balanced": 
 def coach_example(r):
     style = r.choice(list(STYLES))
     t = r.choice(STYLES[style])
+    if r.random() < 0.25:  # two phrases with the same meaning ("be careful and do not fall")
+        t += r.choice([" and ", " ve ", ", "]) + r.choice(STYLES[style])
     if r.random() < 0.3:
         t = r.choice(["please ", "robot, ", "ok ", "now ", "hadi ", "lütfen "]) + t
     if r.random() < 0.2:

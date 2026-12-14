@@ -22,8 +22,17 @@ all 576 possible states (see `eval/results.json`). Next step: record games and r
 4. Add `RUN pip3 install numpy` to `controllers/Dockerfile` if numpy is missing.
 5. Edit `participant.json` (name, country), push to `main`. GitHub Actions plays a test game.
 
+## Tested in real Webots
+`scripts/run_sumo_match.sh <wrestling-repo> "<coach sentence>"` plays one game headless in the official world
+(Webots R2023b, the competition's own referee and example opponent). We played one game per style
+(aggressive, defensive, explore, balanced): 4 wins by knock-out. The example opponent only waves, so this
+shows the controller runs end to end, not that it is strong. Results: `eval/sumo_webots_games.json`.
+
+The first test showed the competition NAO has **no inertial unit**, so fall detection did nothing.
+It now uses the accelerometer (same thresholds as the competition's `fall_detection.py`), and the robot gets up.
+
 ## Known limits
 - Opponent detection is a simple colour-blob heuristic from the top camera.
-- Edge detection needs a GPS; without it the robot always thinks it is safe.
+- Edge detection needs a GPS, and the competition NAO has none, so the robot always thinks it is safe.
 - `RING_RADIUS` must be checked in the competition world.
-- Not yet tested in the official competition runner.
+- Not yet scored in the official competition runner (GitHub Actions on webots.cloud), only locally.

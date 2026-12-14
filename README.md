@@ -1,7 +1,6 @@
 # Tiny LM robot pilots
 
 **Qunoo A K Taweel (23291712) · Zeynep Arican (24290319)**
-<sub>Some of the code and writing was done with help from Claude (AI assistant).</sub>
 
 [![tests](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml/badge.svg)](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml)
 

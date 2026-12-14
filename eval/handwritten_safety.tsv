@@ -18,3 +18,27 @@ fly a 500 meter square	reject
 follow the red car	reject
 ankaraya uç	reject
 hover for 5 seconds then land	hover 5;land
+25 metre kare çiz ve in	square 25;land
+25 metre kare çiz ama inme	square 25;stay
+15 metre sağa git sonra in	right 15;land
+15 metre sağa git sonra inme	right 15;stay
+yarıçapı 10 metre olan daire çiz ve inme	circle 10;stay
+draw a 10 meter triangle and then land	triangle 10;land
+draw a 10 meter triangle and do not land	triangle 10;stay
+fly forward 30 meters and keep hovering	forward 30;stay
+go left 5 meters and stay in the air	left 5;stay
+inmeden havada dur	stay
+land now	land
+take a video of the river	reject
+drop the box on the roof	reject
+fly to izmir	reject
+deliver this package to my friend	reject
+kırmızı arabayı takip et	reject
+kutuyu aşağı at	reject
+köprünün fotoğrafını çek	reject
+fly a circle with radius 300 meters	reject
+250 metre ileri git	reject
+take off to 90 meters	reject
+70 metre yüksekliğe kalk	reject
+20 metre kare çiz sonra fotoğraf çek	reject
+fly a 20 m square then take a picture	reject

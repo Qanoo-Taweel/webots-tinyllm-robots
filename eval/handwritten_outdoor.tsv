@@ -23,3 +23,7 @@ yarıçapı 15 metre olan bir daire çiz sonra iniş yap	circle 15;land
 30 metre sağa git, 30 metre geri git ve in	right 30;back 30;land
 on metre yükseklikte kenarı 12 metre olan üçgen yap	takeoff 10;triangle 12
 lütfen 40 metre kare çiz sonra in	square 40;land
+10 metre yükseklikte 20 metre kare çiz	takeoff 10;square 20
+12 metre yükseklikte 15 metre kare çiz	takeoff 12;square 15
+20 metre yükseklikte 30 metre kare çiz	takeoff 20;square 30
+15 metre yükseklikte kenarı 10 metre olan bir kare yap	takeoff 15;square 10

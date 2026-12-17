@@ -13,8 +13,10 @@ is read once at the start and turned into a style by the same tiny LM.
 How to use: copy this folder into controllers/participant/ of your fork of
 https://github.com/cyberbotics/wrestling (see sumo/README.md).
 """
+import json
 import math
 import os
+import random
 import sys
 
 import numpy as np
@@ -25,10 +27,12 @@ for p in (HERE, os.path.join(HERE, "..", "..")):  # packaged copy first, then th
     if os.path.isdir(os.path.join(p, "tinyllm")):
         sys.path.insert(0, p)
         break
+from tinyllm.data import SUMO_ACTIONS  # noqa: E402
 from tinyllm.runtime import CommandParser  # noqa: E402
 
-RING_RADIUS = 1.0      # metres; used only if the robot has a GPS. Check it in the competition world.
-EDGE_MARGIN = 0.25     # "edge=near" when closer than this to the ring edge
+RING_HALF = 0.96       # metres: the ring is a 1.92 m square (WrestlingRing.proto), used only with a GPS
+EDGE_MARGIN = 0.25     # "edge=near" when closer than this to the ring edge (GPS case)
+EDGE_FRACTION = 0.18   # bottom-camera case: share of border/parquet pixels in the lower half of the image
 STYLE_SHORT = {"aggressive": "agg", "defensive": "def", "explore": "exp", "balanced": "bal"}
 
 MOTION_CANDIDATES = {
@@ -44,6 +48,16 @@ MOTION_CANDIDATES = {
 }
 
 
+def edge_fraction(rgb):
+    """Share of pixels in the lower half of a bottom-camera RGB image that are NOT ring surface:
+    the red border band or the brown parquet outside the ring."""
+    im = rgb[rgb.shape[0] // 2:].astype(np.int16)
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    band = (r > 150) & (g < 130) & (b < 100)
+    parquet = (r + g + b < 420) & (r > g + 10) & (g > b) & ~band
+    return float((band | parquet).mean())
+
+
 def find_motion_dirs():
     dirs = [os.path.join(HERE, "motions"), os.path.join(HERE, "..", "motions")]
     home = os.environ.get("WEBOTS_HOME", "/usr/local/webots")
@@ -56,17 +70,23 @@ class TinyLMWrestler(Robot):
         super().__init__()
         self.dt = int(self.getBasicTimeStep())
         self.camera = self._device("CameraTop")
+        self.camera_bottom = self._device("CameraBottom")  # looks at the floor in front of the feet
         self.imu = self._device("inertial unit")
         self.gps = self._device("gps")
         # The competition NAO has no inertial unit, only an accelerometer: use it for fall detection.
         self.acc = self._device("accelerometer")
-        for d in (self.camera, self.imu, self.gps, self.acc):
+        for d in (self.camera, self.camera_bottom, self.imu, self.gps, self.acc):
             if d is not None:
                 d.enable(4 * self.dt)
         self.motions = self._load_motions()
         self.current = None
-        packaged = os.path.join(HERE, "weights")
+        packaged = os.environ.get("TINYLM_WEIGHTS") or os.path.join(HERE, "weights")
         self.lm = CommandParser(packaged) if os.path.isdir(packaged) else CommandParser()
+        # Local experiments only (scripts/run_sumo_league.py): decision log and exploration rate.
+        self.log = open(os.environ["TINYLM_LOG"], "a") if os.environ.get("TINYLM_LOG") else None
+        self.epsilon = float(os.environ.get("TINYLM_EPSILON", "0"))
+        self.dump = os.environ.get("TINYLM_DUMP")
+        self.try_actions = json.loads(os.environ.get("TINYLM_TRY", "{}"))  # {"opp|dist|me|edge": [actions]}
         coach_file = os.path.join(HERE, "coach.txt")
         sentence = open(coach_file, encoding="utf-8").read().strip() if os.path.exists(coach_file) else "be aggressive"
         self.style = self.lm.coach(sentence)
@@ -125,10 +145,22 @@ class TinyLMWrestler(Robot):
         return False, 0.0
 
     def _edge(self):
-        if self.gps is None:
+        """"near" when the ring border is right in front of the feet.
+
+        The competition NAO has no GPS, so we look at the floor with the bottom camera: the ring is
+        cream, its border is a red band and outside it is brown parquet. If more than EDGE_FRACTION
+        of the lower half of the image is band or parquet, the edge is less than about 0.45 m ahead
+        (one Forwards50 motion walks about 0.45 m).
+        (Calibrated on real Webots images; see eval/sumo_edge_calibration.json.)
+        """
+        if os.environ.get("TINYLM_EDGE") == "off":  # old behaviour, only for comparison games
             return "safe"
-        x, y, _ = self.gps.getValues()
-        return "near" if math.hypot(x, y) > RING_RADIUS - EDGE_MARGIN else "safe"
+        if self.gps is not None:
+            x, y, _ = self.gps.getValues()
+            return "near" if max(abs(x), abs(y)) > RING_HALF - EDGE_MARGIN else "safe"
+        if self.camera_bottom is None:
+            return "safe"
+        return "near" if edge_fraction(self._image(self.camera_bottom)) > EDGE_FRACTION else "safe"
 
     def state(self):
         opp, dist = self._opponent()
@@ -160,17 +192,36 @@ class TinyLMWrestler(Robot):
         else:
             self.play(action)
 
+    def _image(self, cam):
+        w, h = cam.getWidth(), cam.getHeight()
+        return np.frombuffer(cam.getImage(), np.uint8).reshape(h, w, 4)[:, :, 2::-1]  # BGRA -> RGB
+
     def run(self):
         last = None
+        next_dump = 0.0
         while self.step(self.dt) != -1:
             if self.getTime() < 1.0:
                 continue
+            if self.dump and self.getTime() >= next_dump:  # calibration images (local experiments only)
+                next_dump = self.getTime() + 2.0
+                for name, cam in (("top", self.camera), ("bottom", self.camera_bottom)):
+                    if cam is not None:
+                        np.save(os.path.join(self.dump, f"{name}_{self.getTime():06.1f}.npy"), self._image(cam))
             if self.current is None or self.current.isOver():
                 s = self.state()
-                action = self.lm.sumo(s)
+                action, source = self.lm.sumo(s), "lm"
+                key = "|".join(s[k] for k in ("opp", "dist", "me", "edge"))
+                if key in self.try_actions and random.random() < 0.6:  # targeted test of a few candidates
+                    action, source = random.choice(self.try_actions[key]), "explore"
+                elif self.epsilon and s["me"] == "up" and random.random() < self.epsilon:
+                    action, source = random.choice([a for a in SUMO_ACTIONS if a != "get_up"]), "explore"
                 if action != last:
                     print(f"[tiny LM] t={self.getTime():5.1f}s {s} -> {action}")
                     last = action
+                if self.log:
+                    self.log.write(json.dumps({"t": round(self.getTime(), 2), "state": s, "action": action,
+                                               "source": source}) + "\n")
+                    self.log.flush()
                 self.act(action)
 
 

@@ -52,11 +52,21 @@ def main():
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--out", default="weights")
     ap.add_argument("--seed", type=int, default=1337)
+    ap.add_argument("--mix", default="0.75,0.1,0.15,0", help="share of drone, coach, sumo, maze examples")
+    ap.add_argument("--sumo-labels", default=None, help="JSON {state: action} learned from games (sumo_learn.py)")
+    ap.add_argument("--maze-extra", default=None, help="JSONL of maze states from the LM's own runs (maze_dagger.py)")
+    ap.add_argument("--what", default="", help="one line for train_log.json: what this run changed")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     os.makedirs(a.out, exist_ok=True)
 
-    pairs = make_dataset(a.n, seed=a.seed)
+    if a.sumo_labels:
+        from . import data
+        data.SUMO_LABELS = json.load(open(a.sumo_labels))["labels"]
+    if a.maze_extra:
+        from . import maze
+        maze.EXTRA = [(d["prompt"], d["answer"]) for d in map(json.loads, open(a.maze_extra))]
+    pairs = make_dataset(a.n, seed=a.seed, mix=tuple(float(v) for v in a.mix.split(",")))
     if a.resume:  # same character vocabulary, so the old weights can keep learning
         ck = torch.load(a.resume, map_location="cpu")
         tok = CharTokenizer(json.load(open(os.path.join(os.path.dirname(a.resume), "tokenizer.json"), encoding="utf-8"))["chars"])
@@ -93,9 +103,16 @@ def main():
     torch.save({"model": model.state_dict(), "model_args": model.args.__dict__}, f"{a.out}/tinyllm.pt")
     with open(f"{a.out}/tokenizer.json", "w", encoding="utf-8") as f:
         json.dump(tok.to_json(), f, ensure_ascii=False)
-    with open(f"{a.out}/train_log.json", "w") as f:
-        json.dump({"params": model.n_params(), "steps": a.steps, "resumed_from": a.resume, "batch": a.bs, "examples": len(pairs),
-                   "seconds": round(time.time() - t0), "log": log}, f)
+    run = {"what": a.what, "params": model.n_params(), "steps": a.steps, "lr": a.lr, "batch": a.bs,
+           "examples": len(pairs), "mix": a.mix, "sumo_labels": a.sumo_labels, "maze_extra": a.maze_extra, "resumed_from": a.resume,
+           "seconds": round(time.time() - t0), "log": log}
+    log_path = f"{a.out}/train_log.json"
+    if a.resume and os.path.exists(log_path):  # keep the history of earlier runs
+        history = json.load(open(log_path))
+        history.setdefault("later_runs", []).append(run)
+        run = history
+    with open(log_path, "w") as f:
+        json.dump(run, f)
     print("saved to", a.out)
 
 

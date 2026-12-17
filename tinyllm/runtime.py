@@ -17,6 +17,7 @@ import numpy as np
 from .dsl import REJECT, LimitError, PlanError, parse_dsl, regex_baseline
 from .tokenizer import BOS, EOS, load_tokenizer
 from .data import SUMO_ACTIONS, STYLES, sumo_state_str, sumo_teacher
+from .maze import maze_prompt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_WEIGHTS = os.path.join(HERE, "..", "weights")
@@ -134,6 +135,13 @@ class CommandParser:
     def coach(self, text):
         raw = self.lm.complete(f"c:{self._clean(text)}>", max_new=12).strip()
         return raw if raw in STYLES else "balanced"
+
+    def maze(self, obs):
+        """obs: tinyllm.maze.observation(...) -> one of north/east/south/west (or the raw text if odd;
+        the caller's safety check refuses anything that is not an open direction)."""
+        t0 = time.perf_counter()
+        raw = self.lm.complete(f"m:{maze_prompt(obs)}>", max_new=8).strip()
+        return raw, round((time.perf_counter() - t0) * 1000, 1)
 
     def sumo(self, state):
         """state: dict with keys sty, opp, dist, me, edge, t (see tinyllm.data.SUMO_FIELDS)."""

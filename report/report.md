@@ -12,8 +12,6 @@ The task is to use a language model from the course list as the **main brain** o
 
 We had to use one of the small models from the course list (stories260K, BabyLM, OPUS-MT, Moonshine Micro, and others). All of them are built for very small hardware, so our goal was a **language model small enough for a microcontroller that still makes the robot's decisions**.
 
-**Changes after the professor's review.** The first version only translated a sentence into a flight plan, the sumo model copied a rule table, the edge check needed a GPS the robot does not have, and the robot had only played a passive opponent. This version adds a maze task where the LM chooses every move (section 5), bottom-camera edge detection, games against the six official opponents, and learning from those games (section 6).
-
 # 2. Idea
 
 One tiny model, four jobs. The model decides; normal control code does the moving.

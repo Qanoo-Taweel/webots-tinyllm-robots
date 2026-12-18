@@ -1,0 +1,15 @@
+{"t": 1.0, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 7.98, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 14.95, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 21.91, "state": {"sty": "agg", "opp": "right", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_right", "source": "lm"}
+{"t": 24.26, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 26.97, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 29.63, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 32.24, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 34.93, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 37.68, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 40.44, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 43.14, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 45.9, "state": {"sty": "agg", "opp": "left", "dist": "mid", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 50.95, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_right", "source": "lm"}
+{"t": 53.25, "state": {"sty": "agg", "opp": "center", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}

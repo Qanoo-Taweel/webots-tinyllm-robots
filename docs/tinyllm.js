@@ -110,6 +110,17 @@
       x = this.rmsnorm(x, "norm.weight");
       return this.matvec("tok_embeddings.weight", x);
     }
+    probs(prompt) {  // probabilities of the first answer character (maze: sample a direction)
+      const ids = [BOS, ...this.encode(prompt)];
+      const cache = Array.from({ length: this.L }, () => ({ k: [], v: [] }));
+      let logits;
+      ids.forEach((t, p) => (logits = this.step(t, p, cache)));
+      let mx = -Infinity; for (const v of logits) if (v > mx) mx = v;
+      const out = {}; let sum = 0;
+      logits.forEach((v, i) => { const e = Math.exp(v - mx); sum += e; const ch = this.decode([i]); if (ch) out[ch] = (out[ch] || 0) + e; });
+      for (const k in out) out[k] /= sum;
+      return out;
+    }
     complete(prompt, maxNew = 120) {
       const ids = [BOS, ...this.encode(prompt)];
       const cache = Array.from({ length: this.L }, () => ({ k: [], v: [] }));

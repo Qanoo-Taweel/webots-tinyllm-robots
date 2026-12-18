@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 <section class="band paper" id="maze">
  <div class="wrap">
   <h2 id="mtitle">In a maze the tiny LM chooses every move</h2>
-  <p>The drone does not know the walls. In every cell it only knows what its four range sensors see, how often it has already been in each neighbouring cell, and where the exit is (like a GPS waypoint). That becomes one sentence, and the tiny LM answers <code>north</code>, <code>east</code>, <code>south</code> or <code>west</code>. The only rule outside the model is a safety check that refuses a move into a wall. Below, the model runs live in your browser on a random maze it has never seen.</p>
+  <p>The drone does not know the walls. In every cell it only knows what its four range sensors see, how often it has already been in each neighbouring cell, and where the exit is (like a GPS waypoint). That becomes one sentence, and the tiny LM answers <code>north</code>, <code>east</code>, <code>south</code> or <code>west</code>. The only rule outside the model is a safety check that refuses a move into a wall. If the drone meets exactly the same situation again, the direction is drawn from the LM's own probabilities instead of always its top answer, so it does not circle forever. Below, the model runs live in your browser on a random maze it has never seen.</p>
   <div class="sumo">
    <div class="panel">
     <form id="mf"><button id="mnew" type="button" disabled>New random maze</button><button id="mrun" type="button" disabled>Let the tiny LM fly it</button></form>
@@ -417,7 +417,7 @@ function makeMaze(w, h, r) {
     if (!opts.length) { stack.pop(); continue; }
     const n = opts[Math.floor(r() * opts.length)]; pass.add(key(c, n)); seen.add(n + ""); stack.push(n);
   }
-  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) for (const d of ["north", "east"]) { const n = [x + DELTA[d][0], y + DELTA[d][1]]; if (n[0] < w && n[1] < h && r() < 0.08) pass.add(key([x, y], n)); }
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) for (const d of ["north", "east"]) { const n = [x + DELTA[d][0], y + DELTA[d][1]]; if (n[0] < w && n[1] < h && r() < 0.1) pass.add(key([x, y], n)); }
   const cells = []; for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) cells.push([x, y]);
   const start = cells[Math.floor(r() * cells.length)];
   const far = cells.filter((c) => Math.abs(c[0] - start[0]) + Math.abs(c[1] - start[1]) >= Math.floor((w + h) / 2));
@@ -425,7 +425,7 @@ function makeMaze(w, h, r) {
   return { w, h, pass, start, goal, open: (c, d) => { const n = [c[0] + DELTA[d][0], c[1] + DELTA[d][1]]; return n[0] >= 0 && n[1] >= 0 && n[0] < w && n[1] < h && pass.has(key(c, n)); } };
 }
 function mazePrompt(obs) {
-  const word = (v) => v === null ? "wall" : v === 0 ? "open" : v === 1 ? "visited" : "visited twice";
+  const word = (v) => v === null ? "wall" : v === 0 ? "open" : v === 1 ? "visited" : `visited ${Math.min(v, 9)} times`;
   const parts = []; if (obs.dy) parts.push(`${Math.abs(obs.dy)} ${obs.dy > 0 ? "north" : "south"}`); if (obs.dx) parts.push(`${Math.abs(obs.dx)} ${obs.dx > 0 ? "east" : "west"}`);
   return DIRS.map((d) => `${d} ${word(obs[d])}`).join(", ") + ". " + (parts.length ? "goal " + parts.join(" ") : "goal here");
 }
@@ -452,31 +452,38 @@ function drawMaze() {
 function newMaze() {
   clearTimeout(mtimer); const r = rng(Math.floor(Math.random() * 1e9));
   mz = makeMaze(5 + Math.floor(r() * 3), 5 + Math.floor(r() * 3), r); mrun = null;
-  $("mprompt").textContent = "…"; $("manswer").textContent = "…"; $("minfo").textContent = `${mz.w} x ${mz.h} cells. Green: start, orange: exit.`; drawMaze();
+  $("mprompt").textContent = "…"; $("manswer").textContent = "…"; $("minfo").textContent = `${mz.w} x ${mz.h} cells. Light blue: start, orange: exit.`; drawMaze();
 }
 function mazeStep() {
   const c = mrun.cell, obs = { dx: mz.goal[0] - c[0], dy: mz.goal[1] - c[1] };
   for (const d of DIRS) obs[d] = mz.open(c, d) ? (mrun.visits[[c[0] + DELTA[d][0], c[1] + DELTA[d][1]]] || 0) : null;
-  const prompt = mazePrompt(obs), t = performance.now(), ans = lm.complete(`m:${prompt}>`, 8).trim(), ms = performance.now() - t;
+  const prompt = mazePrompt(obs), t = performance.now();
+  let ans = lm.complete(`m:${prompt}>`, 8).trim();
+  if (mrun.seen.has(prompt)) {  // same situation again: draw from the LM's own probabilities (as LMPilot in tinyllm/maze.py)
+    const p = lm.probs(`m:${prompt}>`), w = DIRS.map((d) => p[d[0]] || 0), tot = w.reduce((a, b) => a + b, 0) || 1;
+    let u = Math.random() * tot; ans = DIRS.find((d, i) => (u -= w[i]) < 0) || ans; mrun.sampled++;
+  }
+  mrun.seen.add(prompt);
+  const ms = performance.now() - t;
   let d = ans; const safe = DIRS.includes(ans) && obs[ans] !== null;
   if (!safe) { mrun.refused++; d = DIRS.filter((x) => obs[x] !== null).sort((a, b) => obs[a] - obs[b])[0]; }
   mrun.cell = [c[0] + DELTA[d][0], c[1] + DELTA[d][1]]; mrun.visits[mrun.cell] = (mrun.visits[mrun.cell] || 0) + 1; mrun.path.push(mrun.cell);
   $("mprompt").textContent = prompt; $("manswer").textContent = safe ? ans : `${ans} → refused, ${d}`;
   const done = mrun.cell[0] === mz.goal[0] && mrun.cell[1] === mz.goal[1], over = mrun.path.length > 4 * mz.w * mz.h;
-  $("minfo").textContent = `Move ${mrun.path.length - 1}, ${ms.toFixed(0)} ms per decision, refused by the safety check: ${mrun.refused}.` + (done ? " Exit reached, landing." : over ? " Move budget used up: the drone lands where it is." : "");
+  $("minfo").textContent = `Move ${mrun.path.length - 1}, ${ms.toFixed(0)} ms per decision, refused by the safety check: ${mrun.refused}, sampled in a repeated situation: ${mrun.sampled}.` + (done ? " Exit reached, landing." : over ? " Move budget used up: the drone lands where it is." : "");
   drawMaze();
   if (!done && !over) mtimer = setTimeout(mazeStep, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350);
   else $("mrun").disabled = false;
 }
 $("mnew").addEventListener("click", newMaze);
-$("mrun").addEventListener("click", () => { if (!lm) return; clearTimeout(mtimer); mrun = { cell: mz.start, path: [mz.start], visits: { [mz.start]: 1 }, refused: 0 }; $("mrun").disabled = true; mazeStep(); });
+$("mrun").addEventListener("click", () => { if (!lm) return; clearTimeout(mtimer); mrun = { cell: mz.start, path: [mz.start], visits: { [mz.start]: 1 }, refused: 0, sampled: 0, seen: new Set() }; $("mrun").disabled = true; mazeStep(); });
 newMaze();
 const M = window.TINYLLM_MAZE;
 if (M) {
   const lmr = M.offline.brains.lm;
   $("mtitle").textContent = `In a maze the tiny LM chooses every move: ${lmr.reached_exit} of ${lmr.mazes} unseen mazes solved`;
   $("mtiles").innerHTML = M.tiles.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
-  const NAME = { lm: "Tiny LM (ours)", greedy: "Hand-written rule: least visited, then towards the exit", wall: "Right-hand wall follower", random: "Random open way" };
+  const NAME = { lm: "Tiny LM (ours)", lm_greedy_only: "Tiny LM, always its top answer (no sampling)", greedy: "Hand-written rule: least visited, then towards the exit", wall: "Right-hand wall follower", random: "Random open way" };
   $("mtable").tBodies[0].innerHTML = Object.entries(M.offline.brains).map(([k, v]) => `<tr><td>${esc(NAME[k] || k)}</td><td class="n">${v.reached_exit} / ${v.mazes}</td><td class="n">${v.moves_vs_shortest_mean ?? "–"}</td><td class="n">${v.shortest_path_found}</td></tr>`).join("");
   if (M.sitl_figure) $("mfig").hidden = false;
 }

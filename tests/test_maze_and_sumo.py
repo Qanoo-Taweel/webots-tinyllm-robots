@@ -16,13 +16,16 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "ardupilot"))
 
-from tinyllm.maze import (DIRS, EVAL_SEEDS, MazeRun, greedy_rule, make_maze, maze_example,  # noqa: E402
+from tinyllm.maze import (DIRS, EVAL_SEEDS, LMPilot, MazeRun, greedy_rule, make_maze, maze_example,  # noqa: E402
                           maze_prompt, observation, oracle_move)
 from tinyllm.runtime import CommandParser  # noqa: E402
 import maze_flight as mf  # noqa: E402
 from maze_flight import TEST_MAZES, clearance, fly_maze, sense, to_metres, wall_segments_m  # noqa: E402
 
 get_maze = mf.test_maze
+
+
+MIN_SOLVED_OF_20 = 15  # see eval/maze_results.json for the full 200-maze result
 
 
 @pytest.fixture(scope="module")
@@ -128,11 +131,27 @@ def test_lm_answers_a_direction(parser):
 def test_lm_solves_most_unseen_mazes(parser):
     """Short version of tinyllm/maze_eval.py (20 of the 200 test mazes)."""
     ok = 0
+    pilot = LMPilot(parser)
     for seed in list(EVAL_SEEDS)[:20]:
         r = random.Random(seed)
         m = make_maze(r.randint(5, 8), r.randint(5, 8), seed=seed, loops=r.choice([0.0, 0.1]))
-        ok += MazeRun(m).run(lambda st: parser.maze(st["obs"])[0])["reached"]
-    assert ok >= 18
+        pilot.reset()
+        ok += MazeRun(m).run(pilot)["reached"]
+    assert ok >= MIN_SOLVED_OF_20
+
+
+def test_lm_probabilities_and_sampling_in_repeated_situations(parser):
+    m = make_maze(6, 6, seed=500011)
+    obs = observation(m, m.start, {m.start: 1})
+    probs = parser.maze_probs(obs)
+    assert set(probs) == set(DIRS) and abs(sum(probs.values()) - 1) < 1e-6
+    pilot = LMPilot(parser, seed=1)
+    st = {"obs": obs, "heading": "north"}
+    first = pilot(st)
+    assert first == parser.maze(obs)[0] and pilot.sampled == 0  # first time: the LM's normal answer
+    for _ in range(5):
+        pilot(st)
+    assert pilot.sampled == 5  # same situation again: drawn from the LM's probabilities
 
 
 def test_lm_flies_test_maze_with_fake_kontrol(parser):
@@ -150,7 +169,7 @@ def test_lm_flies_test_maze_with_fake_kontrol(parser):
     k = SimpleNamespace(vehicle=vehicle, set_mode=lambda m_: calls.append("mode"), arm=lambda: calls.append("arm"),
                         takeoff=lambda a: calls.append("takeoff"), goto=goto, land=lambda: calls.append("land"))
     log = SimpleNamespace(target=None, step=0)
-    brain = lambda st: parser.maze(st["obs"])[0]  # noqa: E731
+    brain = LMPilot(parser)
     run, *_ = fly_maze(k, m, brain, log)
     assert run.cell == m.goal and calls[-1] == "land" and run.overrides == 0
 

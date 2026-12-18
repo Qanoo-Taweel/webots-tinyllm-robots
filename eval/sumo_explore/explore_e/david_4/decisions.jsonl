@@ -1,0 +1,14 @@
+{"t": 1.0, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 7.83, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 14.75, "state": {"sty": "agg", "opp": "center", "dist": "far", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 19.62, "state": {"sty": "agg", "opp": "center", "dist": "far", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 24.51, "state": {"sty": "agg", "opp": "left", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_left", "source": "lm"}
+{"t": 27.45, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 34.37, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "explore"}
+{"t": 37.03, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "lm"}
+{"t": 39.7, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "explore"}
+{"t": 42.4, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 49.23, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "search", "source": "explore"}
+{"t": 53.8, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "lm"}
+{"t": 56.45, "state": {"sty": "agg", "opp": "right", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "lm"}
+{"t": 59.95, "state": {"sty": "agg", "opp": "right", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "lm"}

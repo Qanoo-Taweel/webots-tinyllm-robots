@@ -1,0 +1,14 @@
+{
+ "opponent": "fatima",
+ "game": 1,
+ "result": "Red is KO. Blue wins!",
+ "winner": "opponent",
+ "ko": true,
+ "coverage": null,
+ "game_seconds": 104.7,
+ "wall_seconds": 217,
+ "coach": "attack hard and push him out",
+ "epsilon": 0.5,
+ "edge": "camera",
+ "weights": "/tmp/w_v1"
+}

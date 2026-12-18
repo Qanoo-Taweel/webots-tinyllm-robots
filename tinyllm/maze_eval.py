@@ -4,7 +4,9 @@
     python -m tinyllm.maze_eval --weights DIR  # another checkpoint
 
 Brains compared (all get exactly the same information in every cell):
-  lm      the tiny LM (one sentence in, one direction out), with the wall-safety check
+  lm      the tiny LM (one sentence in, one direction out), with the wall-safety check; in a situation
+          it has already met in the same run it samples from its own probabilities (LMPilot)
+  lm_greedy_only  the tiny LM with greedy decoding only
   greedy  hand-written rule: least visited open way, ties towards the exit
   wall    right-hand wall follower
   random  random open way
@@ -17,7 +19,7 @@ import random
 import statistics as st
 import time
 
-from .maze import DIRS, EVAL_SEEDS, TRAIN_SEEDS, MazeRun, greedy_rule, make_maze, maze_prompt, wall_follower
+from .maze import DIRS, EVAL_SEEDS, TRAIN_SEEDS, LMPilot, MazeRun, greedy_rule, make_maze, maze_prompt, wall_follower
 
 
 def eval_mazes():
@@ -63,24 +65,31 @@ def main():
     brains["random"] = lambda s: rnd.choice([d for d in DIRS if s["obs"][d] is not None])
     times, cache = [], {}
 
-    def lm(s):  # greedy decoding is deterministic, so the same sentence always gets the same answer
+    def lm_greedy(s):  # greedy decoding only: the same sentence always gets the same answer
         key = maze_prompt(s["obs"])
         if key not in cache:
             cache[key], ms = parser.maze(s["obs"])
             times.append(ms)
         return cache[key]
-    brains["lm"] = lm
+    pilot = LMPilot(parser, seed=0)
+    brains["lm_greedy_only"] = lm_greedy
+    brains["lm"] = pilot
 
     report = {"test_mazes": "200 random mazes, 5-8 x 5-8 cells, seeds 500000-500199 (training seeds 0-99999)",
               "test_mazes_seen_in_training_sample": overlap, "brains": {}}
     per_maze = []
     for name, brain in brains.items():
         t0 = time.time()
-        res = [MazeRun(m).run(brain) for m in mazes]
+        res = []
+        for m in mazes:
+            if hasattr(brain, "reset"):
+                brain.reset()
+            res.append(MazeRun(m).run(brain))
         report["brains"][name] = summarize(res) | {"seconds": round(time.time() - t0, 1)}
         per_maze.append((name, res))
         print(name, report["brains"][name], flush=True)
-    report["brains"]["lm"]["ms_per_decision_mean"] = round(st.mean(times), 1)
+    report["brains"]["lm_greedy_only"]["ms_per_decision_mean"] = round(st.mean(times), 1)
+    report["brains"]["lm"]["sampled_in_repeated_situations"] = pilot.sampled
     lm_res = dict(per_maze)["lm"]
     gr_res = dict(per_maze)["greedy"]
     report["lm_vs_greedy"] = {

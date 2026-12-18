@@ -11,7 +11,8 @@ apart. In every cell the script
   2. "measures" the four directions with simulated range sensors (a ray from that position to the
      nearest wall; open if the wall is further than 0.75 cell),
   3. writes one sentence for the tiny LM, e.g. "north open, east wall, south visited, west wall. goal 2 north 3 west",
-  4. the tiny LM answers north / east / south / west,
+  4. the tiny LM answers north / east / south / west (if the drone is in exactly the same situation
+     again, the direction is drawn from the LM's own probabilities, so it cannot circle forever),
   5. safety check (the only rule outside the LM): a move into a wall, or an answer that is not a
      direction, is refused and replaced by the least visited open way. Refusals are counted.
   6. the course's kontrol.goto() flies to the centre of the next cell.
@@ -96,22 +97,17 @@ def clearance(walls, pos):
 
 
 # --------------------------------------------------------------------------- brains
-def make_brain(name, parser=None):
+def make_brain(name, parser=None, seed=0):
     if name == "lm":
+        from tinyllm.maze import LMPilot
         from tinyllm.runtime import CommandParser
-        parser = parser or CommandParser()
-        timing = []
-
-        def lm(state):
-            answer, ms = parser.maze(state["obs"])
-            timing.append(ms)
-            return answer
-        lm.timing = timing
-        return lm
+        return LMPilot(parser or CommandParser(), seed=seed)
     return {"greedy": greedy_rule, "wall": wall_follower}[name]
 
 
 def dry_run(maze, brain):
+    if hasattr(brain, "reset"):
+        brain.reset()
     run = MazeRun(maze)
     res = run.run(brain)
     print(maze.ascii(run.path))
@@ -128,6 +124,8 @@ def fly_maze(k, maze, brain, log, budget=None):
     from llm_flight import FlightError, current_position, failsafe_land, wait_for_altitude
     walls = wall_segments_m(maze)
     run = MazeRun(maze, max_steps=budget)
+    if hasattr(brain, "reset"):
+        brain.reset()
     n0, e0 = current_position(k)
     t0 = time.time()
     k.set_mode("GUIDED")
@@ -207,6 +205,7 @@ def main():
                   "flight_seconds": None if seconds is None else round(seconds, 1),
                   "min_wall_clearance_m": round(path_clearance(log.path, walls, n0, e0), 2) if run else None,
                   "lm_ms_mean": round(sum(brain.timing) / len(brain.timing), 1) if getattr(brain, "timing", None) else None,
+                  "lm_sampled_in_repeated_situations": getattr(brain, "sampled", None),
                   "path": None if run is None else run.path,
                   "decisions": None if run is None else [
                       {k2: v for k2, v in d.items() if k2 != "cell"} | {"cell": list(d["cell"])} for d in run.decisions]}
@@ -216,6 +215,7 @@ def main():
               f"clearance {result['min_wall_clearance_m']} m, {result['flight_seconds']} s")
         if hasattr(brain, "timing"):
             brain.timing.clear()
+            brain.sampled = 0
         time.sleep(3)
 
 

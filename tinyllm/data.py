@@ -363,6 +363,9 @@ def all_sumo_states():
 
 
 def sumo_example(r):
+    if SUMO_LABELS and r.random() < 0.3:  # the few states learned from games: show them more often
+        key = r.choice(sorted(SUMO_LABELS))
+        return f"S:{key}", SUMO_LABELS[key]
     s = {k: r.choice(v) for k, v in SUMO_FIELDS.items()}
     return f"S:{sumo_state_str(s)}", sumo_label(s)
 

@@ -1,0 +1,17 @@
+{
+ "opponent": "fatima",
+ "game": 3,
+ "result": "Red wins coverage: 2.100176442794019 > 1.2907440972354862",
+ "winner": "us",
+ "ko": false,
+ "coverage": [
+  2.100176442794019,
+  1.2907440972354862
+ ],
+ "game_seconds": 180.0,
+ "wall_seconds": 262,
+ "coach": "attack hard and push him out",
+ "epsilon": 0.0,
+ "edge": "camera",
+ "weights": "/tmp/w_v1"
+}

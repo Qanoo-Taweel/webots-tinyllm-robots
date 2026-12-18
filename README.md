@@ -29,7 +29,6 @@ The same model also turns a spoken-style sentence (English or Turkish) into a fl
 
 ## Contents
 
-0. [What changed after the professor's review](#0-what-changed-after-the-professors-review)
 1. [The task](#1-the-task)
 2. [How the language model is used](#2-how-the-language-model-is-used)
 3. [Drone: finding the way out of a maze](#3-drone-finding-the-way-out-of-a-maze)
@@ -43,17 +42,6 @@ The same model also turns a spoken-style sentence (English or Turkish) into a fl
 11. [Türkçe özet](#11-türkçe-özet)
 
 ---
-
-## 0. What changed after the professor's review
-
-| Feedback | What we did | Result |
-|---|---|---|
-| The drone has no path finding; the LM only translates a sentence | New **maze task**: the LM chooses every move from what the sensors see (`tinyllm/maze.py`, `ardupilot/maze_flight.py`) | 168 / 200 unseen mazes solved; 3 test mazes flown in SITL, the exit was reached in every flight |
-| The sumo model only copies the 576-state rule table | Played **174 real Webots games** and learned from the referee's results which moves work (`tinyllm/sumo_learn.py`) | In 1 situation (6 of the 576 states) the LM now does something the table never said (`push` instead of `turn_right`) |
-| No GPS, so the edge check always says "safe" | **Bottom-camera edge detection**: the ring border is a red band and outside is brown parquet | Calibrated on real Webots images; with it 6/6 wins, without it 5/6 (lost by walking out) |
-| 4/4 wins only against a passive opponent | Game runner for the **six official opponents** Alice, Bob, Charlie, David, Eve, Fatima (`scripts/run_sumo_league.py`) | 17 of 18 games won (Alice 3/3, Bob 3/3, Charlie 3/3, David 3/3, Eve 3/3, Fatima 2/3) |
-| Ring edge: what happens? | Edge seen → state says `edge=near` → the LM answers `back_to_center` (unless it is pushing the opponent out) | Tested with real camera frames (`tests/test_maze_and_sumo.py`) |
-| Robot falls in the middle of a step | Fall detected for 0.5 s → the step is stopped and the LM is asked again (it answers `get_up`); side falls roll onto the back first | Fixes the losses where the knock-out clock ran while a walking motion was still playing |
 
 ## 1. The task
 

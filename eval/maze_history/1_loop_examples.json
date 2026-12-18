@@ -1,0 +1,52 @@
+{
+ "test_mazes": "200 random mazes, 5-8 x 5-8 cells, seeds 500000-500199 (training seeds 0-99999)",
+ "test_mazes_seen_in_training_sample": 0,
+ "brains": {
+  "greedy": {
+   "mazes": 200,
+   "reached_exit": 200,
+   "success_rate": 1.0,
+   "moves_vs_shortest_mean": 2.064,
+   "moves_vs_shortest_median": 1.229,
+   "shortest_path_found": 82,
+   "safety_refusals": 0,
+   "seconds": 0.0
+  },
+  "wall": {
+   "mazes": 200,
+   "reached_exit": 180,
+   "success_rate": 0.9,
+   "moves_vs_shortest_mean": 2.209,
+   "moves_vs_shortest_median": 1.5,
+   "shortest_path_found": 43,
+   "safety_refusals": 0,
+   "seconds": 0.0
+  },
+  "random": {
+   "mazes": 200,
+   "reached_exit": 64,
+   "success_rate": 0.32,
+   "moves_vs_shortest_mean": 8.404,
+   "moves_vs_shortest_median": 6.9,
+   "shortest_path_found": 0,
+   "safety_refusals": 0,
+   "seconds": 0.1
+  },
+  "lm": {
+   "mazes": 200,
+   "reached_exit": 128,
+   "success_rate": 0.64,
+   "moves_vs_shortest_mean": 1.556,
+   "moves_vs_shortest_median": 1.0,
+   "shortest_path_found": 68,
+   "safety_refusals": 0,
+   "seconds": 120.0,
+   "ms_per_decision_mean": 45.0
+  }
+ },
+ "lm_vs_greedy": {
+  "lm_fewer_moves": 39,
+  "same": 63,
+  "greedy_fewer_moves": 98
+ }
+}

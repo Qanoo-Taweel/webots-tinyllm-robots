@@ -94,7 +94,7 @@ The drone **does not know the walls**. In every cell:
 **How it learned.** Labels come from a shortest-path teacher that sees the whole maze (only during training).
 A model that only sees the teacher's good paths never learns to get out of its own loops, so we let the LM fly
 1,800 training mazes itself and added every situation it got into, with the teacher's answer (DAgger).
-Solved mazes went from 64 % → 68 % → 69 % → 75 % (top answer only) and 84 % with sampling in repeated situations.
+Solved test mazes went from 64 % → 68 % → 69 % → 75 % (top answer only) and 84 % with sampling in repeated situations (earlier models: [`eval/maze_history/`](eval/maze_history/)).
 
 **200 random test mazes** (5 to 8 cells a side, seeds never used in training):
 
@@ -293,8 +293,6 @@ webots/           earlier drone version for Webots (Mavic 2 Pro)
 - Drone sentences: "go up two meters then come back down two meters" and "fly a square with 2 meter sides" are
   still wrong, and "deliver this package to my friend" is not refused. Coach sentences: 7 of 37 wrong.
 - SITL tests used ArduCopter 4.6.3 built on Linux; the course package uses the Windows build with the same command line.
-
-<sub>Parts of the code and text were written with help from an AI assistant (Claude); all design choices, tests and results were checked by us.</sub>
 
 ## 11. Türkçe özet
 

@@ -71,13 +71,25 @@ Two things are outside the model. A **safety check** refuses a move into a wall 
 
 **200 unseen test mazes** (5 to 8 cells a side), same information for every brain:
 
-@@MAZE_TABLE@@
+| Brain | Exit reached | Moves / shortest (median) | Shortest path found |
+|---|---:|---:|---:|
+| **Tiny LM (ours)** | 168 / 200 | 1.276 | 65 |
+| Tiny LM, always its top answer | 150 / 200 | 1.191 | 65 |
+| Hand-written rule: least visited, then towards the exit | 200 / 200 | 1.229 | 82 |
+| Right-hand wall follower | 180 / 200 | 1.5 | 43 |
+| Random open way | 64 / 200 | 6.9 | 0 |
 
 The LM beats the wall follower and random moves, but not the hand-written rule, which always finds the exit. When the LM finds the exit, it usually takes a shorter path than the rule (median 1.28 x the shortest path against 1.23 x for the rule; it found the exact shortest path in 65 mazes); when it fails, it circles in one area until the move budget is used.
 
 **In the course simulator.** Three test mazes (5 x 5, 6 x 6 and 8 x 8 cells) were flown in ArduCopter SITL 4.6.3 with the course `copter.parm` and `kontrol.py`, five flights each:
 
-@@MAZE_SITL_TABLE@@
+| Test maze | Size | Shortest path | Flights reaching the exit | Moves (each flight) | Flight time (mean) | Closest to a wall | Refused by safety check |
+|---|---|---:|---:|---|---:|---:|---:|
+| 1 | 5 x 5 | 11 | 5 / 5 | 13, 13, 13, 13, 13 | 85 s | 4.5 m | 0 |
+| 2 | 6 x 6 | 14 | 5 / 5 | 20, 20, 20, 20, 20 | 114 s | 4.5 m | 0 |
+| 3 | 8 x 8 | 14 | 5 / 5 | 162, 158, 216, 138, 86 | 673 s | 4.5 m | 0 |
+
+The LM needed about 116 ms per decision during the flights (simulator running on the same CPU). On mazes 1 and 2 the LM takes the same route every time (13 and 20 moves). On maze 3 it always got out, but circled first: it met the same situation again and again, and the sampling eventually took it out.
 
 ![The three test mazes flown in ArduCopter SITL: walls, start, exit and the flown path (one flight each)](maze_flights.png){width=100%}
 
@@ -91,7 +103,17 @@ Every time a NAO motion ends, the robot describes its situation: where the oppon
 
 **Against the six official opponents.** `scripts/run_sumo_league.py` copies the official wrestling world, puts our controller in the red robot and an official opponent (Alice, Bob, Charlie, David, Eve, Fatima) in the blue one, and runs Webots R2023b headless with the official referee. It also adds a few lines to a copy of the referee so that it logs both robots' positions every 0.1 s (the robots never see this). Final model, 3 games per opponent, coach "attack hard and push him out":
 
-@@SUMO_TABLE@@
+| Opponent | Final model (with fall fix) | Mean game length | Before the fall fix |
+|---|:---:|---:|:---:|
+| Alice | W W W | 33 s | W W L |
+| Bob | W W W | 41 s | W W W |
+| Charlie | W W W | 24 s | W W W |
+| David | W W W | 42 s | W L W |
+| Eve | W W W | 52 s | W W W |
+| Fatima | W L W | 37 s | L W L |
+| **Total** | **17 / 18** | | 14 / 18 |
+
+All games ended by knock-out (W = the opponent stayed down for 10 s). In the 18 final games the edge camera saw the border 46 times: the LM stepped back 39 times, pushed 3 times (opponent right in front) and got up 4 times. The one loss (Fatima, game 2): our robot was knocked down and three get-up motions in a row failed. These example robots are simple demo controllers, and 3 games each is a small sample.
 
 **Learning from the games.** We played 174 games, with some random moves to try alternatives, and logged every decision. For each decision, the referee's positions show what happened during the next three decisions: opponent knocked down +1, we were knocked down -1, near the border -0.5, new area of the ring covered +0.5 (discount 0.7). A situation's label is changed only if another action was clearly better: at least 6 tries, and a mean better by 0.25 plus its standard error. One situation passed: *opponent on the right, far, we are standing*. There `push` (mean 1.09 in 17 tries) clearly beat the table's `turn_right` (0.38 in 68 tries), because the turn often lost sight of the opponent. The model was retrained with this label and now follows it in all 6 states of that situation (it agrees with the old table on 99.0 % of the 576 states). Everything else that was tried did not beat the table clearly enough, so the rest stays as the teacher said. This is the method we propose for the competition: keep playing, keep relabelling.
 
@@ -112,7 +134,7 @@ Every time a NAO motion ends, the robot describes its situation: where the oppon
 - The SITL test uses ArduCopter {sitl_version} built on Linux; the course package downloads the Windows build of the stable channel. The command line, parameters and starter code are the same.
 - `kontrol.goto` stops 1 m before each point, so shapes smaller than about 3 m are rough. `takeoff` also returns 1 m below the target height.
 - Coach sentences reach {coach:.0%} ({coach_n} sentences); unusual phrasings like "kendini koru" still fail. "deliver this package to my friend" is not refused yet.
-- Maze: the LM solves @@MAZE_PCT@@ of unseen mazes, the hand-written rule 100 %. On test maze 3 it always reached the exit but needed far more moves than the shortest path. The walls and range sensors are simulated, because SITL has no obstacles.
+- Maze: the LM solves 84 % of unseen mazes, the hand-written rule 100 %. On test maze 3 it always reached the exit but needed far more moves than the shortest path. The walls and range sensors are simulated, because SITL has no obstacles.
 - Sumo: only one situation was changed by learning; more games would give enough data for more. The opponent detection is a colour-blob heuristic, and the games ran locally with the official world and referee, not on the webots.cloud runner.
 - Training data is template-based, so unusual phrasings can fail. More paraphrases (for example from Tatoeba sentence pairs) and the OPUS-MT translation step (`tinyllm/translate.py`) would help.
 - Next: Moonshine Micro for voice commands, BabyLM as a larger comparison model, and running the int8 model on a simulated ESP32 or STM32 in Wokwi or Mokxi.

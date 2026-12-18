@@ -8,10 +8,10 @@ A **230K-parameter language model** (the Llama shape of Karpathy's *stories260K*
 
 - **Drone in a maze (ArduCopter SITL):** in every cell the drone describes what its range sensors see in one
   sentence, and the tiny LM decides where to go next: `north`, `east`, `south` or `west`. It finds the exit of
-  **@@MAZE_OK@@ of 200 mazes it has never seen**, and flew three test mazes in the course simulator with the course `kontrol.py`.
+  **168 of 200 mazes it has never seen**, and flew three test mazes in the course simulator with the course `kontrol.py`.
 - **Sumo / humanoid wrestling (Webots):** every time a motion ends, the NAO robot describes the situation and the
-  tiny LM picks its next move. It sees the ring edge with its bottom camera, played **@@SUMO_GAMES@@ games against the six official
-  opponents (won @@SUMO_WINS@@)**, and some of its moves were changed by what it learned from 174 real games.
+  tiny LM picks its next move. It sees the ring edge with its bottom camera, played **18 games against the six official
+  opponents (won 17)**, and some of its moves were changed by what it learned from 174 real games.
 
 The same model also turns a spoken-style sentence (English or Turkish) into a flight plan.
 
@@ -48,10 +48,10 @@ The same model also turns a spoken-style sentence (English or Turkish) into a fl
 
 | Feedback | What we did | Result |
 |---|---|---|
-| The drone has no path finding; the LM only translates a sentence | New **maze task**: the LM chooses every move from what the sensors see (`tinyllm/maze.py`, `ardupilot/maze_flight.py`) | @@MAZE_OK@@ / 200 unseen mazes solved; 3 test mazes flown in SITL, the exit was reached in every flight |
+| The drone has no path finding; the LM only translates a sentence | New **maze task**: the LM chooses every move from what the sensors see (`tinyllm/maze.py`, `ardupilot/maze_flight.py`) | 168 / 200 unseen mazes solved; 3 test mazes flown in SITL, the exit was reached in every flight |
 | The sumo model only copies the 576-state rule table | Played **174 real Webots games** and learned from the referee's results which moves work (`tinyllm/sumo_learn.py`) | In 1 situation (6 of the 576 states) the LM now does something the table never said (`push` instead of `turn_right`) |
 | No GPS, so the edge check always says "safe" | **Bottom-camera edge detection**: the ring border is a red band and outside is brown parquet | Calibrated on real Webots images; with it 6/6 wins, without it 5/6 (lost by walking out) |
-| 4/4 wins only against a passive opponent | Game runner for the **six official opponents** Alice, Bob, Charlie, David, Eve, Fatima (`scripts/run_sumo_league.py`) | @@SUMO_WINS@@ of @@SUMO_GAMES@@ games won (@@SUMO_TABLE_SHORT@@) |
+| 4/4 wins only against a passive opponent | Game runner for the **six official opponents** Alice, Bob, Charlie, David, Eve, Fatima (`scripts/run_sumo_league.py`) | 17 of 18 games won (Alice 3/3, Bob 3/3, Charlie 3/3, David 3/3, Eve 3/3, Fatima 2/3) |
 | Ring edge: what happens? | Edge seen → state says `edge=near` → the LM answers `back_to_center` (unless it is pushing the opponent out) | Tested with real camera frames (`tests/test_maze_and_sumo.py`) |
 | Robot falls in the middle of a step | Fall detected for 0.5 s → the step is stopped and the LM is asked again (it answers `get_up`); side falls roll onto the back first | Fixes the losses where the knock-out clock ran while a walking motion was still playing |
 
@@ -112,7 +112,7 @@ Solved mazes went from 64 % → 68 % → 69 % → 75 % (top answer only) and 84 
 
 | Brain (same information in every cell) | Exit reached | Moves / shortest (median) | Shortest path found |
 |---|---:|---:|---:|
-| **Tiny LM (ours)** | **@@MAZE_OK@@ / 200** | @@MAZE_MED@@ | @@MAZE_SP@@ |
+| **Tiny LM (ours)** | **168 / 200** | 1.276 | 65 |
 | Tiny LM, always its top answer | 150 / 200 | 1.19 | 65 |
 | Hand-written rule: least visited, then towards the exit | 200 / 200 | 1.23 | 82 |
 | Right-hand wall follower | 180 / 200 | 1.50 | 43 |
@@ -125,7 +125,13 @@ When the LM finds the exit it usually takes a short path; when it fails, it circ
 
 ![The three test mazes flown in ArduCopter SITL](docs/img/maze_flights.png)
 
-@@MAZE_SITL_TABLE@@
+| Test maze | Size | Shortest path | Flights reaching the exit | Moves (each flight) | Flight time (mean) | Closest to a wall | Refused by safety check |
+|---|---|---:|---:|---|---:|---:|---:|
+| 1 | 5 x 5 | 11 | 5 / 5 | 13, 13, 13, 13, 13 | 85 s | 4.5 m | 0 |
+| 2 | 6 x 6 | 14 | 5 / 5 | 20, 20, 20, 20, 20 | 114 s | 4.5 m | 0 |
+| 3 | 8 x 8 | 14 | 5 / 5 | 162, 158, 216, 138, 86 | 673 s | 4.5 m | 0 |
+
+The LM needed about 116 ms per decision during the flights (simulator running on the same CPU). On mazes 1 and 2 the LM takes the same route every time (13 and 20 moves). On maze 3 it always got out, but circled first: it met the same situation again and again, and the sampling eventually took it out.
 
 ## 4. Sumo: wrestling the official opponents
 
@@ -144,7 +150,17 @@ The threshold was set on real Webots images ([`eval/sumo_edge_calibration.json`]
 **Against the six official opponents** (Webots R2023b, the competition's own world and referee, headless,
 `scripts/run_sumo_league.py`, 3 games each, coach "attack hard and push him out"):
 
-@@SUMO_TABLE@@
+| Opponent | Final model (with fall fix) | Mean game length | Before the fall fix |
+|---|:---:|---:|:---:|
+| Alice | W W W | 33 s | W W L |
+| Bob | W W W | 41 s | W W W |
+| Charlie | W W W | 24 s | W W W |
+| David | W W W | 42 s | W L W |
+| Eve | W W W | 52 s | W W W |
+| Fatima | W L W | 37 s | L W L |
+| **Total** | **17 / 18** | | 14 / 18 |
+
+All games ended by knock-out (W = the opponent stayed down for 10 s). In the 18 final games the edge camera saw the border 46 times: the LM stepped back 39 times, pushed 3 times (opponent right in front) and got up 4 times. The one loss (Fatima, game 2): our robot was knocked down and three get-up motions in a row failed. These example robots are simple demo controllers, and 3 games each is a small sample.
 
 Edge detection matters: with the first model, one game against each opponent, **6/6 wins with the edge camera and
 5/6 without** (against David it walked out of the ring). Folders `eval/sumo_league/round1_*`.
@@ -279,7 +295,7 @@ webots/           earlier drone version for Webots (Mavic 2 Pro)
 
 ## 10. Limitations and honest notes
 
-- **Maze:** the LM solves @@MAZE_PCT@@ of unseen mazes; the hand-written rule solves 100 %. The LM's advantage is that it
+- **Maze:** the LM solves 84 % of unseen mazes; the hand-written rule solves 100 %. The LM's advantage is that it
   learned the behaviour from data and needs no hand-written logic, but it is not yet as reliable. On test maze 3 it
   reached the exit every time but needed far more moves than the shortest path (it circles before it gets out).
 - **Maze walls are virtual** (SITL has no obstacles), and the range sensors are simulated from the real SITL position.
@@ -297,10 +313,10 @@ webots/           earlier drone version for Webots (Mavic 2 Pro)
 230 bin parametreli küçük bir dil modeli (stories260K ile aynı Llama yapısı) iki robotun ana beynidir.
 **Labirent (drone, ArduCopter SITL):** drone duvarları bilmez; her hücrede sensörlerin gördüğünü tek bir cümleye
 çevirir ve model `north / east / south / west` cevabını verir. Daha önce hiç görmediği 200 labirentin
-@@MAZE_OK@@'inde çıkışı buldu; üç test labirenti dersin `kontrol.py` dosyasıyla SITL'de uçuruldu ve her uçuşta çıkışa ulaştı.
+168'inde çıkışı buldu; üç test labirenti dersin `kontrol.py` dosyasıyla SITL'de uçuruldu ve her uçuşta çıkışa ulaştı.
 Duvara doğru bir cevap güvenlik kontrolü tarafından reddedilir; hamle bütçesi biterse drone olduğu yere iner.
 **Güreş (sumo, Webots):** robot her hareketten sonra durumunu yazar, model bir sonraki hareketi seçer.
 Ring kenarını alt kamerayla görür (kırmızı bant ve parke): kenar yakınsa model `back_to_center` der.
-Altı resmi rakibe (Alice, Bob, Charlie, David, Eve, Fatima) karşı @@SUMO_GAMES@@ maçın @@SUMO_WINS@@'ini kazandı.
+Altı resmi rakibe (Alice, Bob, Charlie, David, Eve, Fatima) karşı 18 maçın 17'ini kazandı.
 174 gerçek maçtan öğrenerek bir durumda kural tablosundan farklı ve daha iyi bir hamle (`push`) seçiyor.
 Aynı model Türkçe/İngilizce cümleyi uçuş planına da çevirir (`sonra in` → iner, `sonra inme` → havada kalır).

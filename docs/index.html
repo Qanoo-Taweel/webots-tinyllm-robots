@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
   <div class="head">
    <div>
     <h1>A 230K-parameter language model that flies a drone</h1>
-    <p class="lede">Type a command in English or Turkish. A tiny Llama model with the stories260K shape writes a flight plan, and the plan is drawn below. The model runs right here in your browser, with no server and no cloud LLM. The same plan flies a real ArduPilot autopilot in the course simulator (ArduCopter SITL).</p>
+    <p class="lede">The same tiny model finds the way out of mazes (<a href="#maze">below</a>) and picks every move of a wrestling robot (<a href="#sumo">sumo</a>). Here, type a command in English or Turkish. A tiny Llama model with the stories260K shape writes a flight plan, and the plan is drawn below. The model runs right here in your browser, with no server and no cloud LLM. The same plan flies a real ArduPilot autopilot in the course simulator (ArduCopter SITL).</p>
    </div>
    <div class="team"><span>Made by</span><b>Qunoo A K Taweel</b><small>23291712</small><b>Zeynep Arican</b><small>24290319</small></div>
   </div>
@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
    <div class="st"><b>Validator</b><span>grammar and safety limits; falls back to rules, then to “hover, land”</span><span class="mono">JSON plan</span></div>
    <div class="st"><b>Robot</b><span>goto(north, east, altitude) with the course kontrol.py in ArduCopter SITL; motion files for the NAO in Webots</span><span class="mono">ArduPilot + Webots</span></div>
   </div>
-  <p class="note">One model learns three jobs at once: drone commands (D), sumo coach sentences (C) and sumo states (S).</p>
+  <p class="note">One model learns four jobs at once: maze moves (M), sumo moves (S), sumo coach sentences (C) and drone commands (D).</p>
  </div>
 </section>
 
@@ -205,6 +205,10 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
    </div>
    <div class="panel" style="display:grid;place-items:center"><svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Top view of the ring showing our robot and the opponent"></svg></div>
   </div>
+  <h3 style="margin-top:28px">Real games against the six official opponents</h3>
+  <p>In Webots R2023b, with the competition's own world and referee, our robot played Alice, Bob, Charlie, David, Eve and Fatima, three games each: <b>17 of 18 won</b>, all by knock-out (Alice 3/3, Bob 3/3, Charlie 3/3, David 3/3, Eve 3/3, Fatima 2/3). Logs of every game and every LM decision: <code>eval/sumo_league/</code>.</p>
+  <p><b>Ring edge.</b> The competition robot has no GPS, so it looks at the floor with its bottom camera: the ring is cream, the border a red band, outside brown parquet. If more than 18&nbsp;% of the lower half of the image is band or parquet, the state says <code>edge=near</code> and the LM steps back (<code>back_to_center</code>), unless it is pushing the opponent. In the 18 games that happened 39 times. With the first model: 6/6 wins with the edge camera, 5/6 without (it walked out against David).</p>
+  <p><b>Learning from games.</b> We played 174 games, logged every decision and scored what it caused with the referee's positions. In one situation (opponent on the right, far away) <code>push</code> clearly beat the rule table's <code>turn_right</code>, so the model was retrained and now pushes there.</p>
  </div>
 </section>
 
@@ -252,11 +256,15 @@ python -m tinyllm.cli "fly a 2 m circle then land"</pre>
    <h3>Drone in ArduCopter SITL (Windows)</h3>
    <p>1. Run <code>Kur.bat</code> once in the course <code>ardu-sim</code> folder. 2. Start <code>Simulasyonu Baslat.bat</code> and wait about 30 seconds. 3. Open <code>Betik Konsolu.bat</code> and type:</p>
    <pre>python -m pip install numpy matplotlib
+python PATH\webots-tinyllm-robots\ardupilot\maze_flight.py --maze 2
 python PATH\webots-tinyllm-robots\ardupilot\llm_flight.py "fly a 20 meter square at 10 meters then land"
 python PATH\webots-tinyllm-robots\ardupilot\plot_flight.py flight_log.csv</pre>
    <p>Watch it on the MAVProxy map, or in 3D with <code>FlightGear Goruntusu.bat</code>.</p>
    <h3>Sumo</h3>
-   <p>Run <code>scripts/package_sumo.sh</code> and copy <code>sumo/participant</code> into a fork of the cyberbotics wrestling template.</p>
+   <p>With Webots R2023b and clones of <code>cyberbotics/wrestling</code> and <code>wrestling-eve</code> (or any of the six opponents):</p>
+   <pre>pip install numpy opencv-python scipy ahrs
+python scripts/run_sumo_league.py --wrestling wrestling --opponents-dir opponents --opponents eve --games 1 --show</pre>
+   <p>To enter the competition, run <code>scripts/package_sumo.sh</code> and copy <code>sumo/participant</code> into a repository made from the wrestling template.</p>
   </div>
  </div>
 </section>
@@ -387,7 +395,7 @@ const R = window.TINYLLM_RESULTS;
 if (R) {
   const d = R.drone, hw = d["handwritten EN"].tinyllm, hwt = d["handwritten TR"].tinyllm;
   $("rtitle").textContent = `The tiny LM understood ${Math.round(100 * (hw.exact * hw.n + hwt.exact * hwt.n) / (hw.n + hwt.n))}% of our handwritten commands, and the regex rules ${Math.round(100 * (d["handwritten EN"].regex.exact * hw.n + d["handwritten TR"].regex.exact * hwt.n) / (hw.n + hwt.n))}%`;
-  const tiles = [[R.params.toLocaleString("en"), "parameters"], [`${R.size_kb_int8} KB`, "weights as int8"], [`${R.latency_ms_drone_median} ms`, "per drone command (Python, CPU)"], [`${(100 * R.sumo_agreement).toFixed(0)}%`, "agreement with the sumo rule teacher"]];
+  const tiles = [[R.params.toLocaleString("en"), "parameters"], [`${R.size_kb_int8} KB`, "weights as int8"], [`${R.latency_ms_drone_median} ms`, "per drone command (Python, CPU)"], ["17/18", "sumo games won vs the six official robots"]];
   $("tiles").innerHTML = tiles.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
   $("rtable").tBodies[0].innerHTML = Object.entries(d).map(([k, v]) => {
     const a = v.tinyllm.exact, b = v.regex.exact;

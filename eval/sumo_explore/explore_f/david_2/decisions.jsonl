@@ -1,0 +1,5 @@
+{"t": 1.0, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 7.86, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 14.69, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 19.51, "state": {"sty": "agg", "opp": "center", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 26.43, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}

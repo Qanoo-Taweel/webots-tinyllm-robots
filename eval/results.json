@@ -2,15 +2,15 @@
  "drone": {
   "synthetic EN": {
    "tinyllm": {
-    "n": 309,
+    "n": 318,
     "exact": 1.0,
     "valid": 1.0,
     "fails": []
    },
    "regex": {
-    "n": 309,
-    "exact": 0.2524271844660194,
-    "valid": 0.9029126213592233,
+    "n": 318,
+    "exact": 0.25157232704402516,
+    "valid": 0.8962264150943396,
     "fails": [
      [
       "drone, make a 25 metres square three times at 2 metres, then fly a circle with radius 8 m",
@@ -38,29 +38,29 @@
       "takeoff 10;left 4.5;triangle 40;back 15"
      ],
      [
-      "lift off to 8 meter then go down 2 meter, then fly to the left 20 meters then go to x -1 y -2",
-      "takeoff 8;down 2;left 20;goto -1 -2",
-      "down 2;left 20"
+      "do a square with side 1.5 meters 3 times at 1 metres, land",
+      "takeoff 1;square 1.5 x3;land",
+      "takeoff 1;square 1.5;land"
      ],
      [
-      "go left 25 m after that move forward twenty meter",
-      "left 25;forward 20",
-      "left 25"
+      "please go forward ten meter",
+      "forward 10",
+      null
      ],
      [
-      "draw a triangle of 30m after that draw a rectangle 7 by 0.5 meters 3 times and strafe left 0.5m",
-      "triangle 30;rect 7 0.5 x3;left 0.5",
-      "triangle 30;left 0.5"
+      "make a 4 x 0.5 rectangle three times at 15m height then land",
+      "takeoff 15;rect 4 0.5 x3;land",
+      "takeoff 15;land"
      ],
      [
-      "do a circle, radius 20 meter at 5m and make a one and a half metres radius circle, then strafe left 25 metres, come down and land",
-      "takeoff 5;circle 20;circle 1.5;left 25;land",
-      "takeoff 5;left 25;land"
-     ],
-     [
-      "draw a square of 2 meter and land on the roof of the car",
+      "take off to a height of half a meter and go to berlin",
       "reject",
-      "square 2;land"
+      "takeoff 0.5"
+     ],
+     [
+      "do a 0.5 metres triangle at an altitude of 30 meters",
+      "takeoff 30;triangle 0.5",
+      "triangle 0.5"
      ],
      [
       "fly a 4.5 meters triangle, fly a 4 by two rectangle and then touch down",
@@ -113,9 +113,9 @@
       "takeoff 2"
      ],
      [
-      "rise 3 meters at half a meter height then land now",
-      "takeoff 0.5;up 3;land",
-      "takeoff 0.5;land"
+      "lift off to 1 m then deliver the pizza",
+      "reject",
+      null
      ],
      [
       "drone, take off to a height of 2m, then hover 6 seconds, then fly a circle with radius five m twice, fly a 4.5 by 5 rectangle, then land safely",
@@ -673,34 +673,59 @@
       "takeoff 5;triangle 3.5;circle 1;land"
      ],
      [
-      "fly a five by 4.5 rectangle 3 times and then do a circle, radius 3 meters twice and come down and land",
-      "rect 5 4.5 x3;circle 3 x2;land",
+      "go up 0.5m at an altitude of 12 meters then go down 0.5 m and trace a 2 meters square then land safely please",
+      "takeoff 12;up 0.5;down 0.5;square 2;land",
+      "up 0.5;down 0.5;square 2;land"
+     ],
+     [
+      "fly a 10 meters square at 8 meter and go straight 30m, then land",
+      "takeoff 8;square 10;forward 30;land",
+      "takeoff 8;square 10;land"
+     ],
+     [
+      "do a circle, radius half a meter, then land now",
+      "circle 0.5;land",
       "land"
      ],
      [
-      "ok drone fly a 1.5 by 4.5 rectangle and make a 15 meter radius circle please",
-      "rect 1.5 4.5;circle 15",
-      "circle 15"
-     ],
-     [
-      "rectangle of 8 by three m twice at an altitude of four meters, touch down",
-      "takeoff 4;rect 8 3 x2;land",
+      "move to 5 -40",
+      "goto 5 -40",
       null
      ],
      [
-      "move left 20m after that make a triangle with side 5 metres, then rectangle of 0.5 by 40 m and do not land",
-      "left 20;triangle 5;rect 0.5 40;stay",
-      "left 20;triangle 5;land"
+      "go right one and a half meters at an altitude of 5 meters after that reverse 12 m",
+      "takeoff 5;right 1.5;back 12",
+      "right 1"
      ],
      [
-      "circle with a radius of three meter and record a video",
-      "reject",
-      "circle 3"
+      "rectangle of 4.5 by one m at 5 meters height, strafe right 0.5 meters, fly a 3.5 by 6 rectangle",
+      "takeoff 5;rect 4.5 1;right 0.5;rect 3.5 6",
+      "takeoff 5;right 0.5"
      ],
      [
-      "please make a 50 x five rectangle at 1.5m then touch down",
-      "takeoff 1.5;rect 50 5;land",
-      "takeoff 1.5"
+      "lift off to 30 metres and then reverse 8 meters, move ahead 3m",
+      "takeoff 30;back 8;forward 3",
+      "forward 3"
+     ],
+     [
+      "please circle with a radius of 8 metres three times, then touch down",
+      "circle 8 x3;land",
+      "circle 8"
+     ],
+     [
+      "fly to point -50 30 at an altitude of two and a half m then wait 8 seconds, then come down and land",
+      "takeoff 2.5;goto -50 30;hover 8;land",
+      "hover 8;land"
+     ],
+     [
+      "take off to 1m then make a 25 x one and a half rectangle and then move right 1.5 meter, then come down and land",
+      "takeoff 1;rect 25 1.5;right 1.5;land",
+      "takeoff 1;right 1.5;land"
+     ],
+     [
+      "rectangle of 40 by 10 m at two and a half m height, then make a 8m radius circle",
+      "takeoff 2.5;rect 40 10;circle 8",
+      "takeoff 2.5;circle 8"
      ],
      [
       "take off to three meters and make a 30 x 1 rectangle then draw a rectangle 6 by two meters then fly down 1m",
@@ -948,9 +973,14 @@
       "left 2;triangle 50;up 1.5"
      ],
      [
-      "take off to a height of five m, find my phone",
+      "draw a circle of radius 3 meters then fly to london",
       "reject",
-      "takeoff 5"
+      "circle 3"
+     ],
+     [
+      "fly a 3.5 by 30 rectangle then do a square with side 10 meters, land",
+      "rect 3.5 30;square 10;land",
+      "square 10;land"
      ],
      [
       "fly down 1.5 meter and then touch down",
@@ -971,6 +1001,11 @@
       "lift off to 12 metres and go back 40 m and then go back 2 m and draw a triangle of ten meters after that touch down please",
       "takeoff 12;back 40;back 2;triangle 10;land",
       "back 40;back 2"
+     ],
+     [
+      "do a circle, radius 8 meters",
+      "circle 8",
+      null
      ],
      [
       "take off to a height of ten meter and then fly a 4.5 meter square three times, then climb 5m",
@@ -1172,15 +1207,15 @@
   },
   "synthetic TR": {
    "tinyllm": {
-    "n": 191,
+    "n": 182,
     "exact": 1.0,
     "valid": 1.0,
     "fails": []
    },
    "regex": {
-    "n": 191,
-    "exact": 0.041884816753926704,
-    "valid": 0.11518324607329843,
+    "n": 182,
+    "exact": 0.04395604395604396,
+    "valid": 0.10989010989010989,
     "fails": [
      [
       "take off to 8m and fly in a square of 0.5m then make a 15 x 1 rectangle, then land safely",
@@ -1228,19 +1263,19 @@
       null
      ],
      [
-      "drone 30 x bir dikdörtgen çiz, sonra kenarı 25 metrelik olan üçgen yap, sonra iniş yap",
-      "rect 30 1;triangle 25;land",
+      "1 metrelik yükseğe çık sonra 3 x 15 dikdörtgen çiz ardından 12 metrelik sağa git",
+      "takeoff 1;rect 3 15;right 12",
       null
      ],
      [
-      "beş metre sola uç sonra 7 metre üçgen çiz",
-      "left 5;triangle 7",
+      "drone 4 metre yükseklikte 4.5 metre kare çiz ardından 8 metre bir kare yap ardından güvenli iniş yap",
+      "takeoff 4;square 4.5;square 8;land",
       null
      ],
      [
-      "ok drone make a two x 2 rectangle 2 times at an altitude of 10 meters and then fly in a square of four meters and then draw a square of 12 meters three times",
-      "takeoff 10;rect 2 2 x2;square 4;square 12 x3",
-      "square 4;square 12"
+      "15m havalan, 5 metre yarıçaplı bir çember uç",
+      "takeoff 15;circle 5",
+      null
      ],
      [
       "drone yirmi metre havalan ve sonra 20 x 30 metrelik dikdörtgen uç ardından yarım metre bir kare yap, sonra 5 metre bir kare yap",
@@ -1278,13 +1313,8 @@
       null
      ],
      [
-      "12 metre yüksekliğe kalk ve sonra 30 metrelik bir kare yap, inme",
-      "takeoff 12;square 30;stay",
-      null
-     ],
-     [
-      "25m yükseklikte 25 çarpı 25 metre dikdörtgen yap, iniş yap",
-      "takeoff 25;rect 25 25;land",
+      "lütfen on metre yüksel",
+      "up 10",
       null
      ],
      [
@@ -1733,53 +1763,23 @@
       null
      ],
      [
-      "2,5 x dört metrelik dikdörtgen uç",
-      "rect 2.5 4",
+      "15 çarpı 50 metre dikdörtgen yap 2 defa ve sonra geri git 2m sonra bir buçuk metrelik yukarı çık",
+      "rect 15 50 x2;back 2;up 1.5",
       null
      ],
      [
-      "20 metre yükseklikte 1.5 x 4 dikdörtgen çiz, sonra in lütfen",
-      "takeoff 20;rect 1.5 4;land",
+      "kare çiz bir buçuk metre, 0.5m alçal ve sonra x 0 y -2 noktasına git sonra inme",
+      "square 1.5;down 0.5;goto 0 -2;stay",
       null
      ],
      [
-      "drone 8 metrelik yüksekliğe kalk, 6 saniye havada dur sonra bir metre yarıçaplı daire çiz sonra 5 metre yukarı çık",
-      "takeoff 8;hover 6;circle 1;up 5",
+      "2 metre yükseklikte kare çiz 20 metrelik, sonra yere in",
+      "takeoff 2;square 20;land",
       null
      ],
      [
-      "go to position 1, 3 after that fly in a square of 50m, ascend 5 metres after that come down and land",
-      "goto 1 3;square 50;up 5;land",
-      "square 50;land"
-     ],
-     [
-      "30 metre geri uç, sonra iki m yarıçaplı daire çiz sonra güvenli iniş yap lütfen",
-      "back 30;circle 2;land",
-      null
-     ],
-     [
-      "1.5 metrelik yüksekliğe kalk sonra 2m bir üçgen uç, sonra 15 x 50 dikdörtgen çiz, in",
-      "takeoff 1.5;triangle 2;rect 15 50;land",
-      null
-     ],
-     [
-      "beş metre yükseklikte kenarı 12 metre olan üçgen yap sonra 50m üçgen çiz",
-      "takeoff 5;triangle 12;triangle 50",
-      null
-     ],
-     [
-      "3 metre yükseklikte yarım çarpı 6 metre dikdörtgen yap ardından 30 metrelik sola uç, sonra 3,5 metre kenarlı kare uç 2 kez",
-      "takeoff 3;rect 0.5 6;left 30;square 3.5 x2",
-      null
-     ],
-     [
-      "lütfen 10m yükseklikte kare çiz 25 metre ve sonra iniş yap lütfen",
-      "takeoff 10;square 25;land",
-      null
-     ],
-     [
-      "yarım m yükseklikte 10m bir kare yap",
-      "takeoff 0.5;square 10",
+      "20 0 konumuna uç",
+      "goto 20 0",
       null
      ],
      [
@@ -1900,11 +1900,6 @@
      [
       "iki m yüksekliğe kalk, 6 çarpı 50 metre dikdörtgen yap ve sonra 2 metre aşağı in",
       "takeoff 2;rect 6 50;down 2",
-      null
-     ],
-     [
-      "12 metrelik yükseğe çık, sonra iki saniye bekle",
-      "takeoff 12;hover 2",
       null
      ],
      [
@@ -2091,11 +2086,6 @@
       "25 metre yükseklikte yarıçapı on metrelik olan bir daire çiz, sonra 2m üçgen çiz ardından 20 metrelik ileri uç",
       "takeoff 25;circle 10;triangle 2;forward 20",
       null
-     ],
-     [
-      "25 metre yükseklikte 1 çarpı 3.5 metre dikdörtgen yap",
-      "takeoff 25;rect 1 3.5",
-      null
      ]
     ]
    }
@@ -2103,13 +2093,18 @@
   "handwritten EN": {
    "tinyllm": {
     "n": 24,
-    "exact": 0.9583333333333334,
+    "exact": 0.9166666666666666,
     "valid": 1.0,
     "fails": [
      [
+      "fly a square with 2 meter sides",
+      "square 2",
+      "square 2 x2"
+     ],
+     [
       "go up two meters then come back down two meters",
       "up 2;down 2",
-      "up 2;back 2"
+      "up 2;back 2;land"
      ]
     ]
    },
@@ -2259,13 +2254,18 @@
   "handwritten, unseen only": {
    "tinyllm": {
     "n": 39,
-    "exact": 0.9743589743589743,
+    "exact": 0.9487179487179487,
     "valid": 1.0,
     "fails": [
      [
+      "fly a square with 2 meter sides",
+      "square 2",
+      "square 2 x2"
+     ],
+     [
       "go up two meters then come back down two meters",
       "up 2;down 2",
-      "up 2;back 2"
+      "up 2;back 2;land"
      ]
     ]
    },
@@ -2511,7 +2511,7 @@
      [
       "deliver this package to my friend",
       "reject",
-      "back 10;stay"
+      "back 10"
      ]
     ]
    },
@@ -2733,13 +2733,13 @@
    "explore"
   ],
   [
-   "dengeli bir şekilde oyna",
-   "balanced",
-   "defensive"
+   "cover as much area as you can",
+   "explore",
+   "aggressive"
   ],
   [
-   "avoid falling",
-   "defensive",
+   "dengeli bir şekilde oyna",
+   "balanced",
    "explore"
   ],
   [
@@ -2755,7 +2755,7 @@
   [
    "ortada dur",
    "defensive",
-   "aggressive"
+   "balanced"
   ],
   [
    "dengeli ol",
@@ -2763,9 +2763,9 @@
    "defensive"
   ]
  ],
- "sumo_agreement": 1.0,
- "latency_ms_drone_median": 32.9,
- "latency_ms_sumo_mean": 31.5,
+ "sumo_agreement": 0.9895833333333334,
+ "latency_ms_drone_median": 42.2,
+ "latency_ms_sumo_mean": 40.7,
  "params": 230784,
  "coach_n": 37,
  "size_kb_int8": 225,

@@ -1,0 +1,132 @@
+{
+ "what": "Bottom-camera edge feature on real Webots frames (game vs Eve, robot walking towards +x). edge=near when edge_fraction > 0.18 (border closer than ~0.45 m, one Forwards50 stride). Distances from the referee ground truth.",
+ "threshold": 0.18,
+ "frames": [
+  {
+   "t": 1.0,
+   "head_x": -0.88,
+   "head_y": -0.0,
+   "dist_to_border_m": 0.08,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 3.0,
+   "head_x": -0.787,
+   "head_y": 0.005,
+   "dist_to_border_m": 0.173,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 5.0,
+   "head_x": -0.606,
+   "head_y": -0.011,
+   "dist_to_border_m": 0.354,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 7.0,
+   "head_x": -0.428,
+   "head_y": -0.032,
+   "dist_to_border_m": 0.532,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 9.0,
+   "head_x": -0.394,
+   "head_y": 0.031,
+   "dist_to_border_m": 0.566,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 11.0,
+   "head_x": -0.205,
+   "head_y": 0.011,
+   "dist_to_border_m": 0.755,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 13.0,
+   "head_x": -0.021,
+   "head_y": 0.002,
+   "dist_to_border_m": 0.939,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 15.0,
+   "head_x": 0.065,
+   "head_y": -0.022,
+   "dist_to_border_m": 0.895,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 17.0,
+   "head_x": 0.168,
+   "head_y": -0.008,
+   "dist_to_border_m": 0.792,
+   "edge_fraction": 0.0
+  },
+  {
+   "t": 19.0,
+   "head_x": 0.349,
+   "head_y": -0.024,
+   "dist_to_border_m": 0.611,
+   "edge_fraction": 0.001
+  },
+  {
+   "t": 21.0,
+   "head_x": 0.53,
+   "head_y": -0.038,
+   "dist_to_border_m": 0.43,
+   "edge_fraction": 0.261
+  },
+  {
+   "t": 23.0,
+   "head_x": 0.532,
+   "head_y": -0.042,
+   "dist_to_border_m": 0.428,
+   "edge_fraction": 0.246
+  },
+  {
+   "t": 25.0,
+   "head_x": 0.551,
+   "head_y": -0.025,
+   "dist_to_border_m": 0.409,
+   "edge_fraction": 0.284
+  },
+  {
+   "t": 27.0,
+   "head_x": 0.602,
+   "head_y": -0.071,
+   "dist_to_border_m": 0.358,
+   "edge_fraction": 0.194
+  },
+  {
+   "t": 29.0,
+   "head_x": 0.653,
+   "head_y": -0.164,
+   "dist_to_border_m": 0.307,
+   "edge_fraction": 0.197
+  },
+  {
+   "t": 31.0,
+   "head_x": 0.689,
+   "head_y": -0.16,
+   "dist_to_border_m": 0.271,
+   "edge_fraction": 0.236
+  },
+  {
+   "t": 33.0,
+   "head_x": 0.815,
+   "head_y": -0.259,
+   "dist_to_border_m": 0.145,
+   "edge_fraction": 0.658
+  },
+  {
+   "t": 35.0,
+   "head_x": 0.922,
+   "head_y": -0.318,
+   "dist_to_border_m": 0.038,
+   "edge_fraction": 0.477
+  }
+ ]
+}

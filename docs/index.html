@@ -91,14 +91,14 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Tiny LM robot pilots</b><a href="#planner">Drone demo</a><a href="#limits">Commands</a><a href="#how">How it works</a><a href="#sitl">ArduPilot flights</a><a href="#sumo">Sumo</a><a href="#results">Results</a><a href="#models">Models</a><a href="#run">Run it</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots">GitHub</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots/blob/main/report/report.pdf">Report</a></div></nav>
+<nav><div class="wrap"><b>Tiny LM robot pilots</b><a href="#planner">Drone demo</a><a href="#limits">Commands</a><a href="#how">How it works</a><a href="#maze">Maze</a><a href="#sitl">ArduPilot flights</a><a href="#sumo">Sumo</a><a href="#results">Results</a><a href="#models">Models</a><a href="#run">Run it</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots">GitHub</a><a href="https://github.com/Qanoo-Taweel/webots-tinyllm-robots/blob/main/report/report.pdf">Report</a></div></nav>
 
 <section class="band paper" id="planner">
  <div class="wrap">
   <div class="head">
    <div>
     <h1>A 230K-parameter language model that flies a drone</h1>
-    <p class="lede">Type a command in English or Turkish. A tiny Llama model with the stories260K shape writes a flight plan, and the plan is drawn below. The model runs right here in your browser, with no server and no cloud LLM. The same plan flies a real ArduPilot autopilot in the course simulator (ArduCopter SITL).</p>
+    <p class="lede">The same tiny model finds the way out of mazes (<a href="#maze">below</a>) and picks every move of a wrestling robot (<a href="#sumo">sumo</a>). Here, type a command in English or Turkish. A tiny Llama model with the stories260K shape writes a flight plan, and the plan is drawn below. The model runs right here in your browser, with no server and no cloud LLM. The same plan flies a real ArduPilot autopilot in the course simulator (ArduCopter SITL).</p>
    </div>
    <div class="team"><span>Made by</span><b>Qunoo A K Taweel</b><small>23291712</small><b>Zeynep Arican</b><small>24290319</small></div>
   </div>
@@ -152,7 +152,29 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
    <div class="st"><b>Validator</b><span>grammar and safety limits; falls back to rules, then to “hover, land”</span><span class="mono">JSON plan</span></div>
    <div class="st"><b>Robot</b><span>goto(north, east, altitude) with the course kontrol.py in ArduCopter SITL; motion files for the NAO in Webots</span><span class="mono">ArduPilot + Webots</span></div>
   </div>
-  <p class="note">One model learns three jobs at once: drone commands (D), sumo coach sentences (C) and sumo states (S).</p>
+  <p class="note">One model learns four jobs at once: maze moves (M), sumo moves (S), sumo coach sentences (C) and drone commands (D).</p>
+ </div>
+</section>
+
+<section class="band paper" id="maze">
+ <div class="wrap">
+  <h2 id="mtitle">In a maze the tiny LM chooses every move</h2>
+  <p>The drone does not know the walls. In every cell it only knows what its four range sensors see, how often it has already been in each neighbouring cell, and where the exit is (like a GPS waypoint). That becomes one sentence, and the tiny LM answers <code>north</code>, <code>east</code>, <code>south</code> or <code>west</code>. The only rule outside the model is a safety check that refuses a move into a wall. If the drone meets exactly the same situation again, the direction is drawn from the LM's own probabilities instead of always its top answer, so it does not circle forever. Below, the model runs live in your browser on a random maze it has never seen.</p>
+  <div class="sumo">
+   <div class="panel">
+    <form id="mf"><button id="mnew" type="button" disabled>New random maze</button><button id="mrun" type="button" disabled>Let the tiny LM fly it</button></form>
+    <label>Sentence sent to the model</label>
+    <div class="mono" id="mprompt" style="overflow-wrap:anywhere;min-height:3em">…</div>
+    <label style="margin-top:12px">Tiny LM answers</label>
+    <div class="action" id="manswer">…</div>
+    <div class="note" id="minfo"></div>
+   </div>
+   <div class="panel" style="display:grid;place-items:center"><canvas id="mcanvas" width="300" height="300" style="width:100%;max-width:300px;aspect-ratio:1" role="img" aria-label="Top view of the maze, the drone's path, start and exit"></canvas></div>
+  </div>
+  <div class="res" id="mtiles"></div>
+  <figure style="margin:0 0 14px" id="mfig" hidden><img src="img/maze_flights.png" alt="Three test mazes flown in ArduCopter SITL: walls, start, exit and the flown path" style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px"><figcaption class="note">The three test mazes flown in ArduCopter SITL with the course kontrol.py (cells are 10 m). Logs: <code>eval/maze_sitl/</code>.</figcaption></figure>
+  <div class="scroll"><table id="mtable"><thead><tr><th>Brain (same information in every cell)</th><th class="n">Exit reached</th><th class="n">Moves / shortest</th><th class="n">Shortest path found</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">200 random test mazes (5 to 8 cells a side) whose seeds are never used in training. Run it yourself: <code>python -m tinyllm.maze_eval</code>.</p>
  </div>
 </section>
 
@@ -183,6 +205,10 @@ footer{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
    </div>
    <div class="panel" style="display:grid;place-items:center"><svg class="ring" id="ring" viewBox="0 0 300 300" role="img" aria-label="Top view of the ring showing our robot and the opponent"></svg></div>
   </div>
+  <h3 style="margin-top:28px">Real games against the six official opponents</h3>
+  <p>In Webots R2023b, with the competition's own world and referee, our robot played Alice, Bob, Charlie, David, Eve and Fatima, three games each: <b>17 of 18 won</b>, all by knock-out (Alice 3/3, Bob 3/3, Charlie 3/3, David 3/3, Eve 3/3, Fatima 2/3). Logs of every game and every LM decision: <code>eval/sumo_league/</code>.</p>
+  <p><b>Ring edge.</b> The competition robot has no GPS, so it looks at the floor with its bottom camera: the ring is cream, the border a red band, outside brown parquet. If more than 18&nbsp;% of the lower half of the image is band or parquet, the state says <code>edge=near</code> and the LM steps back (<code>back_to_center</code>), unless it is pushing the opponent. In the 18 games that happened 39 times. With the first model: 6/6 wins with the edge camera, 5/6 without (it walked out against David).</p>
+  <p><b>Learning from games.</b> We played 174 games, logged every decision and scored what it caused with the referee's positions. In one situation (opponent on the right, far away) <code>push</code> clearly beat the rule table's <code>turn_right</code>, so the model was retrained and now pushes there.</p>
  </div>
 </section>
 
@@ -230,11 +256,15 @@ python -m tinyllm.cli "fly a 2 m circle then land"</pre>
    <h3>Drone in ArduCopter SITL (Windows)</h3>
    <p>1. Run <code>Kur.bat</code> once in the course <code>ardu-sim</code> folder. 2. Start <code>Simulasyonu Baslat.bat</code> and wait about 30 seconds. 3. Open <code>Betik Konsolu.bat</code> and type:</p>
    <pre>python -m pip install numpy matplotlib
+python PATH\webots-tinyllm-robots\ardupilot\maze_flight.py --maze 2
 python PATH\webots-tinyllm-robots\ardupilot\llm_flight.py "fly a 20 meter square at 10 meters then land"
 python PATH\webots-tinyllm-robots\ardupilot\plot_flight.py flight_log.csv</pre>
    <p>Watch it on the MAVProxy map, or in 3D with <code>FlightGear Goruntusu.bat</code>.</p>
    <h3>Sumo</h3>
-   <p>Run <code>scripts/package_sumo.sh</code> and copy <code>sumo/participant</code> into a fork of the cyberbotics wrestling template.</p>
+   <p>With Webots R2023b and clones of <code>cyberbotics/wrestling</code> and <code>wrestling-eve</code> (or any of the six opponents):</p>
+   <pre>pip install numpy opencv-python scipy ahrs
+python scripts/run_sumo_league.py --wrestling wrestling --opponents-dir opponents --opponents eve --games 1 --show</pre>
+   <p>To enter the competition, run <code>scripts/package_sumo.sh</code> and copy <code>sumo/participant</code> into a repository made from the wrestling template.</p>
   </div>
  </div>
 </section>
@@ -245,6 +275,7 @@ python PATH\webots-tinyllm-robots\ardupilot\plot_flight.py flight_log.csv</pre>
 <script src="model/results.js"></script>
 <script src="model/weights.js"></script>
 <script src="model/sitl.js"></script>
+<script src="model/maze.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -364,7 +395,7 @@ const R = window.TINYLLM_RESULTS;
 if (R) {
   const d = R.drone, hw = d["handwritten EN"].tinyllm, hwt = d["handwritten TR"].tinyllm;
   $("rtitle").textContent = `The tiny LM understood ${Math.round(100 * (hw.exact * hw.n + hwt.exact * hwt.n) / (hw.n + hwt.n))}% of our handwritten commands, and the regex rules ${Math.round(100 * (d["handwritten EN"].regex.exact * hw.n + d["handwritten TR"].regex.exact * hwt.n) / (hw.n + hwt.n))}%`;
-  const tiles = [[R.params.toLocaleString("en"), "parameters"], [`${R.size_kb_int8} KB`, "weights as int8"], [`${R.latency_ms_drone_median} ms`, "per drone command (Python, CPU)"], [`${(100 * R.sumo_agreement).toFixed(0)}%`, "agreement with the sumo rule teacher"]];
+  const tiles = [[R.params.toLocaleString("en"), "parameters"], [`${R.size_kb_int8} KB`, "weights as int8"], [`${R.latency_ms_drone_median} ms`, "per drone command (Python, CPU)"], ["17/18", "sumo games won vs the six official robots"]];
   $("tiles").innerHTML = tiles.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
   $("rtable").tBodies[0].innerHTML = Object.entries(d).map(([k, v]) => {
     const a = v.tinyllm.exact, b = v.regex.exact;
@@ -381,6 +412,90 @@ if (S) {
   $("stable").tBodies[0].innerHTML = S.results.map((r) => `<tr><td>${esc(r.command)}</td><td class="mono">${esc(r.tiny_lm)}</td><td class="n">${r.flight_completed ? Math.round(r.seconds) + " s" : "failed"}</td><td class="n">${r.path_error_mean_m} / ${r.path_error_max_m} m</td><td class="n ${r.success ? "win" : ""}">${r.success ? "success" : "fail"}</td></tr>`).join("");
 }
 
+
+// ---------------- maze (same rules as tinyllm/maze.py)
+const DIRS = ["north", "east", "south", "west"], DELTA = { north: [0, 1], east: [1, 0], south: [0, -1], west: [-1, 0] };
+let mz = null, mrun = null, mtimer = 0;
+function rng(seed) { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function makeMaze(w, h, r) {
+  const key = (a, b) => [a, b].map(String).sort().join("|"), pass = new Set(), seen = new Set(["0,0"]), stack = [[0, 0]];
+  while (stack.length) {
+    const c = stack[stack.length - 1];
+    const opts = DIRS.map((d) => [c[0] + DELTA[d][0], c[1] + DELTA[d][1]]).filter(([x, y]) => x >= 0 && y >= 0 && x < w && y < h && !seen.has(x + "," + y));
+    if (!opts.length) { stack.pop(); continue; }
+    const n = opts[Math.floor(r() * opts.length)]; pass.add(key(c, n)); seen.add(n + ""); stack.push(n);
+  }
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) for (const d of ["north", "east"]) { const n = [x + DELTA[d][0], y + DELTA[d][1]]; if (n[0] < w && n[1] < h && r() < 0.1) pass.add(key([x, y], n)); }
+  const cells = []; for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) cells.push([x, y]);
+  const start = cells[Math.floor(r() * cells.length)];
+  const far = cells.filter((c) => Math.abs(c[0] - start[0]) + Math.abs(c[1] - start[1]) >= Math.floor((w + h) / 2));
+  const goal = far[Math.floor(r() * far.length)];
+  return { w, h, pass, start, goal, open: (c, d) => { const n = [c[0] + DELTA[d][0], c[1] + DELTA[d][1]]; return n[0] >= 0 && n[1] >= 0 && n[0] < w && n[1] < h && pass.has(key(c, n)); } };
+}
+function mazePrompt(obs) {
+  const word = (v) => v === null ? "wall" : v === 0 ? "open" : v === 1 ? "visited" : `visited ${Math.min(v, 9)} times`;
+  const parts = []; if (obs.dy) parts.push(`${Math.abs(obs.dy)} ${obs.dy > 0 ? "north" : "south"}`); if (obs.dx) parts.push(`${Math.abs(obs.dx)} ${obs.dx > 0 ? "east" : "west"}`);
+  return DIRS.map((d) => `${d} ${word(obs[d])}`).join(", ") + ". " + (parts.length ? "goal " + parts.join(" ") : "goal here");
+}
+function drawMaze() {
+  const c = $("mcanvas"), g = c.getContext("2d"), W = 300, S = (W - 20) / Math.max(mz.w, mz.h), ox = 10, oy = 10;
+  const X = (x) => ox + x * S, Y = (y) => oy + (mz.h - 1 - y) * S;
+  g.fillStyle = css("--bg"); g.fillRect(0, 0, W, W);
+  g.fillStyle = "rgba(255,90,31,.25)"; g.fillRect(X(mz.goal[0]) + 2, Y(mz.goal[1]) + 2, S - 4, S - 4);
+  g.fillStyle = css("--grid"); g.fillRect(X(mz.start[0]) + 2, Y(mz.start[1]) + 2, S - 4, S - 4);
+  g.strokeStyle = css("--ink"); g.lineWidth = 2.5; g.lineCap = "round"; g.beginPath();
+  for (let x = 0; x < mz.w; x++) for (let y = 0; y < mz.h; y++) {
+    if (!mz.open([x, y], "north")) { g.moveTo(X(x), Y(y)); g.lineTo(X(x + 1), Y(y)); }
+    if (!mz.open([x, y], "east")) { g.moveTo(X(x + 1), Y(y)); g.lineTo(X(x + 1), Y(y) + S); }
+    if (y === 0) { g.moveTo(X(x), Y(0) + S); g.lineTo(X(x + 1), Y(0) + S); }
+    if (x === 0) { g.moveTo(X(0), Y(y)); g.lineTo(X(0), Y(y) + S); }
+  }
+  g.stroke();
+  if (mrun) {
+    g.strokeStyle = css("--blue"); g.lineWidth = 3; g.beginPath();
+    mrun.path.forEach((p, i) => { const a = X(p[0]) + S / 2, b = Y(p[1]) + S / 2; i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.stroke();
+    const p = mrun.path[mrun.path.length - 1]; g.fillStyle = css("--orange"); g.beginPath(); g.arc(X(p[0]) + S / 2, Y(p[1]) + S / 2, S / 4, 0, 7); g.fill();
+  }
+}
+function newMaze() {
+  clearTimeout(mtimer); const r = rng(Math.floor(Math.random() * 1e9));
+  mz = makeMaze(5 + Math.floor(r() * 3), 5 + Math.floor(r() * 3), r); mrun = null;
+  $("mprompt").textContent = "…"; $("manswer").textContent = "…"; $("minfo").textContent = `${mz.w} x ${mz.h} cells. Light blue: start, orange: exit.`; drawMaze();
+}
+function mazeStep() {
+  const c = mrun.cell, obs = { dx: mz.goal[0] - c[0], dy: mz.goal[1] - c[1] };
+  for (const d of DIRS) obs[d] = mz.open(c, d) ? (mrun.visits[[c[0] + DELTA[d][0], c[1] + DELTA[d][1]]] || 0) : null;
+  const prompt = mazePrompt(obs), t = performance.now();
+  let ans = lm.complete(`m:${prompt}>`, 8).trim();
+  if (mrun.seen.has(prompt)) {  // same situation again: draw from the LM's own probabilities (as LMPilot in tinyllm/maze.py)
+    const p = lm.probs(`m:${prompt}>`), w = DIRS.map((d) => p[d[0]] || 0), tot = w.reduce((a, b) => a + b, 0) || 1;
+    let u = Math.random() * tot; ans = DIRS.find((d, i) => (u -= w[i]) < 0) || ans; mrun.sampled++;
+  }
+  mrun.seen.add(prompt);
+  const ms = performance.now() - t;
+  let d = ans; const safe = DIRS.includes(ans) && obs[ans] !== null;
+  if (!safe) { mrun.refused++; d = DIRS.filter((x) => obs[x] !== null).sort((a, b) => obs[a] - obs[b])[0]; }
+  mrun.cell = [c[0] + DELTA[d][0], c[1] + DELTA[d][1]]; mrun.visits[mrun.cell] = (mrun.visits[mrun.cell] || 0) + 1; mrun.path.push(mrun.cell);
+  $("mprompt").textContent = prompt; $("manswer").textContent = safe ? ans : `${ans} → refused, ${d}`;
+  const done = mrun.cell[0] === mz.goal[0] && mrun.cell[1] === mz.goal[1], over = mrun.path.length > 4 * mz.w * mz.h;
+  $("minfo").textContent = `Move ${mrun.path.length - 1}, ${ms.toFixed(0)} ms per decision, refused by the safety check: ${mrun.refused}, sampled in a repeated situation: ${mrun.sampled}.` + (done ? " Exit reached, landing." : over ? " Move budget used up: the drone lands where it is." : "");
+  drawMaze();
+  if (!done && !over) mtimer = setTimeout(mazeStep, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350);
+  else $("mrun").disabled = false;
+}
+$("mnew").addEventListener("click", newMaze);
+$("mrun").addEventListener("click", () => { if (!lm) return; clearTimeout(mtimer); mrun = { cell: mz.start, path: [mz.start], visits: { [mz.start]: 1 }, refused: 0, sampled: 0, seen: new Set() }; $("mrun").disabled = true; mazeStep(); });
+newMaze();
+const M = window.TINYLLM_MAZE;
+if (M) {
+  const lmr = M.offline.brains.lm;
+  $("mtitle").textContent = `In a maze the tiny LM chooses every move: ${lmr.reached_exit} of ${lmr.mazes} unseen mazes solved`;
+  $("mtiles").innerHTML = M.tiles.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+  const NAME = { lm: "Tiny LM (ours)", lm_greedy_only: "Tiny LM, always its top answer (no sampling)", greedy: "Hand-written rule: least visited, then towards the exit", wall: "Right-hand wall follower", random: "Random open way" };
+  $("mtable").tBodies[0].innerHTML = Object.entries(M.offline.brains).map(([k, v]) => `<tr><td>${esc(NAME[k] || k)}</td><td class="n">${v.reached_exit} / ${v.mazes}</td><td class="n">${v.moves_vs_shortest_mean ?? "–"}</td><td class="n">${v.shortest_path_found}</td></tr>`).join("");
+  if (M.sitl_figure) $("mfig").hidden = false;
+}
+
 // ---------------- boot
 $("f").addEventListener("submit", (e) => { e.preventDefault(); if (lm) plan($("cmd").value); });
 $("chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { $("cmd").value = EX[+b.dataset.i]; if (lm) plan($("cmd").value); } });
@@ -391,7 +506,7 @@ setTimeout(() => {
   try {
     lm = new lib.TinyLM(window.TINYLLM_WEIGHTS);
     $("status").textContent = `Ready: ${lm.nParams.toLocaleString("en")} parameters running in your browser.`;
-    $("go").disabled = false; $("cgo").disabled = false;
+    $("go").disabled = false; $("cgo").disabled = false; $("mnew").disabled = false; $("mrun").disabled = false;
     $("cgo").textContent = `Style: ${style}`;
     plan($("cmd").value); sumo();
   } catch (e) { $("status").textContent = "The model could not load: " + e.message; }

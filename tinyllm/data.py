@@ -1,8 +1,9 @@
-"""Synthetic training data for the three small tasks one tiny LM learns.
+"""Synthetic training data for the four small tasks one tiny LM learns.
 
   D: drone command (English or Turkish)  ->  DSL plan, e.g. "square 2;land"
   C: coach sentence for the sumo robot   ->  style word, e.g. "aggressive"
   S: sumo robot state string             ->  action word, e.g. "push"
+  M: drone maze situation (one sentence) ->  direction word, e.g. "east"   (see tinyllm/maze.py)
 
 Every example is one line:  "<task>:<input>><output>\n"
 """
@@ -180,11 +181,14 @@ LAND_ONLY_TR = ["in", "iniş yap", "yere in", "şimdi in", "hemen in"]
 REJECT_EN = ["take a photo", "take a picture of the house", "drop the package", "follow that car", "fly to istanbul",
              "turn on the camera", "record a video", "spray the field", "attack the building", "fly over the airport",
              "land on the roof of the car", "deliver the pizza", "find my phone", "do a flip", "fly into the tree",
-             "shoot the target", "sing a song", "what is the weather", "hello drone", "go home to ankara"]
+             "shoot the target", "sing a song", "what is the weather", "hello drone", "go home to ankara",
+             "fly to bursa", "fly to antalya", "go to paris", "fly to london", "fly to konya", "go to berlin",
+             "fly to trabzon", "fly to the city center", "fly to the next town"]
 REJECT_TR = ["fotoğraf çek", "evin fotoğrafını çek", "iskeleye inince fotoğraf çek", "iskeleye inmeden fotoğraf çek",
              "paketi bırak", "o arabayı takip et", "istanbula uç", "kamerayı aç", "video çek", "tarlayı ilaçla",
              "binaya saldır", "havalimanının üstünden uç", "arabanın çatısına in", "pizzayı teslim et", "telefonumu bul",
-             "takla at", "ağaca çarp", "hedefi vur", "şarkı söyle", "hava nasıl", "merhaba drone", "ankaraya dön"]
+             "takla at", "ağaca çarp", "hedefi vur", "şarkı söyle", "hava nasıl", "merhaba drone", "ankaraya dön",
+             "bursaya uç", "antalyaya git", "parise uç", "konyaya git", "trabzona uç", "şehir merkezine uç"]
 
 
 def reject_example(r, tr):
@@ -359,14 +363,26 @@ def all_sumo_states():
 
 
 def sumo_example(r):
+    if SUMO_LABELS and r.random() < 0.3:  # the few states learned from games: show them more often
+        key = r.choice(sorted(SUMO_LABELS))
+        return f"S:{key}", SUMO_LABELS[key]
     s = {k: r.choice(v) for k, v in SUMO_FIELDS.items()}
-    return f"S:{sumo_state_str(s)}", sumo_teacher(s)
+    return f"S:{sumo_state_str(s)}", sumo_label(s)
 
 
 # --------------------------------------------------------------------- dataset
-def make_dataset(n, seed=0, mix=(0.75, 0.1, 0.15)):
+SUMO_LABELS = None  # optional {state string: action} learned from games (tinyllm/sumo_learn.py)
+
+
+def sumo_label(s):
+    key = sumo_state_str(s)
+    return SUMO_LABELS.get(key, sumo_teacher(s)) if SUMO_LABELS else sumo_teacher(s)
+
+
+def make_dataset(n, seed=0, mix=(0.75, 0.1, 0.15, 0.0)):
+    from .maze import maze_example
     r = random.Random(seed)
-    gens = [drone_example, coach_example, sumo_example]
+    gens = [drone_example, coach_example, sumo_example, maze_example][:len(mix)]
     out = []
     for _ in range(n):
         g = r.choices(gens, mix)[0]

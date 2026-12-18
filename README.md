@@ -4,21 +4,26 @@
 
 [![tests](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml/badge.svg)](https://github.com/Qanoo-Taweel/webots-tinyllm-robots/actions/workflows/tests.yml)
 
-A **230K-parameter language model** (the Llama shape of Karpathy's *stories260K*) turns a spoken-style sentence,
-in English or Turkish, into a short robot plan. The plan flies a drone in the course **ArduCopter SITL** simulator
-and drives a NAO robot in the webots.cloud **humanoid wrestling (sumo)** competition.
+A **230K-parameter language model** (the Llama shape of Karpathy's *stories260K*) is the main brain of two robots:
+
+- **Drone in a maze (ArduCopter SITL):** in every cell the drone describes what its range sensors see in one
+  sentence, and the tiny LM decides where to go next: `north`, `east`, `south` or `west`. It finds the exit of
+  **168 of 200 mazes it has never seen**, and flew three test mazes in the course simulator with the course `kontrol.py`.
+- **Sumo / humanoid wrestling (Webots):** every time a motion ends, the NAO robot describes the situation and the
+  tiny LM picks its next move. It sees the ring edge with its bottom camera, played **18 games against the six official
+  opponents (won 17)**, and some of its moves were changed by what it learned from 174 real games.
+
+The same model also turns a spoken-style sentence (English or Turkish) into a flight plan.
 
 ![Demo: the tiny LM plans a 20 m square, the course kontrol.py flies it in ArduCopter SITL](docs/img/demo_flight.gif)
-
-*`python ardupilot/llm_flight.py "fly a 20 meter square at 10 meters then land"`: the tiny LM writes the plan
-(grey, dashed), ArduCopter SITL flies it (blue).*
 
 | | Link |
 |---|---|
 | Report (PDF) | [`report/report.pdf`](report/report.pdf) |
-| Website with a live in-browser demo of the model | <https://qanoo-taweel.github.io/webots-tinyllm-robots/> (or open [`docs/index.html`](docs/index.html)) |
-| SITL flight results | [`eval/sitl_results.json`](eval/sitl_results.json), flown paths in [`eval/sitl/`](eval/sitl/) |
-| Accuracy results | [`eval/results.json`](eval/results.json) |
+| Website with live in-browser demos (maze, flight plans, sumo) | <https://qanoo-taweel.github.io/webots-tinyllm-robots/> (or open [`docs/index.html`](docs/index.html)) |
+| Maze results | [`eval/maze_results.json`](eval/maze_results.json) (200 mazes), SITL flights in [`eval/maze_sitl/`](eval/maze_sitl/) |
+| Sumo games vs the official robots | [`eval/sumo_league/`](eval/sumo_league/) (every game: result, every LM decision, referee positions) |
+| Plan accuracy | [`eval/results.json`](eval/results.json) |
 
 ---
 
@@ -26,12 +31,12 @@ and drives a NAO robot in the webots.cloud **humanoid wrestling (sumo)** competi
 
 1. [The task](#1-the-task)
 2. [How the language model is used](#2-how-the-language-model-is-used)
-3. [Results](#3-results)
-4. [Safety and failure handling](#4-safety-and-failure-handling)
-5. [Quick start (no simulator)](#5-quick-start-no-simulator)
-6. [Fly the drone in the course simulator](#6-fly-the-drone-in-the-course-simulator-ardupilot-sitl)
-7. [Run the sumo robot](#7-run-the-sumo-robot-webotscloud-wrestling)
-8. [Train and test it yourself](#8-train-and-test-it-yourself)
+3. [Drone: finding the way out of a maze](#3-drone-finding-the-way-out-of-a-maze)
+4. [Sumo: wrestling the official opponents](#4-sumo-wrestling-the-official-opponents)
+5. [Drone: sentence to flight plan](#5-drone-sentence-to-flight-plan)
+6. [Safety and failure handling](#6-safety-and-failure-handling)
+7. [Run it yourself](#7-run-it-yourself)
+8. [Train and test](#8-train-and-test)
 9. [Project structure](#9-project-structure)
 10. [Limitations and honest notes](#10-limitations-and-honest-notes)
 11. [Türkçe özet](#11-türkçe-özet)
@@ -40,46 +45,28 @@ and drives a NAO robot in the webots.cloud **humanoid wrestling (sumo)** competi
 
 ## 1. The task
 
-1. **Drone:** make a drone follow a path using a language model, in the course simulator
-   (ArduPilot **ArduCopter SITL + MAVProxy**, package [`ardu-sim`](https://github.com/savastakan/ardu-sim)),
-   driven from Python with the course starter code `kontrol.py`.
-2. **Sumo:** propose a controller for the webots.cloud
-   [Humanoid Robot Wrestling](https://github.com/cyberbotics/wrestling) competition (two NAO robots in a ring).
+Use a language model from the course list as the **main brain** of a robot, for one of two tasks:
+robot **wrestling (sumo)** in the webots.cloud [Humanoid Robot Wrestling](https://github.com/cyberbotics/wrestling)
+competition, or a **drone that finds its way through a maze** in the course simulator
+(ArduPilot **ArduCopter SITL + MAVProxy**, package [`ardu-sim`](https://github.com/savastakan/ardu-sim),
+driven with the course starter code `kontrol.py`). We did both.
 
-One of the small models from the course list had to be used. We chose **stories260K** (llama2.c), so the whole
-system has to work with a model small enough for a microcontroller.
+We chose **stories260K** (llama2.c), so the whole system has to work with a model small enough for a microcontroller.
 
 ## 2. How the language model is used
 
-The model only **plans**. Normal control code does the moving.
-
-![Pipeline: sentence → tiny LM → command text → validator → robot](report/pipeline.png)
-
-```
-"10 metre yükseklikte 20 metre kare çiz sonra in"
-        │
-        ▼  tiny LM (character level, 30 ms on a laptop CPU)
-"takeoff 10;square 20;land"
-        │
-        ▼  validator (grammar + safety limits)  ── fails? → regex rules → "hover 3;land"
-JSON plan → waypoints
-        │
-        ▼  course kontrol.py: set_mode("GUIDED"), arm(), takeoff(10), goto(...), land()
-ArduCopter SITL autopilot flies the path
-```
-
-The same model does three jobs. A one-letter prefix tells it which:
+One tiny model, four jobs. A one-letter prefix tells it which:
 
 | Job | Input | Model output |
 |---|---|---|
-| `d:` drone command | `fly a 20 meter square at 10 meters then land` | `takeoff 10;square 20;land` |
-| `d:` drone command (Turkish) | `10 metre ileri git ama inme` | `forward 10;stay` |
-| `d:` impossible command | `iskeleye inince fotoğraf çek` | `reject` |
+| `m:` maze move | `north open, east wall, south visited, west visited 3 times. goal 2 north 3 west` | `north` |
+| `s:` sumo move | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
 | `c:` sumo coach | `attack hard and push him out` | `aggressive` |
-| `s:` sumo state | `sty=agg opp=center dist=near me=up edge=safe t=mid` | `push` |
+| `d:` drone command | `10 metre yükseklikte 20 metre kare çiz sonra in` | `takeoff 10;square 20;land` |
+| `d:` impossible command | `iskeleye inince fotoğraf çek` | `reject` |
 
-**Why a small command language and not JSON?** Short outputs are much easier for a tiny model to learn.
-The model writes `square 20`; Python turns it into JSON and checks it ([`tinyllm/dsl.py`](tinyllm/dsl.py)).
+The LM decides; normal control code does the moving (ArduPilot's position controller for the drone, NAO motion
+files for the wrestler). Every answer goes through a safety check before it reaches the robot (section 6).
 
 | Model | |
 |---|---|
@@ -87,202 +74,237 @@ The model writes `square 20`; Python turns it into JSON and checks it ([`tinyllm
 | Size | 5 layers, d = 64, 8 heads, 4 KV heads, **230,784 parameters** |
 | Vocabulary | 55 characters (English + Turkish letters, digits, `;`, `>`) |
 | File size | 915 KB float32, **225 KB int8** |
-| Training data | 80,000 synthetic examples from templates (drone 75 %, 35 % of them Turkish; coach 10 %; sumo 15 %) |
-| Training | about 43 min on a 4-core CPU, then a 10 min fine-tune for `stay` / `reject` |
+| Training data | synthetic examples (drone 40 %, coach 5 %, sumo 12 %, maze 43 % in the last runs) + situations from the LM's own maze runs (DAgger) + labels learned from Webots games |
+| Training | about 43 min on a 4-core CPU for the first model, about 2.5 h more for the maze and sumo learning |
 | Runtime | pure NumPy (drone, Webots) and JavaScript (website), no PyTorch needed; matches PyTorch to 1e-6 |
-| Original checkpoint | `python -m tinyllm.train --init stories260K.pt` fine-tunes Karpathy's checkpoint instead |
 
-## 3. Results
+## 3. Drone: finding the way out of a maze
 
-**Drone in ArduCopter SITL: 10 of 10 flights succeeded** (3 of them in Turkish). Mean distance from the
-planned path 0.14 m, worst 0.85 m (at corners, because `kontrol.goto` counts a point as reached within 1 m).
+The maze is virtual (SITL has no obstacles): walls are line segments on the ground, cells are 10 m.
+The drone **does not know the walls**. In every cell:
 
-| Sentence | Tiny LM plan | Path error mean / max |
-|---|---|---:|
-| fly a 20 meter square at 10 meters then land | `takeoff 10;square 20;land` | 0.15 / 0.81 m |
-| take off to 10 meters, go forward 20 meters, then right 20 meters and land | `takeoff 10;forward 20;right 20;land` | 0.13 / 0.79 m |
-| draw a triangle with side 25 meters at 8 meters height and then land | `takeoff 8;triangle 25;land` | 0.13 / 0.84 m |
-| fly a circle with radius 10 m at 12 meters then land | `takeoff 12;circle 10;land` | 0.22 / 0.85 m |
-| fly a 30 by 10 rectangle at 15 m and land | `takeoff 15;rect 30 10;land` | 0.14 / 0.83 m |
-| 10 metre yükseklikte 20 metre kare çiz sonra in | `takeoff 10;square 20;land` | 0.14 / 0.82 m |
-| 15 metre yüksekliğe kalk, 30 metre ileri git ve sonra iniş yap | `takeoff 15;forward 30;land` | 0.09 / 0.82 m |
-| kenarı 15 metre olan üçgen yap ardından yere in | `triangle 15;land` | 0.13 / 0.82 m |
-| go to x 20 y -20 at 10 meters, hover for 3 seconds then land | `takeoff 10;goto 20 -20;hover 3;land` | 0.11 / 0.82 m |
-| take off to 5 meters, fly a 10 meter square twice, then land | `takeoff 5;square 10 x2;land` | 0.21 / 0.84 m |
+1. `maze_flight.py` reads the drone's real position from SITL,
+2. four simulated range sensors cast a ray from that position to the nearest wall,
+3. one sentence for the LM: what is open, how often each neighbour was visited, where the exit is (like a GPS waypoint),
+4. the **tiny LM answers the direction**. If the drone is in exactly the same situation again, the direction is drawn
+   from the LM's own probabilities, so it cannot circle forever,
+5. safety check: a move into a wall is refused,
+6. `kontrol.goto()` flies to the next cell centre. At the exit it lands; after 4 × cells moves it lands where it is.
 
-![Six SITL flights, top view: planned (dashed) and flown (solid)](docs/img/sitl_paths.png)
+**How it learned.** Labels come from a shortest-path teacher that sees the whole maze (only during training).
+A model that only sees the teacher's good paths never learns to get out of its own loops, so we let the LM fly
+1,800 training mazes itself and added every situation it got into, with the teacher's answer (DAgger).
+Solved mazes went from 64 % → 68 % → 69 % → 75 % (top answer only) and 84 % with sampling in repeated situations.
 
-**Plan accuracy: tiny LM vs. hand-written regex rules** (exact = the whole plan is right).
-The handwritten sets were written by us, with phrasings the training templates never produced, so they are the honest test.
+**200 random test mazes** (5 to 8 cells a side, seeds never used in training):
 
-| Test set | Commands | Tiny LM | Regex rules |
+| Brain (same information in every cell) | Exit reached | Moves / shortest (median) | Shortest path found |
 |---|---:|---:|---:|
-| synthetic English (unseen seed) | 309 | **100 %** | 25 % |
-| synthetic Turkish (unseen seed) | 191 | **100 %** | 4 % |
-| handwritten, not in training | 39 | **97 %** | 41 % |
+| **Tiny LM (ours)** | **168 / 200** | 1.276 | 65 |
+| Tiny LM, always its top answer | 150 / 200 | 1.19 | 65 |
+| Hand-written rule: least visited, then towards the exit | 200 / 200 | 1.23 | 82 |
+| Right-hand wall follower | 180 / 200 | 1.50 | 43 |
+| Random open way | 64 / 200 | 6.90 | 0 |
+
+The LM beats the wall follower and random, but not the hand-written rule, which always finds the exit.
+When the LM finds the exit it usually takes a short path; when it fails, it circles in one area.
+
+**In the course simulator** (ArduCopter SITL 4.6.3, course `copter.parm`, `kontrol.py` unchanged):
+
+![The three test mazes flown in ArduCopter SITL](docs/img/maze_flights.png)
+
+| Test maze | Size | Shortest path | Flights reaching the exit | Moves (each flight) | Flight time (mean) | Closest to a wall | Refused by safety check |
+|---|---|---:|---:|---|---:|---:|---:|
+| 1 | 5 x 5 | 11 | 5 / 5 | 13, 13, 13, 13, 13 | 85 s | 4.5 m | 0 |
+| 2 | 6 x 6 | 14 | 5 / 5 | 20, 20, 20, 20, 20 | 114 s | 4.5 m | 0 |
+| 3 | 8 x 8 | 14 | 5 / 5 | 162, 158, 216, 138, 86 | 673 s | 4.5 m | 0 |
+
+The LM needed about 116 ms per decision during the flights (simulator running on the same CPU). On mazes 1 and 2 the LM takes the same route every time (13 and 20 moves). On maze 3 it always got out, but circled first: it met the same situation again and again, and the sampling eventually took it out.
+
+## 4. Sumo: wrestling the official opponents
+
+Every time a NAO motion ends, the robot writes its situation as text: where the opponent is in the camera
+(left, centre, right, none) and how big (near, mid, far), whether it has fallen (accelerometer), whether the
+**ring edge** is right in front of its feet (bottom camera), and the match time. The tiny LM picks one of 8 actions
+(`get_up`, `back_to_center`, `push`, `advance`, `turn_left`, `turn_right`, `search`, `explore`), and each action
+plays a NAO motion file. A coach sentence (`coach.txt`) sets the style.
+
+**What happens at the ring edge?** The competition NAO has no GPS. Its bottom camera looks at the floor just in
+front of the feet: the ring is cream, its border a red band, outside brown parquet. If more than 18 % of the lower
+half of the image is band or parquet, the state says `edge=near`, and the LM answers `back_to_center`
+(a step backwards), unless the opponent is right in front of us, then it keeps pushing.
+The threshold was set on real Webots images ([`eval/sumo_edge_calibration.json`](eval/sumo_edge_calibration.json)).
+
+**Against the six official opponents** (Webots R2023b, the competition's own world and referee, headless,
+`scripts/run_sumo_league.py`, 3 games each, coach "attack hard and push him out"):
+
+| Opponent | Final model (with fall fix) | Mean game length | Before the fall fix |
+|---|:---:|---:|:---:|
+| Alice | W W W | 33 s | W W L |
+| Bob | W W W | 41 s | W W W |
+| Charlie | W W W | 24 s | W W W |
+| David | W W W | 42 s | W L W |
+| Eve | W W W | 52 s | W W W |
+| Fatima | W L W | 37 s | L W L |
+| **Total** | **17 / 18** | | 14 / 18 |
+
+All games ended by knock-out (W = the opponent stayed down for 10 s). In the 18 final games the edge camera saw the border 46 times: the LM stepped back 39 times, pushed 3 times (opponent right in front) and got up 4 times. The one loss (Fatima, game 2): our robot was knocked down and three get-up motions in a row failed. These example robots are simple demo controllers, and 3 games each is a small sample.
+
+Edge detection matters: with the first model, one game against each opponent, **6/6 wins with the edge camera and
+5/6 without** (against David it walked out of the ring). Folders `eval/sumo_league/round1_*`.
+
+**Learning from games, not only from the table.** The first model copied a rule teacher. We then played 174 games
+(with some random moves to try alternatives) and logged every decision. The referee's positions show what each
+decision caused in the next 3 decisions: opponent knocked down +1, we knocked down −1, near the border −0.5,
+new ring area +0.5. A situation's label is changed only if another action was clearly better
+(at least 6 tries, better by 0.25 plus its standard error). One situation passed:
+*opponent on the right, far, we are standing*: `push` (mean 1.09, 17 tries) beats the table's `turn_right`
+(0.38, 68 tries), because a turn there often lost the opponent. The model was retrained with that label and now
+follows it in all 6 states ([`eval/sumo_learned_labels.json`](eval/sumo_learned_labels.json)). The rest of the table held up:
+everything else that was tried did not beat it clearly enough.
+
+To enter the real competition (official steps of <https://github.com/cyberbotics/wrestling>): use the template,
+run `scripts/package_sumo.sh`, copy `sumo/participant/` into `controllers/participant/`, add numpy to the Dockerfile
+(`sumo/Dockerfile.snippet`), and push. Details: [`sumo/README.md`](sumo/README.md).
+
+## 5. Drone: sentence to flight plan
+
+The first part of the project, still in use: a sentence becomes a validated plan that `kontrol.py` flies.
+
+```
+"10 metre yükseklikte 20 metre kare çiz sonra in"
+        │  tiny LM (character level, about 40 ms on a laptop CPU)
+"takeoff 10;square 20;land"
+        │  validator (grammar + safety limits)  ── fails? → regex rules → "hover 3;land"
+course kontrol.py: set_mode("GUIDED"), arm(), takeoff(10), goto(...), land()
+```
+
+**10 of 10 SITL flights succeeded** (3 in Turkish); mean distance from the planned path 0.14 m, worst 0.85 m.
+Details: [`eval/sitl_results.json`](eval/sitl_results.json).
+
+| Test set | Commands | Tiny LM exact | Regex rules exact |
+|---|---:|---:|---:|
+| synthetic English (unseen seed) | 318 | **100 %** | 25 % |
+| synthetic Turkish (unseen seed) | 182 | **100 %** | 4 % |
+| handwritten, not in training | 39 | **95 %** | 41 % |
 | handwritten outdoor (5 to 50 m, ArduPilot scale) | 29 | **100 %** | 34 % |
 | handwritten safety (`in` / `inme`, refusals) | 44 | **98 %** | 9 % |
-| sumo states (all 576) | 576 | **100 %** agreement with the rule teacher | |
 | sumo coach sentences | 37 | 81 % | |
 
-Speed: 33 ms median per drone command, 32 ms per sumo decision (Python/NumPy, laptop CPU).
-
-**Sumo in real Webots:** 4 games in the official wrestling world (Webots R2023b, its own referee and example
-opponent), one per coach style: **4 wins by knock-out**. The example opponent only waves and does not fight back,
-so this shows the whole controller works in the real competition world (camera, fall detection, get-up, LM
-decisions), not that it beats strong robots. Details: [`eval/sumo_webots_games.json`](eval/sumo_webots_games.json).
-
-## 4. Safety and failure handling
+## 6. Safety and failure handling
 
 | Situation | What happens | Checked in |
 |---|---|---|
-| `sonra in` / `then land` | plan ends with `land` | `tests/test_core.py::test_turkish_suffix_negation` |
-| `sonra inme` / `but do not land` (one letter different!) | plan ends with `stay`, the drone keeps hovering | same test, SITL flight `eval/sitl/inme.csv` |
-| Command the drone cannot or must not do (`fotoğraf çek`, `follow the red car`, `ankaraya uç`) | model answers `reject`, the drone does not take off | `test_model_on_safety_sentences` |
-| Plan breaks a limit (`fly a 500 meter square`, `200 metre yüksekliğe kalk`) | refused by the validator; never "repaired" by the regex rules | `test_limits_are_refused` |
-| Model writes text that is not a valid plan | regex rules are tried, then the safe default `hover 3;land` | `tinyllm/runtime.py` (`CommandParser.drone`) |
-| Sumo model writes an unknown action | the rule teacher's action is used | `CommandParser.sumo` |
-| Simulator not running / no position from the drone | stops before arming, nothing flies | `tests/test_flight_failures.py` |
-| Arming refused | stops, no take-off | same file |
-| Waypoint not reached, take-off refused, any error in the air | **failsafe landing** where the drone is, then a clear error | same file |
-| Ctrl+C during the flight | failsafe landing | same file |
-| Even the landing command fails (link lost) | error says so and tells you to take over in MAVProxy | same file |
-| Sumo robot falls (the competition NAO has no inertial unit) | accelerometer detects it, LM answers `get_up` | real Webots games |
+| Maze: LM answers a direction with a wall | refused, least visited open way instead, counted | `test_maze_and_sumo.py::test_move_into_wall_is_refused_and_replaced` |
+| Maze: LM keeps circling | same situation again → direction drawn from the LM's probabilities; after 4 × cells moves the drone lands | `test_lm_probabilities_and_sampling_in_repeated_situations`, `test_budget_stops_a_looping_brain` |
+| Maze: a `goto` fails in the air | failsafe landing where the drone is | `test_fly_maze_lands_if_goto_fails` |
+| Sumo: ring edge in front of the feet | `edge=near` → `back_to_center` | `test_edge_feature_matches_the_webots_calibration_frames` |
+| Sumo: fallen during a step | motion stopped after 0.5 s, LM asked again → `get_up` | league games |
+| Sumo: LM writes an unknown action | the rule teacher's action is used | `CommandParser.sumo` |
+| `sonra in` / `sonra inme` (one letter different!) | `land` / `stay` (keeps hovering) | `test_core.py::test_turkish_suffix_negation` |
+| Command the drone cannot or must not do (`fotoğraf çek`, `ankaraya uç`) | `reject`, no take-off | `test_model_on_safety_sentences` |
+| Plan breaks a limit (`fly a 500 meter square`) | refused by the validator, never "repaired" | `test_limits_are_refused` |
+| Simulator not running, arming refused | stops before take-off | `tests/test_flight_failures.py` |
+| Waypoint not reached, Ctrl+C, any error in the air | **failsafe landing**, clear error | same file |
 
-Limits: altitude 0.3 to 30 m; shapes, moves and go-to points up to 50 m (inside the 150 m SITL geofence);
-hover up to 30 s; repeats 1 to 5.
+Limits: altitude 0.3 to 30 m; shapes, moves and go-to points up to 50 m; hover up to 30 s; repeats 1 to 5.
 
-## 5. Quick start (no simulator)
+## 7. Run it yourself
 
-The trained weights are already in [`weights/`](weights/). Only NumPy is needed.
+**No simulator (NumPy only):**
 
 ```bash
 pip install numpy
+python ardupilot/maze_flight.py --maze 2 --dry-run          # the LM walks test maze 2 and prints every decision
 python -m tinyllm.cli "fly a 20 m circle at 10 m then land"
-python ardupilot/llm_flight.py --dry-run "10 metre yükseklikte 20 metre kare çiz sonra in"   # shows the kontrol.py calls
-python -m tinyllm.cli --coach "dikkatli ol"
 ```
 
-## 6. Fly the drone in the course simulator (ArduPilot SITL)
+**Drone in the course simulator (Windows, `ardu-sim`):**
 
-We use the course simulator package [`ardu-sim`](https://github.com/savastakan/ardu-sim) unchanged (Windows).
+1. In the `ardu-sim` folder run `Kur.bat` once, then `Simulasyonu Baslat.bat`. Wait about 30 s for a GPS position.
+2. Open `Betik Konsolu.bat` and type once: `python -m pip install numpy matplotlib`
+3. Maze: `python C:\path\to\webots-tinyllm-robots\ardupilot\maze_flight.py --maze 2` (about 2 minutes).
+   Then `python ...\ardupilot\plot_maze.py maze_logs\maze2_lm_01.json` draws walls and the flown path.
+4. Sentence: `python ...\ardupilot\llm_flight.py "fly a 20 meter square at 10 meters then land"`.
 
-1. In the `ardu-sim` folder run `Kur.bat` once (installs Python, MAVProxy and ArduCopter SITL into that folder).
-2. Download this repository (**Code → Download ZIP**) and unzip it, for example to your Desktop.
-3. Start the simulator: `Simulasyonu Baslat.bat`. Wait about 30 seconds, until the vehicle has a GPS position.
-4. Open `Betik Konsolu.bat` and type (once): `python -m pip install numpy matplotlib`
-5. Fly a sentence (tip: type `python `, then drag `llm_flight.py` into the window):
+Only one script can use port 14560 at a time. On Linux or macOS, build ArduCopter SITL from source and start it
+with the same command line as `Simulasyonu Baslat.bat`.
 
-   ```
-   python C:\Users\YOU\Desktop\webots-tinyllm-robots\ardupilot\llm_flight.py "fly a 20 meter square at 10 meters then land"
-   ```
+**Sumo in Webots R2023b** (Windows, Linux or macOS):
 
-   The script prints the tiny LM's plan and the `kontrol.py` calls, then flies them on `udpin:127.0.0.1:14560`.
-   Watch it on the MAVProxy map, or in 3D with `FlightGear Goruntusu.bat`.
-6. Plot planned vs flown path: `python ...\ardupilot\plot_flight.py flight_log.csv` → `flight_plot.png`.
-7. Optional, the full test (10 sentences, about 15 minutes): `python ...\ardupilot\evaluate_sitl.py`.
+```bash
+git clone https://github.com/cyberbotics/wrestling
+mkdir opponents && cd opponents
+for n in alice bob charlie david eve fatima; do git clone https://github.com/cyberbotics/wrestling-$n; done
+cd ..
+pip install numpy opencv-python scipy ahrs          # numpy for us, the rest for the opponents
+python scripts/run_sumo_league.py --wrestling wrestling --opponents-dir opponents --opponents eve --games 1 --show
+```
 
-Only one script can use port 14560 at a time, so close other scripts first.
-On Linux or macOS, build ArduCopter SITL from <https://github.com/ArduPilot/ardupilot> and start it with the same
-command line as `Simulasyonu Baslat.bat`
-(`arducopter -w --model + --speedup 1 --defaults copter.parm -I0 --serial1 udpclient:127.0.0.1:14560`,
-then `mavproxy.py --master tcp:127.0.0.1:5760 --out 127.0.0.1:14550`).
+`--show` opens the Webots window in real time; without it the games run fast and headless.
+`--games 3` against all six reproduces the table in section 4.
 
-| File | What it does |
-|---|---|
-| `ardupilot/kontrol.py` | course starter code, unchanged (`set_mode`, `arm`, `takeoff`, `goto`, `land`) |
-| `ardupilot/llm_flight.py` | sentence → tiny LM → plan → `kontrol.py` calls; logs the flown path to CSV |
-| `ardupilot/evaluate_sitl.py` | flies `eval/sitl_commands.tsv` and scores every flight |
-| `ardupilot/plot_flight.py` | planned vs flown path and path error |
-
-An earlier version of the drone part for Webots (Mavic 2 Pro) is kept in [`webots/`](webots/).
-
-## 7. Run the sumo robot (webots.cloud wrestling)
-
-Every time a NAO motion ends, the robot describes its situation as text (opponent position and size in the
-camera, fallen or not, near the ring edge, match time). The tiny LM picks one of 8 actions (`get_up`, `push`,
-`advance`, `turn_left`, ...), and each action plays a NAO motion file. A coach sentence sets the style.
-Details and our competition proposal are in [`sumo/README.md`](sumo/README.md) and the report.
-
-To enter the competition, following the official steps of <https://github.com/cyberbotics/wrestling>:
-
-1. On the wrestling repository click **Use this template** to create your own repository.
-2. In **this** repository run `scripts/package_sumo.sh` (copies the tiny LM and weights into `sumo/participant/`).
-3. Copy everything in `sumo/participant/` into `controllers/participant/` of your new repository.
-4. Replace the template's `participant.json` with ours (`sumo/participant.json`) and set your name and country.
-5. If numpy is missing, add the line in `sumo/Dockerfile.snippet` to `controllers/Dockerfile`.
-6. Commit and push to `main`. GitHub Actions checks the entry and plays a game; results are in the Actions tab.
-
-To play a game on your own computer (Webots R2023b, no window needed):
-`scripts/run_sumo_match.sh <path-to-wrestling-repo> "be careful and do not fall"`.
-
-## 8. Train and test it yourself
+## 8. Train and test
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests          # 81 tests: command language, safety, trained model, flight failures (about 3 s, NumPy only)
-python -m tinyllm.train         # about 40 min on a 4-core CPU, writes weights/tinyllm.pt
-python -m tinyllm.export        # NumPy + website weights
-python -m tinyllm.evaluate      # accuracy vs regex rules, latency, size → eval/results.json
-python scripts/make_figures.py  # report figures
-python scripts/build_report.py  # report.md / .docx / .pdf (needs pandoc and LibreOffice)
+python -m pytest tests            # 122 tests (about 2 min, NumPy only): commands, safety, maze, edge camera, game learning, flight failures
+python -m tinyllm.maze_eval       # 200 test mazes, all brains → eval/maze_results.json
+python -m tinyllm.sumo_learn eval/sumo_explore/* --out eval/sumo_learned_labels.json
+python -m tinyllm.train --help    # training and fine-tuning (--mix, --sumo-labels, --maze-extra)
+python -m tinyllm.evaluate        # plan accuracy vs regex rules → eval/results.json
+python scripts/build_report.py    # report.md / .docx / .pdf (needs pandoc and LibreOffice)
 ```
 
-To fine-tune the **original stories260K checkpoint** instead of training from scratch, download `stories260K.pt`
-and `tok512.model` from <https://huggingface.co/karpathy/tinyllamas/tree/main/stories260K>, then:
-
-```bash
-pip install sentencepiece
-python -m tinyllm.train --init stories260K.pt --tokenizer tok512.model --out weights_sp
-```
+`train.py --init stories260K.pt --tokenizer tok512.model` fine-tunes Karpathy's original checkpoint instead.
 
 ## 9. Project structure
 
 ```
 tinyllm/
   model.py        Llama model in PyTorch (llama2.c parameter names)
-  data.py         synthetic training data: drone (EN/TR), coach, sumo states + rule teacher
-  tokenizer.py    character tokenizer
-  train.py        training / fine-tuning
-  export.py       weights for NumPy, int8 and the website
+  data.py         synthetic training data for all four jobs + the sumo rule teacher
+  maze.py         mazes, sensor sentence, teacher, baselines, LMPilot, safety check
+  maze_eval.py    200 unseen mazes, LM vs baselines
+  maze_dagger.py  situations from the LM's own maze runs (DAgger)
+  sumo_learn.py   learn better sumo moves from logged Webots games
   runtime.py      NumPy inference + CommandParser (LM → validator → fallbacks)
-  dsl.py          command language, safety limits, waypoints, regex baseline
-  evaluate.py     accuracy, latency and size → eval/results.json
-  cli.py          try a sentence from the command line
-ardupilot/        drone in ArduCopter SITL with the course kontrol.py (main drone part)
-sumo/             wrestling participant controller and competition files
-webots/           earlier drone version for Webots (Mavic 2 Pro world, controller, plot)
-weights/          trained model (PyTorch, NumPy, int8) and training log
-eval/             handwritten test sets, results.json, SITL flight logs and sitl_results.json
-tests/            unit tests and flight failure tests (pytest)
-report/           report (Markdown source, PDF, DOCX) and figures
-docs/             project website (GitHub Pages) and demo images
-scripts/          figures, report build, sumo packaging, headless sumo game
+  dsl.py          flight command language, safety limits, regex baseline
+  train.py / export.py / evaluate.py / cli.py
+ardupilot/        drone in ArduCopter SITL with the course kontrol.py (maze_flight.py, llm_flight.py, plots)
+sumo/             wrestling participant controller (edge camera, fall handling) and competition files
+scripts/          run_sumo_league.py (games vs official opponents), report and website builders
+eval/             all results: mazes, SITL logs, sumo games (league, exploration), handwritten test sets
+tests/            pytest suite (runs in GitHub Actions)
+weights/          trained model (PyTorch, NumPy, int8) and full training log
+report/  docs/    report (PDF, DOCX, Markdown) and website
+webots/           earlier drone version for Webots (Mavic 2 Pro)
 ```
 
 ## 10. Limitations and honest notes
 
-- The SITL tests used ArduCopter 4.6.3 built on Linux; the course package uses the Windows build.
-  The command line, parameters and starter code are the same.
-- `kontrol.goto` stops 1 m before each point, so shapes smaller than about 3 m are rough.
-- Training data comes from templates, so unusual phrasings can still fail. Mistakes left on the handwritten sets:
-  "go up two meters then come back down two meters" gives `up 2;back 2` instead of `up 2;down 2`, and
-  "deliver this package to my friend" is not refused. Coach sentences: 7 of 37 wrong (for example "kendini koru").
-- Fixed in the second fine-tune: `10 metre yükseklikte 20 metre kare çiz` (height of 10 m or more, no ending) used to be
-  refused, because the refusal data had "large number + yükseklik". Counter-examples fixed it (0 of 210 such sentences
-  refused now) and the coach score went from 69 % to 81 %. The 10 SITL sentences give the same plans as before.
-- The sumo policy was learned from a rule teacher, not from real games yet, and its vision is a simple colour-blob detector.
-  It has only played the example opponent locally, not an official competition game.
-- Next steps: more paraphrases (Tatoeba / OPUS-MT), voice commands with Moonshine Micro, and running the int8 model
-  on a simulated microcontroller (Wokwi).
+- **Maze:** the LM solves 84 % of unseen mazes; the hand-written rule solves 100 %. The LM's advantage is that it
+  learned the behaviour from data and needs no hand-written logic, but it is not yet as reliable. On test maze 3 it
+  reached the exit every time but needed far more moves than the shortest path (it circles before it gets out).
+- **Maze walls are virtual** (SITL has no obstacles), and the range sensors are simulated from the real SITL position.
+- **Sumo learning** changed only 1 situation. With 174 games most alternatives did not have enough tries to be
+  clearly better; more games would allow more changes. The vision for the opponent is still a colour-blob detector.
+- The sumo games ran locally in the official world with the official referee, not on the webots.cloud runner.
+- Drone sentences: "go up two meters then come back down two meters" and "fly a square with 2 meter sides" are
+  still wrong, and "deliver this package to my friend" is not refused. Coach sentences: 7 of 37 wrong.
+- SITL tests used ArduCopter 4.6.3 built on Linux; the course package uses the Windows build with the same command line.
+
+<sub>Parts of the code and text were written with help from an AI assistant (Claude); all design choices, tests and results were checked by us.</sub>
 
 ## 11. Türkçe özet
 
-230 bin parametreli küçük bir dil modeli (stories260K ile aynı Llama yapısı), Türkçe veya İngilizce bir cümleyi
-kısa bir robot planına çevirir: `10 metre yükseklikte 20 metre kare çiz sonra in` → `takeoff 10;square 20;land`.
-Plan önce bir doğrulayıcıdan geçer, sonra dersin `kontrol.py` dosyasıyla ArduCopter SITL'de uçurulur.
-SITL'de 10 uçuşun 10'u başarılı oldu (ortalama yol hatası 0,14 m). Uçuşta bir hata olursa drone olduğu yere iner. Model `in` ile `inme` farkını ayırt eder
-(`inme` → drone havada kalır) ve yapılamayacak komutları (`fotoğraf çek`, `500 metre kare`) reddeder.
-Aynı model, webots.cloud güreş (sumo) yarışmasında NAO robotunun bir sonraki hareketini de seçer;
-gerçek Webots'ta örnek rakibe karşı 4 maçın 4'ünü kazandı.
-Kurulum ve çalıştırma adımları yukarıdaki 5. ve 6. bölümlerdedir.
+230 bin parametreli küçük bir dil modeli (stories260K ile aynı Llama yapısı) iki robotun ana beynidir.
+**Labirent (drone, ArduCopter SITL):** drone duvarları bilmez; her hücrede sensörlerin gördüğünü tek bir cümleye
+çevirir ve model `north / east / south / west` cevabını verir. Daha önce hiç görmediği 200 labirentin
+168'inde çıkışı buldu; üç test labirenti dersin `kontrol.py` dosyasıyla SITL'de uçuruldu ve her uçuşta çıkışa ulaştı.
+Duvara doğru bir cevap güvenlik kontrolü tarafından reddedilir; hamle bütçesi biterse drone olduğu yere iner.
+**Güreş (sumo, Webots):** robot her hareketten sonra durumunu yazar, model bir sonraki hareketi seçer.
+Ring kenarını alt kamerayla görür (kırmızı bant ve parke): kenar yakınsa model `back_to_center` der.
+Altı resmi rakibe (Alice, Bob, Charlie, David, Eve, Fatima) karşı 18 maçın 17'ini kazandı.
+174 gerçek maçtan öğrenerek bir durumda kural tablosundan farklı ve daha iyi bir hamle (`push`) seçiyor.
+Aynı model Türkçe/İngilizce cümleyi uçuş planına da çevirir (`sonra in` → iner, `sonra inme` → havada kalır).

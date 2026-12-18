@@ -1,0 +1,14 @@
+{
+ "opponent": "eve",
+ "game": 1,
+ "result": "Blue is KO. Red wins!",
+ "winner": "us",
+ "ko": true,
+ "coverage": null,
+ "game_seconds": 40.0,
+ "wall_seconds": 91,
+ "coach": "attack hard and push him out",
+ "epsilon": 0.5,
+ "edge": "camera",
+ "weights": "/tmp/w_v1"
+}

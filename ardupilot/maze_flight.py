@@ -190,10 +190,12 @@ def main():
     for i in range(1, a.runs + 1):
         name = f"maze{a.maze}_{a.brain}_{i:02d}"
         log = FlightLog(k.vehicle, os.path.join(a.out, name + ".csv"))
+        if hasattr(brain, "cache"):  # every flight asks the LM again; nothing is carried over
+            brain.cache, brain.timing, brain.sampled = {}, [], 0
         try:
             run, n0, e0, seconds = fly_maze(k, maze, brain, log)
             ok = run.cell == maze.goal
-        except FlightError as e:
+        except (FlightError, RuntimeError) as e:  # RuntimeError before arming: nothing took off
             print(f"[error] {e}")
             run, ok, seconds, n0, e0 = None, False, None, 0.0, 0.0
         finally:

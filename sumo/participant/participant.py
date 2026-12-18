@@ -92,6 +92,9 @@ class TinyLMWrestler(Robot):
         self.style = self.lm.coach(sentence)
         print(f'[tiny LM] coach said "{sentence}" -> style {self.style}')
         self.explore_flip = False
+        self.down_steps = 0
+        self.hold_until = 0.0
+        self.shoulders = {n: d for n in ("RShoulderRoll", "LShoulderRoll") for d in [self._device(n)] if d is not None}
 
     def _device(self, name):
         names = [d.getName() for d in (self.getDeviceByIndex(i) for i in range(self.getNumberOfDevices()))]
@@ -183,6 +186,17 @@ class TinyLMWrestler(Robot):
     def act(self, action):
         if action == "get_up":
             _, pitch = self._fallen()
+            ax, ay = self.acc.getValues()[:2] if self.acc is not None else (0.0, 0.0)
+            if self.imu is None and abs(ay) > 7 and abs(ax) <= 7 and self.shoulders:
+                # Lying on its side: no stand-up motion works from there. Push with one arm to roll
+                # onto the back first (same trick as the competition's fall_detection.py), then ask again.
+                side = "RShoulderRoll" if ay < -7 else "LShoulderRoll"
+                self.shoulders[side].setPosition(-1.2 if side[0] == "R" else 1.2)
+                if self.current is not None and not self.current.isOver():
+                    self.current.stop()
+                self.current = None
+                self.hold_until = self.getTime() + 1.0
+                return
             self.play("stand_front" if pitch > 0 else "stand_back")
         elif action == "back_to_center":
             self.play("back")
@@ -207,6 +221,18 @@ class TinyLMWrestler(Robot):
                 for name, cam in (("top", self.camera), ("bottom", self.camera_bottom)):
                     if cam is not None:
                         np.save(os.path.join(self.dump, f"{name}_{self.getTime():06.1f}.npy"), self._image(cam))
+            walking = (self.current is not None and not self.current.isOver()
+                       and self.current is not self.motions.get("stand_front")
+                       and self.current is not self.motions.get("stand_back"))
+            self.down_steps = self.down_steps + 1 if (walking and self._fallen()[0]) else 0
+            if self.down_steps * self.dt >= 500:  # lying down for 0.5 s, not just a bump
+                # Knocked down while walking: stop the motion and ask the LM again right away
+                # (otherwise the knock-out clock runs for the rest of the motion, up to 7 s).
+                self.current.stop()
+                self.current = None
+                self.down_steps = 0
+            if self.getTime() < self.hold_until:  # rolling from the side onto the back
+                continue
             if self.current is None or self.current.isOver():
                 s = self.state()
                 action, source = self.lm.sumo(s), "lm"

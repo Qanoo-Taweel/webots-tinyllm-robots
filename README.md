@@ -94,7 +94,7 @@ The drone **does not know the walls**. In every cell:
 **How it learned.** Labels come from a shortest-path teacher that sees the whole maze (only during training).
 A model that only sees the teacher's good paths never learns to get out of its own loops, so we let the LM fly
 1,800 training mazes itself and added every situation it got into, with the teacher's answer (DAgger).
-Solved mazes went from 64 % → 68 % → 69 % → 75 % (top answer only) and 84 % with sampling in repeated situations.
+Solved test mazes went from 64 % → 68 % → 69 % → 75 % (top answer only) and 84 % with sampling in repeated situations (earlier models: [`eval/maze_history/`](eval/maze_history/)).
 
 **200 random test mazes** (5 to 8 cells a side, seeds never used in training):
 

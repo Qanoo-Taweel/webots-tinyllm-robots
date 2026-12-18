@@ -3,7 +3,7 @@ title: "Tiny LM robot pilots: a 230K-parameter language model as the brain of a 
 author:
   - Qunoo A K Taweel (23291712)
   - Zeynep Arican (24290319)
-date: "Software for AI, second assignment, December 2026"
+date: "Software for AI, second assignment, 18 December 2026"
 ---
 
 # 1. Task

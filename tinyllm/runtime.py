@@ -17,6 +17,7 @@ import numpy as np
 from .dsl import REJECT, LimitError, PlanError, parse_dsl, regex_baseline
 from .tokenizer import BOS, EOS, load_tokenizer
 from .data import SUMO_ACTIONS, STYLES, sumo_state_str, sumo_teacher
+from .maze import maze_prompt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_WEIGHTS = os.path.join(HERE, "..", "weights")
@@ -100,6 +101,17 @@ class TinyLM:
         return self.tok.decode(out)
 
 
+    def next_token_probs(self, prompt):
+        """Probabilities of the first answer character (used to sample a maze direction)."""
+        ids = [BOS] + self.tok.encode(prompt)
+        cache = [([], []) for _ in range(self.L)]
+        for pos, t in enumerate(ids):
+            logits = self.step(t, pos, cache)
+        p = np.exp(logits - logits.max())
+        p /= p.sum()
+        return {self.tok.decode([i]): float(p[i]) for i in range(len(p)) if self.tok.decode([i])}
+
+
 class CommandParser:
     """Sentence -> validated plan, with a safe fallback chain: LM -> regex rules -> hover."""
 
@@ -134,6 +146,20 @@ class CommandParser:
     def coach(self, text):
         raw = self.lm.complete(f"c:{self._clean(text)}>", max_new=12).strip()
         return raw if raw in STYLES else "balanced"
+
+    def maze(self, obs):
+        """obs: tinyllm.maze.observation(...) -> one of north/east/south/west (or the raw text if odd;
+        the caller's safety check refuses anything that is not an open direction)."""
+        t0 = time.perf_counter()
+        raw = self.lm.complete(f"m:{maze_prompt(obs)}>", max_new=8).strip()
+        return raw, round((time.perf_counter() - t0) * 1000, 1)
+
+    def maze_probs(self, obs):
+        """The LM's probability for each direction (from the first letter of its answer: n, e, s, w)."""
+        p = self.lm.next_token_probs(f"m:{maze_prompt(obs)}>")
+        probs = {d: p.get(d[0], 0.0) for d in ("north", "east", "south", "west")}
+        total = sum(probs.values()) or 1.0
+        return {d: v / total for d, v in probs.items()}
 
     def sumo(self, state):
         """state: dict with keys sty, opp, dist, me, edge, t (see tinyllm.data.SUMO_FIELDS)."""

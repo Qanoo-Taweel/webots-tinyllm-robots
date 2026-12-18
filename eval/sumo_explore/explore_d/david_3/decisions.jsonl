@@ -1,0 +1,7 @@
+{"t": 1.0, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "advance", "source": "lm"}
+{"t": 7.95, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "explore"}
+{"t": 10.66, "state": {"sty": "agg", "opp": "center", "dist": "near", "me": "up", "edge": "safe", "t": "early"}, "action": "push", "source": "lm"}
+{"t": 13.3, "state": {"sty": "agg", "opp": "center", "dist": "far", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 18.3, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "search", "source": "explore"}
+{"t": 22.96, "state": {"sty": "agg", "opp": "left", "dist": "mid", "me": "fallen", "edge": "safe", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 27.84, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "explore"}

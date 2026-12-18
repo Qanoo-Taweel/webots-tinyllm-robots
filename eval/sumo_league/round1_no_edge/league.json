@@ -1,0 +1,88 @@
+{
+ "games": [
+  {
+   "opponent": "alice",
+   "game": 1,
+   "result": "Blue is KO. Red wins!",
+   "winner": "us",
+   "ko": true,
+   "coverage": null,
+   "game_seconds": 32.9,
+   "wall_seconds": 52,
+   "coach": "attack hard and push him out",
+   "epsilon": 0.0,
+   "edge": "off",
+   "weights": "packaged"
+  },
+  {
+   "opponent": "bob",
+   "game": 1,
+   "result": "Blue is KO. Red wins!",
+   "winner": "us",
+   "ko": true,
+   "coverage": null,
+   "game_seconds": 39.5,
+   "wall_seconds": 58,
+   "coach": "attack hard and push him out",
+   "epsilon": 0.0,
+   "edge": "off",
+   "weights": "packaged"
+  },
+  {
+   "opponent": "charlie",
+   "game": 1,
+   "result": "Blue is KO. Red wins!",
+   "winner": "us",
+   "ko": true,
+   "coverage": null,
+   "game_seconds": 26.7,
+   "wall_seconds": 46,
+   "coach": "attack hard and push him out",
+   "epsilon": 0.0,
+   "edge": "off",
+   "weights": "packaged"
+  },
+  {
+   "opponent": "david",
+   "game": 1,
+   "result": "Red is KO. Blue wins!",
+   "winner": "opponent",
+   "ko": true,
+   "coverage": null,
+   "game_seconds": 22.8,
+   "wall_seconds": 49,
+   "coach": "attack hard and push him out",
+   "epsilon": 0.0,
+   "edge": "off",
+   "weights": "packaged"
+  },
+  {
+   "opponent": "eve",
+   "game": 1,
+   "result": "Blue is KO. Red wins!",
+   "winner": "us",
+   "ko": true,
+   "coverage": null,
+   "game_seconds": 55.8,
+   "wall_seconds": 136,
+   "coach": "attack hard and push him out",
+   "epsilon": 0.0,
+   "edge": "off",
+   "weights": "packaged"
+  },
+  {
+   "opponent": "fatima",
+   "game": 1,
+   "result": "Blue is KO. Red wins!",
+   "winner": "us",
+   "ko": true,
+   "coverage": null,
+   "game_seconds": 46.4,
+   "wall_seconds": 106,
+   "coach": "attack hard and push him out",
+   "epsilon": 0.0,
+   "edge": "off",
+   "weights": "packaged"
+  }
+ ]
+}

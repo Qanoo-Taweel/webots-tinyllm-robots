@@ -1,0 +1,14 @@
+{"t": 1.0, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "search", "source": "explore"}
+{"t": 5.75, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "back_to_center", "source": "explore"}
+{"t": 8.82, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_right", "source": "lm"}
+{"t": 11.26, "state": {"sty": "agg", "opp": "center", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_right", "source": "explore"}
+{"t": 13.84, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_right", "source": "lm"}
+{"t": 16.2, "state": {"sty": "agg", "opp": "right", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_right", "source": "lm"}
+{"t": 18.79, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "safe", "t": "early"}, "action": "turn_left", "source": "explore"}
+{"t": 21.84, "state": {"sty": "agg", "opp": "right", "dist": "far", "me": "up", "edge": "safe", "t": "early"}, "action": "search", "source": "explore"}
+{"t": 26.51, "state": {"sty": "agg", "opp": "left", "dist": "far", "me": "up", "edge": "near", "t": "early"}, "action": "explore", "source": "explore"}
+{"t": 33.77, "state": {"sty": "agg", "opp": "left", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "back_to_center", "source": "lm"}
+{"t": 36.71, "state": {"sty": "agg", "opp": "left", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "turn_left", "source": "explore"}
+{"t": 39.73, "state": {"sty": "agg", "opp": "center", "dist": "mid", "me": "up", "edge": "near", "t": "early"}, "action": "advance", "source": "explore"}
+{"t": 47.21, "state": {"sty": "agg", "opp": "none", "dist": "far", "me": "fallen", "edge": "near", "t": "early"}, "action": "get_up", "source": "lm"}
+{"t": 51.71, "state": {"sty": "agg", "opp": "none", "dist": "far", "me": "fallen", "edge": "near", "t": "early"}, "action": "get_up", "source": "lm"}

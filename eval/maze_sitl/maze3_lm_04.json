@@ -1,0 +1,2643 @@
+{
+ "maze": 3,
+ "brain": "lm",
+ "run": 4,
+ "reached_exit": true,
+ "moves": 138,
+ "shortest": 14,
+ "refused_by_safety_check": 0,
+ "flight_seconds": 613.9,
+ "min_wall_clearance_m": 4.47,
+ "lm_ms_mean": 129.3,
+ "lm_sampled_in_repeated_situations": 18,
+ "path": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   6,
+   0
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   6,
+   0
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   7,
+   2
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   6,
+   0
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   6,
+   0
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   6,
+   0
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   0
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   7,
+   3
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   7,
+   5
+  ],
+  [
+   7,
+   6
+  ],
+  [
+   7,
+   7
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   1,
+   7
+  ],
+  [
+   0,
+   7
+  ]
+ ],
+ "decisions": [
+  {
+   "prompt": "north open, east open, south open, west wall. goal 4 north 4 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited, west open. goal 3 north 4 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west open. goal 3 north 3 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited, west visited. goal 3 north 4 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 2 times, south wall, west open. goal 3 north 3 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 2 times, south wall, west open. goal 3 north 2 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    2,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west wall. goal 3 north 1 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": false
+   },
+   "cell": [
+    1,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 2 times, south wall, west visited. goal 3 north 2 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    2,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 2 times, south wall, west visited 2 times. goal 3 north 3 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited, west visited 3 times. goal 3 north 4 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east open, south open, west wall. goal 4 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south open, west visited 2 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited, east open, south wall, west open. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited, west visited 2 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east open, south wall, west open. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 2 times, west visited 2 times. goal 4 north 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 3 times, south open, west wall. goal 4 north 4 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 2 times, south open, west wall. goal 5 north 4 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited, east open, south open, west wall. goal 6 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south open, west visited. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited, east open, south wall, west open. goal 7 north 5 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south wall, west visited. goal 7 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    0
+   ]
+  },
+  {
+   "prompt": "north open, east wall, south wall, west visited. goal 7 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited, west open. goal 6 north 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north open, east visited, south wall, west visited. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited, west visited 2 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited, east visited, south wall, west visited. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 2 times, west visited 2 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east visited, south wall, west visited. goal 6 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited, west visited 3 times. goal 6 north 7 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east wall, south wall, west visited. goal 7 north 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 2 times, south wall, west visited. goal 7 north 6 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    0
+   ]
+  },
+  {
+   "prompt": "north visited, east visited 2 times, south wall, west open. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 3 times, south visited 2 times, west visited. goal 6 north 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited, east visited 2 times, south open, west wall. goal 6 north 4 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east visited 2 times, south wall, west open. goal 7 north 4 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    4,
+    0
+   ]
+  },
+  {
+   "prompt": "north visited, east visited 2 times, south visited, west wall. goal 6 north 4 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 2 times, south wall, west open. goal 7 north 4 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    4,
+    0
+   ]
+  },
+  {
+   "prompt": "north visited, east visited 2 times, south visited 2 times, west wall. goal 6 north 4 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 2 times, south visited 4 times, west wall. goal 5 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 3 times, west visited 3 times. goal 4 north 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 4 times, south visited 2 times, west wall. goal 4 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 3 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 5 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 4 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 6 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 5 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 7 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 6 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 8 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 7 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 8 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 2 times, south wall, west visited 2 times. goal 5 north 5 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 3 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 4 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 4 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 5 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 5 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 6 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 6 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 7 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 7 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 8 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 8 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 9 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 9 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south wall, west visited 9 times. goal 5 north 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south visited 9 times, west visited 9 times. goal 5 north 6 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 2 times, south wall, west visited 2 times. goal 6 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited 2 times, west visited 9 times. goal 6 north 7 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east wall, south wall, west visited 2 times. goal 7 north 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 3 times, south wall, west visited 2 times. goal 7 north 6 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    0
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 3 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 4 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 4 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 5 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 5 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 6 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 6 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 7 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 7 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 8 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 8 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 4 times. goal 6 north 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east visited 9 times, south visited 2 times, west wall. goal 6 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 5 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 5 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 5 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 3 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 3 times, south wall, west visited 9 times. goal 7 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    0
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east wall, south wall, west visited 4 times. goal 7 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited 4 times, west visited 9 times. goal 6 north 7 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 4 times, east wall, south wall, west visited 4 times. goal 7 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited 5 times, west visited 9 times. goal 6 north 7 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 5 times, east wall, south wall, west visited 4 times. goal 7 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited 6 times, west visited 9 times. goal 6 north 7 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 6 times, east wall, south wall, west visited 4 times. goal 7 north 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 7 times, south wall, west visited 9 times. goal 7 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    0
+   ]
+  },
+  {
+   "prompt": "north visited 6 times, east wall, south wall, west visited 5 times. goal 7 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited 8 times, west visited 9 times. goal 6 north 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 7 times, south wall, west visited 9 times. goal 6 north 6 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    1
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 5 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 5 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 5 times. goal 6 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 5 times, south wall, west visited 2 times. goal 7 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "prompt": "north wall, east visited 9 times, south visited 9 times, west visited 5 times. goal 6 north 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 2 times, east visited 9 times, south visited 2 times, west wall. goal 6 north 4 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "prompt": "north visited 4 times, east visited 9 times, south visited 6 times, west wall. goal 5 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    2
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 9 times, south wall, west visited 3 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 9 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 9 times, south wall, west visited 3 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 9 times, west visited 4 times. goal 4 north 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 3 times, east visited 9 times, south visited 3 times, west wall. goal 4 north 4 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 9 times, west visited 5 times. goal 4 north 5 west",
+   "answer": "south",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north visited 9 times, east visited 9 times, south wall, west visited 3 times. goal 5 north 5 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south visited 9 times, west visited 5 times. goal 4 north 5 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "prompt": "north wall, east open, south wall, west visited 9 times. goal 4 north 6 west",
+   "answer": "east",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "prompt": "north open, east wall, south wall, west visited. goal 4 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    7,
+    3
+   ]
+  },
+  {
+   "prompt": "north open, east wall, south visited, west wall. goal 3 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    7,
+    4
+   ]
+  },
+  {
+   "prompt": "north open, east wall, south visited, west wall. goal 2 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    7,
+    5
+   ]
+  },
+  {
+   "prompt": "north open, east wall, south visited, west wall. goal 1 north 7 west",
+   "answer": "north",
+   "safe": true,
+   "sensed": {
+    "north": true,
+    "east": false,
+    "south": true,
+    "west": false
+   },
+   "cell": [
+    7,
+    6
+   ]
+  },
+  {
+   "prompt": "north wall, east wall, south visited, west open. goal 7 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": false,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    7,
+    7
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south open, west open. goal 6 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": true,
+    "west": true
+   },
+   "cell": [
+    6,
+    7
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west open. goal 5 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    5,
+    7
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west open. goal 4 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    4,
+    7
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west open. goal 3 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    3,
+    7
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west open. goal 2 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    2,
+    7
+   ]
+  },
+  {
+   "prompt": "north wall, east visited, south wall, west open. goal 1 west",
+   "answer": "west",
+   "safe": true,
+   "sensed": {
+    "north": false,
+    "east": true,
+    "south": false,
+    "west": true
+   },
+   "cell": [
+    1,
+    7
+   ]
+  }
+ ]
+}

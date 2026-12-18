@@ -1,0 +1,17 @@
+{
+ "opponent": "bob",
+ "game": 5,
+ "result": "Red wins coverage: 2.2588735602634538 > 0.8815554851763427",
+ "winner": "us",
+ "ko": false,
+ "coverage": [
+  2.2588735602634538,
+  0.8815554851763427
+ ],
+ "game_seconds": 180.0,
+ "wall_seconds": 304,
+ "coach": "attack hard and push him out",
+ "epsilon": 0.5,
+ "edge": "camera",
+ "weights": "/tmp/w_v1"
+}

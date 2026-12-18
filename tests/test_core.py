@@ -115,9 +115,25 @@ def test_regex_baseline_misses_turkish():
     assert regex_baseline("10 metre yükseklikte 20 metre kare çiz sonra in") != "takeoff 10;square 20;land"
 
 
-def test_sumo_policy_matches_teacher(parser):
+def test_sumo_policy_matches_teacher_or_learned_label(parser):
+    """The LM copies the rule teacher, except in the situations where real Webots games showed a
+    better move (eval/sumo_learned_labels.json, made by tinyllm/sumo_learn.py)."""
+    import json
+    from tinyllm.data import sumo_state_str
+    learned = json.load(open(os.path.join(ROOT, "eval", "sumo_learned_labels.json")))["labels"]
     states = list(all_sumo_states())
-    for s in states[::12]:  # every 12th of the 576 states keeps the test fast
+    checked = states[::12] + [s for s in states if sumo_state_str(s) in learned]
+    for s in checked:  # every 12th of the 576 states keeps the test fast, plus every learned one
         action = parser.sumo(s)
         assert action in SUMO_ACTIONS
-        assert action == sumo_teacher(s)
+        assert action == learned.get(sumo_state_str(s), sumo_teacher(s))
+
+
+def test_learned_labels_differ_from_teacher():
+    """Learning from games really changed something (otherwise the LM would only copy the table)."""
+    import json
+    from tinyllm.data import sumo_state_str
+    learned = json.load(open(os.path.join(ROOT, "eval", "sumo_learned_labels.json")))["labels"]
+    changed = [s for s in all_sumo_states() if sumo_state_str(s) in learned
+               and learned[sumo_state_str(s)] != sumo_teacher(s)]
+    assert changed

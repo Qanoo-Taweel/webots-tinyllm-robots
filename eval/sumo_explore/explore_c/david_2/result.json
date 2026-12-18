@@ -1,0 +1,14 @@
+{
+ "opponent": "david",
+ "game": 2,
+ "result": "Blue is KO. Red wins!",
+ "winner": "us",
+ "ko": true,
+ "coverage": null,
+ "game_seconds": 24.1,
+ "wall_seconds": 43,
+ "coach": "attack hard and push him out",
+ "epsilon": 0.5,
+ "edge": "camera",
+ "weights": "/tmp/w_v1"
+}

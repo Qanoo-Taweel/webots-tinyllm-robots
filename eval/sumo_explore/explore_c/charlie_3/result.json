@@ -1,0 +1,14 @@
+{
+ "opponent": "charlie",
+ "game": 3,
+ "result": "Blue is KO. Red wins!",
+ "winner": "us",
+ "ko": true,
+ "coverage": null,
+ "game_seconds": 26.6,
+ "wall_seconds": 43,
+ "coach": "attack hard and push him out",
+ "epsilon": 0.5,
+ "edge": "camera",
+ "weights": "/tmp/w_v1"
+}

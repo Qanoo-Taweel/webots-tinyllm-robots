@@ -1,0 +1,645 @@
+{
+ "games": 174,
+ "changed_situations": {
+  "right|far|up|safe": {
+   "teacher": "turn_right",
+   "teacher_mean": 0.379,
+   "n_teacher": 68,
+   "standard_error": 0.238,
+   "new": "push",
+   "new_mean": 1.087,
+   "n_new": 17
+  }
+ },
+ "labels": {
+  "sty=agg opp=right dist=far me=up edge=safe t=early": "push",
+  "sty=agg opp=right dist=far me=up edge=safe t=mid": "push",
+  "sty=agg opp=right dist=far me=up edge=safe t=late": "push",
+  "sty=bal opp=right dist=far me=up edge=safe t=early": "push",
+  "sty=bal opp=right dist=far me=up edge=safe t=mid": "push",
+  "sty=bal opp=right dist=far me=up edge=safe t=late": "push"
+ },
+ "action_values": {
+  "center|far|fallen|near": {
+   "get_up": {
+    "n": 2,
+    "mean": -2.329
+   }
+  },
+  "center|far|fallen|safe": {
+   "turn_left": {
+    "n": 1,
+    "mean": -0.418
+   },
+   "get_up": {
+    "n": 80,
+    "mean": -0.242
+   },
+   "advance": {
+    "n": 1,
+    "mean": 1.0
+   },
+   "turn_right": {
+    "n": 2,
+    "mean": -0.242
+   }
+  },
+  "center|far|up|near": {
+   "back_to_center": {
+    "n": 85,
+    "mean": 0.092
+   },
+   "get_up": {
+    "n": 2,
+    "mean": -0.35
+   },
+   "turn_right": {
+    "n": 7,
+    "mean": -0.682
+   },
+   "search": {
+    "n": 8,
+    "mean": 0.569
+   },
+   "push": {
+    "n": 7,
+    "mean": -0.627
+   },
+   "advance": {
+    "n": 10,
+    "mean": -1.509
+   },
+   "turn_left": {
+    "n": 5,
+    "mean": 0.112
+   },
+   "explore": {
+    "n": 7,
+    "mean": -1.307
+   }
+  },
+  "center|far|up|safe": {
+   "advance": {
+    "n": 107,
+    "mean": 0.462
+   },
+   "push": {
+    "n": 7,
+    "mean": -0.074
+   },
+   "turn_right": {
+    "n": 16,
+    "mean": 0.241
+   },
+   "explore": {
+    "n": 19,
+    "mean": 0.575
+   },
+   "turn_left": {
+    "n": 13,
+    "mean": -0.105
+   },
+   "search": {
+    "n": 9,
+    "mean": 0.139
+   },
+   "back_to_center": {
+    "n": 9,
+    "mean": 0.306
+   }
+  },
+  "center|mid|fallen|safe": {
+   "get_up": {
+    "n": 24,
+    "mean": 0.428
+   },
+   "turn_right": {
+    "n": 1,
+    "mean": -1.848
+   }
+  },
+  "center|mid|up|near": {
+   "back_to_center": {
+    "n": 74,
+    "mean": 0.19
+   },
+   "turn_right": {
+    "n": 11,
+    "mean": 0.682
+   },
+   "turn_left": {
+    "n": 5,
+    "mean": -0.549
+   },
+   "explore": {
+    "n": 7,
+    "mean": -1.954
+   },
+   "advance": {
+    "n": 6,
+    "mean": -1.402
+   },
+   "push": {
+    "n": 8,
+    "mean": -0.199
+   },
+   "search": {
+    "n": 15,
+    "mean": 0.017
+   }
+  },
+  "center|mid|up|safe": {
+   "advance": {
+    "n": 435,
+    "mean": 0.179
+   },
+   "push": {
+    "n": 21,
+    "mean": -0.022
+   },
+   "get_up": {
+    "n": 2,
+    "mean": -1.748
+   },
+   "back_to_center": {
+    "n": 25,
+    "mean": -0.201
+   },
+   "turn_left": {
+    "n": 30,
+    "mean": -0.192
+   },
+   "explore": {
+    "n": 15,
+    "mean": 0.072
+   },
+   "turn_right": {
+    "n": 23,
+    "mean": -0.109
+   },
+   "search": {
+    "n": 22,
+    "mean": 0.012
+   }
+  },
+  "center|near|fallen|safe": {
+   "get_up": {
+    "n": 1,
+    "mean": 0.7
+   }
+  },
+  "center|near|up|near": {
+   "turn_right": {
+    "n": 2,
+    "mean": -0.083
+   },
+   "push": {
+    "n": 30,
+    "mean": 0.307
+   }
+  },
+  "center|near|up|safe": {
+   "push": {
+    "n": 79,
+    "mean": 0.262
+   },
+   "explore": {
+    "n": 3,
+    "mean": 0.061
+   },
+   "get_up": {
+    "n": 1,
+    "mean": 1.325
+   },
+   "advance": {
+    "n": 1,
+    "mean": 2.263
+   },
+   "turn_right": {
+    "n": 5,
+    "mean": 0.249
+   },
+   "back_to_center": {
+    "n": 3,
+    "mean": -0.536
+   },
+   "search": {
+    "n": 2,
+    "mean": -0.527
+   }
+  },
+  "left|far|fallen|near": {
+   "get_up": {
+    "n": 3,
+    "mean": -0.932
+   }
+  },
+  "left|far|fallen|safe": {
+   "get_up": {
+    "n": 11,
+    "mean": -0.741
+   }
+  },
+  "left|far|up|near": {
+   "back_to_center": {
+    "n": 44,
+    "mean": 0.01
+   },
+   "explore": {
+    "n": 5,
+    "mean": -0.352
+   },
+   "advance": {
+    "n": 2,
+    "mean": 0.054
+   },
+   "search": {
+    "n": 2,
+    "mean": -0.715
+   },
+   "turn_right": {
+    "n": 2,
+    "mean": -0.748
+   },
+   "push": {
+    "n": 2,
+    "mean": -0.931
+   },
+   "turn_left": {
+    "n": 1,
+    "mean": -1.464
+   }
+  },
+  "left|far|up|safe": {
+   "turn_left": {
+    "n": 40,
+    "mean": 0.541
+   },
+   "turn_right": {
+    "n": 4,
+    "mean": -0.175
+   },
+   "advance": {
+    "n": 5,
+    "mean": 1.087
+   },
+   "search": {
+    "n": 5,
+    "mean": 0.018
+   },
+   "push": {
+    "n": 5,
+    "mean": 0.355
+   },
+   "explore": {
+    "n": 8,
+    "mean": 0.881
+   },
+   "back_to_center": {
+    "n": 4,
+    "mean": 0.547
+   }
+  },
+  "left|mid|fallen|near": {
+   "get_up": {
+    "n": 1,
+    "mean": 0.08
+   }
+  },
+  "left|mid|fallen|safe": {
+   "get_up": {
+    "n": 11,
+    "mean": -0.052
+   }
+  },
+  "left|mid|up|near": {
+   "back_to_center": {
+    "n": 10,
+    "mean": -0.357
+   },
+   "turn_right": {
+    "n": 1,
+    "mean": 2.228
+   },
+   "turn_left": {
+    "n": 1,
+    "mean": -1.934
+   },
+   "advance": {
+    "n": 1,
+    "mean": -2.76
+   },
+   "push": {
+    "n": 2,
+    "mean": -1.845
+   }
+  },
+  "left|mid|up|safe": {
+   "turn_left": {
+    "n": 18,
+    "mean": 0.615
+   },
+   "back_to_center": {
+    "n": 1,
+    "mean": 0.068
+   },
+   "advance": {
+    "n": 3,
+    "mean": 0.04
+   },
+   "turn_right": {
+    "n": 1,
+    "mean": 0.34
+   },
+   "search": {
+    "n": 2,
+    "mean": 0.683
+   },
+   "explore": {
+    "n": 1,
+    "mean": 0.136
+   }
+  },
+  "left|near|fallen|safe": {
+   "get_up": {
+    "n": 1,
+    "mean": 1.7
+   }
+  },
+  "left|near|up|near": {
+   "advance": {
+    "n": 1,
+    "mean": -1.865
+   },
+   "turn_left": {
+    "n": 1,
+    "mean": -1.122
+   },
+   "back_to_center": {
+    "n": 5,
+    "mean": 1.021
+   }
+  },
+  "left|near|up|safe": {
+   "advance": {
+    "n": 1,
+    "mean": 0.0
+   },
+   "turn_left": {
+    "n": 5,
+    "mean": -0.069
+   }
+  },
+  "none|far|fallen|near": {
+   "get_up": {
+    "n": 51,
+    "mean": -1.857
+   },
+   "search": {
+    "n": 1,
+    "mean": -2.549
+   }
+  },
+  "none|far|fallen|safe": {
+   "get_up": {
+    "n": 6,
+    "mean": 0.304
+   }
+  },
+  "none|far|up|near": {
+   "back_to_center": {
+    "n": 31,
+    "mean": 0.064
+   },
+   "search": {
+    "n": 7,
+    "mean": -0.334
+   },
+   "turn_left": {
+    "n": 1,
+    "mean": 1.7
+   },
+   "turn_right": {
+    "n": 2,
+    "mean": -1.144
+   },
+   "push": {
+    "n": 1,
+    "mean": -1.784
+   },
+   "explore": {
+    "n": 1,
+    "mean": -1.733
+   }
+  },
+  "none|far|up|safe": {
+   "search": {
+    "n": 19,
+    "mean": 0.497
+   },
+   "explore": {
+    "n": 5,
+    "mean": 0.06
+   },
+   "back_to_center": {
+    "n": 1,
+    "mean": 0.0
+   },
+   "push": {
+    "n": 1,
+    "mean": 0.0
+   },
+   "turn_right": {
+    "n": 1,
+    "mean": 0.0
+   }
+  },
+  "right|far|fallen|near": {
+   "get_up": {
+    "n": 1,
+    "mean": 0.758
+   }
+  },
+  "right|far|fallen|safe": {
+   "push": {
+    "n": 1,
+    "mean": 1.7
+   },
+   "explore": {
+    "n": 1,
+    "mean": 1.7
+   },
+   "get_up": {
+    "n": 28,
+    "mean": 0.089
+   }
+  },
+  "right|far|up|near": {
+   "back_to_center": {
+    "n": 39,
+    "mean": 0.634
+   },
+   "search": {
+    "n": 6,
+    "mean": 0.025
+   },
+   "explore": {
+    "n": 5,
+    "mean": -0.396
+   },
+   "push": {
+    "n": 4,
+    "mean": 0.253
+   },
+   "turn_right": {
+    "n": 4,
+    "mean": -0.31
+   },
+   "turn_left": {
+    "n": 3,
+    "mean": -0.513
+   },
+   "advance": {
+    "n": 1,
+    "mean": -1.095
+   }
+  },
+  "right|far|up|safe": {
+   "turn_right": {
+    "n": 68,
+    "mean": 0.379
+   },
+   "get_up": {
+    "n": 1,
+    "mean": -0.995
+   },
+   "turn_left": {
+    "n": 4,
+    "mean": 0.725
+   },
+   "back_to_center": {
+    "n": 11,
+    "mean": -0.001
+   },
+   "search": {
+    "n": 8,
+    "mean": -0.156
+   },
+   "explore": {
+    "n": 12,
+    "mean": 0.504
+   },
+   "push": {
+    "n": 17,
+    "mean": 1.087
+   },
+   "advance": {
+    "n": 4,
+    "mean": -0.118
+   }
+  },
+  "right|mid|fallen|near": {
+   "get_up": {
+    "n": 2,
+    "mean": -0.454
+   }
+  },
+  "right|mid|fallen|safe": {
+   "get_up": {
+    "n": 9,
+    "mean": 0.159
+   }
+  },
+  "right|mid|up|near": {
+   "back_to_center": {
+    "n": 35,
+    "mean": 0.221
+   },
+   "search": {
+    "n": 3,
+    "mean": -0.89
+   },
+   "turn_left": {
+    "n": 4,
+    "mean": 0.148
+   },
+   "turn_right": {
+    "n": 4,
+    "mean": -0.019
+   },
+   "explore": {
+    "n": 4,
+    "mean": -1.81
+   },
+   "advance": {
+    "n": 1,
+    "mean": 0.762
+   },
+   "push": {
+    "n": 1,
+    "mean": 0.5
+   }
+  },
+  "right|mid|up|safe": {
+   "turn_right": {
+    "n": 84,
+    "mean": 0.113
+   },
+   "back_to_center": {
+    "n": 14,
+    "mean": -0.539
+   },
+   "push": {
+    "n": 6,
+    "mean": -0.377
+   },
+   "get_up": {
+    "n": 1,
+    "mean": -1.0
+   },
+   "search": {
+    "n": 2,
+    "mean": 0.024
+   },
+   "explore": {
+    "n": 16,
+    "mean": 0.432
+   },
+   "turn_left": {
+    "n": 3,
+    "mean": 0.067
+   },
+   "advance": {
+    "n": 3,
+    "mean": 0.136
+   }
+  },
+  "right|near|fallen|safe": {
+   "get_up": {
+    "n": 1,
+    "mean": 0.329
+   }
+  },
+  "right|near|up|near": {
+   "back_to_center": {
+    "n": 13,
+    "mean": -0.031
+   },
+   "explore": {
+    "n": 1,
+    "mean": -1.178
+   },
+   "search": {
+    "n": 1,
+    "mean": 0.51
+   }
+  },
+  "right|near|up|safe": {
+   "turn_right": {
+    "n": 21,
+    "mean": 0.461
+   }
+  }
+ },
+ "how": "Learn better sumo moves from real Webots games (not from the rule teacher)."
+}

@@ -187,6 +187,39 @@ def greedy_rule(state):
     return min((d for d in DIRS if obs[d] is not None), key=score)
 
 
+class LMPilot:
+    """The tiny LM as the maze brain.
+
+    Normally it takes the LM's answer (greedy decoding). If the drone is in *exactly the same
+    situation* again (same sentence as earlier in this flight), greedy decoding would give the same
+    answer and the drone could circle forever. Then the direction is drawn at random using the LM's
+    own probabilities for north / east / south / west (like sampling with temperature 1 in a chatbot).
+    The choice is still the LM's; nothing here knows the maze.
+    """
+
+    def __init__(self, parser, seed=0):
+        self.parser, self.rng = parser, random.Random(seed)
+        self.cache, self.seen, self.timing = {}, set(), []
+        self.sampled = 0
+
+    def reset(self):
+        self.seen = set()
+
+    def __call__(self, state):
+        import time
+        prompt = maze_prompt(state["obs"])
+        t0 = time.perf_counter()
+        if prompt not in self.cache:
+            self.cache[prompt] = (self.parser.maze(state["obs"])[0], self.parser.maze_probs(state["obs"]))
+        answer, probs = self.cache[prompt]
+        if prompt in self.seen:
+            self.sampled += 1
+            answer = self.rng.choices(list(probs), weights=list(probs.values()))[0]
+        self.seen.add(prompt)
+        self.timing.append((time.perf_counter() - t0) * 1000)
+        return answer
+
+
 class MazeRun:
     """One trip through a maze. `choose(state) -> direction` is the brain (the LM or a baseline).
 

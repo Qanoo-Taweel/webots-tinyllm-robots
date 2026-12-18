@@ -1,6 +1,6 @@
 """Learn better sumo moves from real Webots games (not from the rule teacher).
 
-    python -m tinyllm.sumo_learn eval/sumo_explore --out eval/sumo_learned_labels.json
+    python -m tinyllm.sumo_learn eval/sumo_explore/* --out eval/sumo_learned_labels.json
 
 Input: game folders written by scripts/run_sumo_league.py, played with exploration
 (--epsilon > 0: some moves are random, so we also see what *other* actions do).
@@ -20,6 +20,7 @@ The new labels are used for the aggressive and balanced styles (the competition 
 import argparse
 import csv
 import glob
+import gzip
 import json
 import os
 from collections import defaultdict
@@ -34,7 +35,8 @@ MARGIN = 0.25        # the new action must beat the teacher's by this much plus 
 
 def load_positions(path):
     rows = []
-    with open(path) as f:
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt") as f:
         for r in csv.DictReader(f):
             rows.append({k: float(v) for k, v in r.items()})
     return rows
@@ -60,6 +62,8 @@ def window_reward(pos, t0, t1):
 
 def game_samples(folder):
     dec_path, pos_path = os.path.join(folder, "decisions.jsonl"), os.path.join(folder, "positions.csv")
+    if not os.path.exists(pos_path):
+        pos_path += ".gz"  # the copies kept in eval/sumo_explore/ are compressed
     if not (os.path.exists(dec_path) and os.path.exists(pos_path)):
         return []
     decisions = [json.loads(l) for l in open(dec_path) if l.strip()]

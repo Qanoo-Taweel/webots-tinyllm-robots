@@ -294,8 +294,6 @@ webots/           earlier drone version for Webots (Mavic 2 Pro)
   still wrong, and "deliver this package to my friend" is not refused. Coach sentences: 7 of 37 wrong.
 - SITL tests used ArduCopter 4.6.3 built on Linux; the course package uses the Windows build with the same command line.
 
-<sub>Parts of the code and text were written with help from an AI assistant (Claude); all design choices, tests and results were checked by us.</sub>
-
 ## 11. Türkçe özet
 
 230 bin parametreli küçük bir dil modeli (stories260K ile aynı Llama yapısı) iki robotun ana beynidir.

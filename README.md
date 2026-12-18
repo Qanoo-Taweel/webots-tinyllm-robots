@@ -24,6 +24,7 @@ The same model also turns a spoken-style sentence (English or Turkish) into a fl
 | Maze results | [`eval/maze_results.json`](eval/maze_results.json) (200 mazes), SITL flights in [`eval/maze_sitl/`](eval/maze_sitl/) |
 | Sumo games vs the official robots | [`eval/sumo_league/`](eval/sumo_league/) (every game: result, every LM decision, referee positions) |
 | Plan accuracy | [`eval/results.json`](eval/results.json) |
+| Earlier maze models | [`eval/maze_history/`](eval/maze_history/) |
 
 ---
 
